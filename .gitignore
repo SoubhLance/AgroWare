@@ -1,0 +1,77 @@
+# ===========================
+# AgroWare V2 — .gitignore
+# ===========================
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Virtual Environments
+venv/
+.venv/
+env/
+.env/
+
+# Distribution / Packaging
+*.egg-info/
+*.egg
+dist/
+build/
+wheels/
+
+# ----- Jupyter Notebooks -----
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# ----- IDE / Editor -----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ----- Dataset -----
+# Large dataset files — do NOT commit to git
+Dataset/
+dataset_cache/
+Model_training/dataset_cache/
+Model_training/data_output/
+
+# ----- Model Outputs -----
+# Trained model weights (large binary files — use Git LFS or DVC instead)
+model_output/
+model_output_resnet50/
+Model_training/model_output/
+Model_training/model_output_resnet50/
+
+# Model weight files anywhere
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.h5
+*.hdf5
+*.pb
+*.savedmodel/
+
+# ----- OS Files -----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# ----- Logs & Temp -----
+*.log
+logs/
+runs/
+tensorboard_logs/
+
+# ----- Misc -----
+*.bak
+*.tmp
+*.temp

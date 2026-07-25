@@ -1,0 +1,31 @@
+{
+  "classes": {
+    "Corn_Blight": 600,
+    "Corn_Common_Rust": 600,
+    "Corn_Gray_Leaf_Spot": 600,
+    "Corn_Healthy": 600,
+    "Paddy_Bacterial_Leaf_Blight": 600,
+    "Paddy_Bacterial_Leaf_Streak": 600,
+    "Paddy_Bacterial_Panicle_Blight": 600,
+    "Paddy_Blast": 600,
+    "Paddy_Brown_Spot": 600,
+    "Paddy_Dead_Heart": 600,
+    "Paddy_Downy_Mildew": 600,
+    "Paddy_Healthy": 600,
+    "Paddy_Hispa": 600,
+    "Paddy_Tungro": 600,
+    "Potato_Early_Blight": 600,
+    "Potato_Healthy": 600,
+    "Potato_Late_Blight": 600,
+    "Tomato_Healthy": 600,
+    "Tomato_Mosaic_Virus": 600,
+    "Tomato_Spider_Mites": 600,
+    "Tomato_Target_Spot": 600,
+    "Tomato_Yellow_Leaf_Curl_Virus": 600,
+    "Wheat_Healthy": 600,
+    "Wheat_Septoria": 600,
+    "Wheat_Stripe_Rust": 600
+  },
+  "corrupt_files": [],
+  "total_images": 15000
+}

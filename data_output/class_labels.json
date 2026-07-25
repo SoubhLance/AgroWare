@@ -1,0 +1,31 @@
+{
+  "class_names": [
+    "Corn_Blight",
+    "Corn_Common_Rust",
+    "Corn_Gray_Leaf_Spot",
+    "Corn_Healthy",
+    "Paddy_Bacterial_Leaf_Blight",
+    "Paddy_Bacterial_Leaf_Streak",
+    "Paddy_Bacterial_Panicle_Blight",
+    "Paddy_Blast",
+    "Paddy_Brown_Spot",
+    "Paddy_Dead_Heart",
+    "Paddy_Downy_Mildew",
+    "Paddy_Healthy",
+    "Paddy_Hispa",
+    "Paddy_Tungro",
+    "Potato_Early_Blight",
+    "Potato_Healthy",
+    "Potato_Late_Blight",
+    "Tomato_Healthy",
+    "Tomato_Mosaic_Virus",
+    "Tomato_Spider_Mites",
+    "Tomato_Target_Spot",
+    "Tomato_Yellow_Leaf_Curl_Virus",
+    "Wheat_Healthy",
+    "Wheat_Septoria",
+    "Wheat_Stripe_Rust"
+  ],
+  "num_classes": 25,
+  "input_size": 224
+}

@@ -1,0 +1,11 @@
+{
+  "dataset_dir": "d:\\AgrowareV2\\Dataset\\AgroWare_Balanced",
+  "cache_dir": "d:\\AgrowareV2\\dataset_cache",
+  "img_size": 224,
+  "batch_size": 8,
+  "seed": 42,
+  "train_size": 10500,
+  "val_size": 2250,
+  "test_size": 2250,
+  "preprocessing": "resnet50 (caffe-style)"
+}
