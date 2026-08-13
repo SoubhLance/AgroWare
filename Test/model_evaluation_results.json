@@ -1,0 +1,650 @@
+{
+    "test1.png": {
+        "ground_truth": "Corn_Gray_Leaf_Spot",
+        "predictions": {
+            "efficientnetb0": {
+                "predicted_class": "Corn_Blight",
+                "confidence": 0.9987289309501648,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Corn_Blight",
+                        0.9987289309501648
+                    ],
+                    [
+                        "Corn_Gray_Leaf_Spot",
+                        0.0012708775466307998
+                    ],
+                    [
+                        "Corn_Common_Rust",
+                        2.8164018317511363e-07
+                    ]
+                ]
+            },
+            "densenet121": {
+                "predicted_class": "Corn_Blight",
+                "confidence": 0.999977707862854,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Corn_Blight",
+                        0.999977707862854
+                    ],
+                    [
+                        "Corn_Gray_Leaf_Spot",
+                        2.1648669644491747e-05
+                    ],
+                    [
+                        "Corn_Common_Rust",
+                        6.514025017168024e-07
+                    ]
+                ]
+            },
+            "mobilenetv2": {
+                "predicted_class": "Corn_Blight",
+                "confidence": 0.989331841468811,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Corn_Blight",
+                        0.989331841468811
+                    ],
+                    [
+                        "Corn_Gray_Leaf_Spot",
+                        0.010664998553693295
+                    ],
+                    [
+                        "Corn_Common_Rust",
+                        3.1754193514643703e-06
+                    ]
+                ]
+            },
+            "resnet50": {
+                "predicted_class": "Corn_Blight",
+                "confidence": 0.999108612537384,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Corn_Blight",
+                        0.999108612537384
+                    ],
+                    [
+                        "Corn_Gray_Leaf_Spot",
+                        0.000891088682692498
+                    ],
+                    [
+                        "Corn_Common_Rust",
+                        2.2315988701393508e-07
+                    ]
+                ]
+            }
+        }
+    },
+    "test2.png": {
+        "ground_truth": "Paddy_Healthy",
+        "predictions": {
+            "efficientnetb0": {
+                "predicted_class": "Paddy_Dead_Heart",
+                "confidence": 0.5930049419403076,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Paddy_Dead_Heart",
+                        0.5930049419403076
+                    ],
+                    [
+                        "Paddy_Bacterial_Panicle_Blight",
+                        0.319570392370224
+                    ],
+                    [
+                        "Paddy_Healthy",
+                        0.04296644404530525
+                    ]
+                ]
+            },
+            "densenet121": {
+                "predicted_class": "Paddy_Dead_Heart",
+                "confidence": 0.6580942869186401,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Paddy_Dead_Heart",
+                        0.6580942869186401
+                    ],
+                    [
+                        "Paddy_Bacterial_Panicle_Blight",
+                        0.2769024074077606
+                    ],
+                    [
+                        "Paddy_Healthy",
+                        0.017760884016752243
+                    ]
+                ]
+            },
+            "mobilenetv2": {
+                "predicted_class": "Paddy_Dead_Heart",
+                "confidence": 0.5479826927185059,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Paddy_Dead_Heart",
+                        0.5479826927185059
+                    ],
+                    [
+                        "Paddy_Bacterial_Panicle_Blight",
+                        0.4336872398853302
+                    ],
+                    [
+                        "Paddy_Healthy",
+                        0.010179606266319752
+                    ]
+                ]
+            },
+            "resnet50": {
+                "predicted_class": "Paddy_Bacterial_Panicle_Blight",
+                "confidence": 0.8616339564323425,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Paddy_Bacterial_Panicle_Blight",
+                        0.8616339564323425
+                    ],
+                    [
+                        "Paddy_Dead_Heart",
+                        0.13191401958465576
+                    ],
+                    [
+                        "Paddy_Downy_Mildew",
+                        0.00146087899338454
+                    ]
+                ]
+            }
+        }
+    },
+    "test3.png": {
+        "ground_truth": "Tomato_Target_Spot",
+        "predictions": {
+            "efficientnetb0": {
+                "predicted_class": "Potato_Early_Blight",
+                "confidence": 0.9999939203262329,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Potato_Early_Blight",
+                        0.9999939203262329
+                    ],
+                    [
+                        "Potato_Late_Blight",
+                        6.134444447525311e-06
+                    ],
+                    [
+                        "Tomato_Target_Spot",
+                        2.805614627340164e-13
+                    ]
+                ]
+            },
+            "densenet121": {
+                "predicted_class": "Potato_Early_Blight",
+                "confidence": 0.9999998807907104,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Potato_Early_Blight",
+                        0.9999998807907104
+                    ],
+                    [
+                        "Potato_Late_Blight",
+                        1.70050938663735e-07
+                    ],
+                    [
+                        "Potato_Healthy",
+                        6.370965757398733e-19
+                    ]
+                ]
+            },
+            "mobilenetv2": {
+                "predicted_class": "Potato_Early_Blight",
+                "confidence": 1.0,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Potato_Early_Blight",
+                        1.0
+                    ],
+                    [
+                        "Potato_Late_Blight",
+                        8.518393768142118e-10
+                    ],
+                    [
+                        "Potato_Healthy",
+                        7.154453441955649e-23
+                    ]
+                ]
+            },
+            "resnet50": {
+                "predicted_class": "Potato_Early_Blight",
+                "confidence": 0.9999996423721313,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Potato_Early_Blight",
+                        0.9999996423721313
+                    ],
+                    [
+                        "Potato_Late_Blight",
+                        3.912175827736064e-07
+                    ],
+                    [
+                        "Tomato_Target_Spot",
+                        1.1150446749741069e-14
+                    ]
+                ]
+            }
+        }
+    },
+    "test4.png": {
+        "ground_truth": "Tomato_Mosaic_Virus",
+        "predictions": {
+            "efficientnetb0": {
+                "predicted_class": "Tomato_Yellow_Leaf_Curl_Virus",
+                "confidence": 0.999998927116394,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Tomato_Yellow_Leaf_Curl_Virus",
+                        0.999998927116394
+                    ],
+                    [
+                        "Tomato_Mosaic_Virus",
+                        8.697424505044182e-07
+                    ],
+                    [
+                        "Tomato_Spider_Mites",
+                        2.939710270766227e-07
+                    ]
+                ]
+            },
+            "densenet121": {
+                "predicted_class": "Tomato_Yellow_Leaf_Curl_Virus",
+                "confidence": 1.0,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Tomato_Yellow_Leaf_Curl_Virus",
+                        1.0
+                    ],
+                    [
+                        "Tomato_Mosaic_Virus",
+                        8.201019317430439e-17
+                    ],
+                    [
+                        "Tomato_Spider_Mites",
+                        1.2339910156568119e-17
+                    ]
+                ]
+            },
+            "mobilenetv2": {
+                "predicted_class": "Tomato_Yellow_Leaf_Curl_Virus",
+                "confidence": 0.8036438226699829,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Tomato_Yellow_Leaf_Curl_Virus",
+                        0.8036438226699829
+                    ],
+                    [
+                        "Corn_Blight",
+                        0.08861388266086578
+                    ],
+                    [
+                        "Tomato_Mosaic_Virus",
+                        0.06569544225931168
+                    ]
+                ]
+            },
+            "resnet50": {
+                "predicted_class": "Tomato_Yellow_Leaf_Curl_Virus",
+                "confidence": 1.0,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Tomato_Yellow_Leaf_Curl_Virus",
+                        1.0
+                    ],
+                    [
+                        "Tomato_Spider_Mites",
+                        4.005114889136419e-17
+                    ],
+                    [
+                        "Tomato_Mosaic_Virus",
+                        1.7270967673314916e-19
+                    ]
+                ]
+            }
+        }
+    },
+    "test5.png": {
+        "ground_truth": "Corn_Common_Rust",
+        "predictions": {
+            "efficientnetb0": {
+                "predicted_class": "Corn_Common_Rust",
+                "confidence": 0.6154316663742065,
+                "is_correct": true,
+                "top3": [
+                    [
+                        "Corn_Common_Rust",
+                        0.6154316663742065
+                    ],
+                    [
+                        "Corn_Gray_Leaf_Spot",
+                        0.18133990466594696
+                    ],
+                    [
+                        "Corn_Blight",
+                        0.14199315011501312
+                    ]
+                ]
+            },
+            "densenet121": {
+                "predicted_class": "Wheat_Stripe_Rust",
+                "confidence": 0.995140790939331,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Wheat_Stripe_Rust",
+                        0.995140790939331
+                    ],
+                    [
+                        "Wheat_Healthy",
+                        0.003245213069021702
+                    ],
+                    [
+                        "Corn_Common_Rust",
+                        0.001208550063893199
+                    ]
+                ]
+            },
+            "mobilenetv2": {
+                "predicted_class": "Wheat_Stripe_Rust",
+                "confidence": 0.5219271779060364,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Wheat_Stripe_Rust",
+                        0.5219271779060364
+                    ],
+                    [
+                        "Corn_Blight",
+                        0.13603031635284424
+                    ],
+                    [
+                        "Paddy_Bacterial_Panicle_Blight",
+                        0.09333015978336334
+                    ]
+                ]
+            },
+            "resnet50": {
+                "predicted_class": "Corn_Common_Rust",
+                "confidence": 0.700243353843689,
+                "is_correct": true,
+                "top3": [
+                    [
+                        "Corn_Common_Rust",
+                        0.700243353843689
+                    ],
+                    [
+                        "Corn_Blight",
+                        0.13757318258285522
+                    ],
+                    [
+                        "Corn_Gray_Leaf_Spot",
+                        0.08977025747299194
+                    ]
+                ]
+            }
+        }
+    },
+    "test6.png": {
+        "ground_truth": "Tomato_Early_Blight",
+        "predictions": {
+            "efficientnetb0": {
+                "predicted_class": "Potato_Early_Blight",
+                "confidence": 0.18807655572891235,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Potato_Early_Blight",
+                        0.18807655572891235
+                    ],
+                    [
+                        "Corn_Gray_Leaf_Spot",
+                        0.13064931333065033
+                    ],
+                    [
+                        "Potato_Late_Blight",
+                        0.0881962850689888
+                    ]
+                ]
+            },
+            "densenet121": {
+                "predicted_class": "Potato_Early_Blight",
+                "confidence": 0.9999313354492188,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Potato_Early_Blight",
+                        0.9999313354492188
+                    ],
+                    [
+                        "Potato_Late_Blight",
+                        6.708676664857194e-05
+                    ],
+                    [
+                        "Corn_Common_Rust",
+                        1.2261078836672823e-06
+                    ]
+                ]
+            },
+            "mobilenetv2": {
+                "predicted_class": "Potato_Early_Blight",
+                "confidence": 0.6670915484428406,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Potato_Early_Blight",
+                        0.6670915484428406
+                    ],
+                    [
+                        "Paddy_Bacterial_Panicle_Blight",
+                        0.05438968539237976
+                    ],
+                    [
+                        "Potato_Late_Blight",
+                        0.04129407927393913
+                    ]
+                ]
+            },
+            "resnet50": {
+                "predicted_class": "Potato_Early_Blight",
+                "confidence": 0.9824981093406677,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Potato_Early_Blight",
+                        0.9824981093406677
+                    ],
+                    [
+                        "Potato_Late_Blight",
+                        0.015231921337544918
+                    ],
+                    [
+                        "Corn_Blight",
+                        0.0007328781066462398
+                    ]
+                ]
+            }
+        }
+    },
+    "test7.png": {
+        "ground_truth": "Tomato_Late_Blight",
+        "predictions": {
+            "efficientnetb0": {
+                "predicted_class": "Potato_Late_Blight",
+                "confidence": 0.4775110185146332,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Potato_Late_Blight",
+                        0.4775110185146332
+                    ],
+                    [
+                        "Paddy_Blast",
+                        0.08209355175495148
+                    ],
+                    [
+                        "Paddy_Tungro",
+                        0.06410005688667297
+                    ]
+                ]
+            },
+            "densenet121": {
+                "predicted_class": "Wheat_Healthy",
+                "confidence": 0.28747066855430603,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Wheat_Healthy",
+                        0.28747066855430603
+                    ],
+                    [
+                        "Wheat_Stripe_Rust",
+                        0.2873324155807495
+                    ],
+                    [
+                        "Wheat_Septoria",
+                        0.23304592072963715
+                    ]
+                ]
+            },
+            "mobilenetv2": {
+                "predicted_class": "Paddy_Downy_Mildew",
+                "confidence": 0.23206105828285217,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Paddy_Downy_Mildew",
+                        0.23206105828285217
+                    ],
+                    [
+                        "Paddy_Bacterial_Leaf_Streak",
+                        0.21861250698566437
+                    ],
+                    [
+                        "Paddy_Blast",
+                        0.11716601997613907
+                    ]
+                ]
+            },
+            "resnet50": {
+                "predicted_class": "Paddy_Downy_Mildew",
+                "confidence": 0.11858296394348145,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Paddy_Downy_Mildew",
+                        0.11858296394348145
+                    ],
+                    [
+                        "Wheat_Stripe_Rust",
+                        0.10366900265216827
+                    ],
+                    [
+                        "Paddy_Hispa",
+                        0.0802658200263977
+                    ]
+                ]
+            }
+        }
+    },
+    "test8.png": {
+        "ground_truth": "Tomato_Early_Blight",
+        "predictions": {
+            "efficientnetb0": {
+                "predicted_class": "Paddy_Bacterial_Leaf_Streak",
+                "confidence": 0.28607699275016785,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Paddy_Bacterial_Leaf_Streak",
+                        0.28607699275016785
+                    ],
+                    [
+                        "Paddy_Bacterial_Panicle_Blight",
+                        0.1997009813785553
+                    ],
+                    [
+                        "Paddy_Hispa",
+                        0.08640571683645248
+                    ]
+                ]
+            },
+            "densenet121": {
+                "predicted_class": "Wheat_Stripe_Rust",
+                "confidence": 0.6759539246559143,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Wheat_Stripe_Rust",
+                        0.6759539246559143
+                    ],
+                    [
+                        "Potato_Late_Blight",
+                        0.10811516642570496
+                    ],
+                    [
+                        "Wheat_Healthy",
+                        0.07274792343378067
+                    ]
+                ]
+            },
+            "mobilenetv2": {
+                "predicted_class": "Paddy_Bacterial_Panicle_Blight",
+                "confidence": 0.4675336182117462,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Paddy_Bacterial_Panicle_Blight",
+                        0.4675336182117462
+                    ],
+                    [
+                        "Paddy_Bacterial_Leaf_Streak",
+                        0.24021004140377045
+                    ],
+                    [
+                        "Paddy_Blast",
+                        0.08086211234331131
+                    ]
+                ]
+            },
+            "resnet50": {
+                "predicted_class": "Corn_Common_Rust",
+                "confidence": 0.6214195489883423,
+                "is_correct": false,
+                "top3": [
+                    [
+                        "Corn_Common_Rust",
+                        0.6214195489883423
+                    ],
+                    [
+                        "Corn_Blight",
+                        0.1509682685136795
+                    ],
+                    [
+                        "Corn_Gray_Leaf_Spot",
+                        0.038798607885837555
+                    ]
+                ]
+            }
+        }
+    }
+}
