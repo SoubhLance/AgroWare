@@ -49,6 +49,7 @@ Model_training/dataset_cache/
 Model_training/data_output/
 data/yolo_agroware/
 data/yolo_lesion/
+data/yolo_lesion_cache/
 
 # ----- YOLO stage-1 outputs -----
 outputs/
