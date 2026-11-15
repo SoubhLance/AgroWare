@@ -1,0 +1,72 @@
+{
+  "yolo26s": {
+    "model": "yolo26s.pt",
+    "weights": "models/yolo/yolo26s_plantdoc_leaf_best.pt",
+    "run_dir": "runs/yolo/yolo26s_leaf_20261115_173608_b16",
+    "ultralytics": "8.4.213",
+    "dataset": "PlantDoc object detection (single class 'leaf')",
+    "dataset_images": {
+      "test": 236,
+      "train": 1818,
+      "val": 513
+    },
+    "hyperparameters": {
+      "epochs": 100,
+      "patience": 20,
+      "imgsz": 640,
+      "batch": 16,
+      "seed": 42,
+      "amp": true,
+      "deterministic": true,
+      "mosaic": 1.0,
+      "close_mosaic": 10,
+      "hsv_h": 0.015,
+      "hsv_s": 0.6,
+      "hsv_v": 0.4,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "degrees": 10.0,
+      "translate": 0.1,
+      "scale": 0.5,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "mixup": 0.0
+    },
+    "epochs_trained": 100,
+    "best_epoch": 89,
+    "val": {
+      "overall": {
+        "mAP50": 0.7958699168078966,
+        "mAP50_95": 0.5367744861956839,
+        "precision": 0.7555854214675259,
+        "recall": 0.715829281469476
+      },
+      "per_class_AP": {
+        "leaf": {
+          "AP50": 0.7958699168078966,
+          "AP50_95": 0.5367744861956839,
+          "precision": 0.7555854214675259,
+          "recall": 0.715829281469476
+        }
+      }
+    },
+    "test": {
+      "overall": {
+        "mAP50": 0.9207315276269155,
+        "mAP50_95": 0.6952967763068918,
+        "precision": 0.8691546907704719,
+        "recall": 0.8817639160453596
+      },
+      "per_class_AP": {
+        "leaf": {
+          "AP50": 0.9207315276269155,
+          "AP50_95": 0.6952967763068918,
+          "precision": 0.8691546907704719,
+          "recall": 0.8817639160453596
+        }
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "timestamp": "20261115_173608"
+  }
+}
