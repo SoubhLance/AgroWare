@@ -444,6 +444,25 @@ def label_conflicts():
     plt.close(fig)
 
 
+# photo-heavy figures go into the PDF as JPEG (quality 90) to keep it small; charts/curves stay PNG
+JPEG_FIGS = [
+    *(f"{m}_confusion_matrix" for m in ("resnet50", "mobilenetv2", "efficientnetb0", "densenet121")),
+    "leaf_yolo_predictions",
+    "lesion_v2_predictions",
+    "rldd_label_conflicts",
+    "two_stage_domain_gap",
+]
+
+
+def to_jpeg():
+    for stem in JPEG_FIGS:
+        png = OUT / f"{stem}.png"
+        im = Image.open(png)
+        dpi = im.info.get("dpi", (DPI, DPI))
+        im.convert("RGB").save(OUT / f"{stem}.jpg", quality=90, optimize=True, dpi=dpi)
+        png.unlink()
+
+
 if __name__ == "__main__":
     copies()
     workflow()
@@ -451,4 +470,5 @@ if __name__ == "__main__":
     label_conflicts()
     leaf_predictions()
     lesion_predictions()
+    to_jpeg()
     print("figures written to", OUT)

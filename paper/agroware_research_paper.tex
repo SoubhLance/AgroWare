@@ -212,7 +212,10 @@ where $N$ is the number of training images and $n_c$ the number in class $c$. Wi
 
 \rihead{Classification metrics} With $TP_c$, $FP_c$ and $FN_c$ the true positives, false positives and false negatives for class $c$:
 \begin{equation}
-P_c = \frac{TP_c}{TP_c+FP_c}, \quad R_c = \frac{TP_c}{TP_c+FN_c}, \quad F1_c = \frac{2P_cR_c}{P_c+R_c}
+\begin{gathered}
+P_c = \frac{TP_c}{TP_c+FP_c}, \qquad R_c = \frac{TP_c}{TP_c+FN_c}, \\
+F1_c = \frac{2P_cR_c}{P_c+R_c}
+\end{gathered}
 \label{eq:prf}
 \end{equation}
 Accuracy is $\sum_c TP_c / N_{test}$, and macro-F1 is the unweighted mean of $F1_c$ over the classes considered.
@@ -231,7 +234,10 @@ mAP50 uses $\tau = 0.5$; mAP50-95 averages mAP over $\tau \in \{0.50, 0.55, \dot
 
 \rihead{Near-duplicate rule} Two images $a$ and $b$ are treated as the same photograph when
 \begin{equation}
-\max_{v \in V} \cos\!\big(f(a), f(v(b))\big) \geq 0.55 \;\;\text{and}\;\; I_{\mathrm{RANSAC}}(a,b) \geq 14
+\begin{gathered}
+\max_{v \in V} \cos\!\big(f(a), f(v(b))\big) \geq 0.55 \\
+\text{and} \;\; I_{\mathrm{RANSAC}}(a,b) \geq 14
+\end{gathered}
 \label{eq:dup}
 \end{equation}
 where $f$ is the EfficientNet-B0 feature map, $V$ the set of eight rotation and mirror views, and $I_{\mathrm{RANSAC}}$ the number of SIFT inliers under the fitted affine transform.
@@ -326,20 +332,20 @@ EfficientNet-B0 gave the best accuracy with the second-smallest parameter count,
 \begin{figure}[!t]
 \centering
 \begin{subfigure}{0.48\linewidth}
-  \includegraphics[width=\linewidth]{resnet50_confusion_matrix.png}
+  \includegraphics[width=\linewidth]{resnet50_confusion_matrix.jpg}
   \caption{ResNet50}
 \end{subfigure}
 \begin{subfigure}{0.48\linewidth}
-  \includegraphics[width=\linewidth]{mobilenetv2_confusion_matrix.png}
+  \includegraphics[width=\linewidth]{mobilenetv2_confusion_matrix.jpg}
   \caption{MobileNetV2}
 \end{subfigure}
 
 \begin{subfigure}{0.48\linewidth}
-  \includegraphics[width=\linewidth]{efficientnetb0_confusion_matrix.png}
+  \includegraphics[width=\linewidth]{efficientnetb0_confusion_matrix.jpg}
   \caption{EfficientNet-B0}
 \end{subfigure}
 \begin{subfigure}{0.48\linewidth}
-  \includegraphics[width=\linewidth]{densenet121_confusion_matrix.png}
+  \includegraphics[width=\linewidth]{densenet121_confusion_matrix.jpg}
   \caption{DenseNet121}
 \end{subfigure}
 \caption{Confusion matrices (image counts) on the original 25-class test set. Off-diagonal mass is concentrated in the paddy block.}
@@ -395,7 +401,7 @@ These results are consistent with earlier observations that several rice disease
 \end{subfigure}
 
 \begin{subfigure}{\linewidth}
-  \includegraphics[width=\linewidth]{leaf_yolo_predictions.png}
+  \includegraphics[width=\linewidth]{leaf_yolo_predictions.jpg}
   \caption{Predictions on PlantDoc test images}
 \end{subfigure}
 \caption{YOLO26s leaf detector trained on PlantDoc.}
@@ -429,7 +435,7 @@ The conflicting labels deserve attention. In 341 verified pairs, the same rice p
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth]{rldd_label_conflicts.png}
+\includegraphics[width=\linewidth]{rldd_label_conflicts.jpg}
 \caption{Examples of verified same-photograph pairs in the rice lesion data that carry conflicting labels (blast in one copy, brown spot in the other). SIFT inlier counts are shown for each pair.}
 \label{fig:conflicts}
 \end{figure}
@@ -514,7 +520,7 @@ wheat\_powdery\_mildew  & 0.666 & 0.605 & $-0.061$ \\
 
 \vspace{4pt}
 \begin{subfigure}{0.98\textwidth}
-  \includegraphics[width=\linewidth]{lesion_v2_predictions.png}
+  \includegraphics[width=\linewidth]{lesion_v2_predictions.jpg}
   \caption{Lesion predictions on held-out test images (paddy and wheat)}
 \end{subfigure}
 \caption{YOLO26s lesion detector for paddy and wheat.}
@@ -548,7 +554,7 @@ This is a domain-shift failure and not a fault in the pipeline. The same code fo
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth]{two_stage_domain_gap.png}
+\includegraphics[width=\linewidth]{two_stage_domain_gap.jpg}
 \caption{Domain gap between the paddy classification images (canopy views, top) and the lesion training images (close-up rice leaves from RLDDv2, bottom).}
 \label{fig:gap}
 \end{figure}
