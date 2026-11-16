@@ -1,0 +1,647 @@
+% ============================================================
+%  AgroWare research paper -- Indian Journal of Agricultural Sciences (IJAS) layout
+%  Research-oriented rewrite (v2): disease recognition only.
+%  System/backend, crop recommendation, remedy KB and API sections removed.
+%  All numbers come from the committed experiment outputs (see figure/table notes).
+%  Lines marked "% VERIFY" need a final check by the authors before submission.
+% ============================================================
+\documentclass[9pt,twoside]{extarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[a4paper,margin=1.9cm,columnsep=0.6cm,headsep=12pt,foot=0.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{ragged2e}
+\usepackage{placeins}
+\usepackage{balance}
+
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+\captionsetup[figure]{labelfont=bf,labelsep=period,font=small,justification=justified,singlelinecheck=false,skip=4pt}
+\captionsetup[table]{labelfont=bf,labelsep=period,font=small,justification=justified,singlelinecheck=false,skip=4pt,position=top}
+
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.7}
+\setlength{\floatsep}{8pt plus 3pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 3pt minus 3pt}
+\setlength{\intextsep}{9pt plus 3pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\emergencystretch}{1.5em}
+
+\titleformat{\section}{\centering\bfseries\fontsize{10}{12}\selectfont}{}{0em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\rihead}[1]{\noindent\textit{#1}: }
+\newcommand{\parhead}[1]{\par\noindent\textit{#1}: }
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\justifying
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[LE]{\footnotesize\thepage\quad SAINI \textit{ET AL.}\quad[\textit{Indian Journal of Agricultural Sciences}]}
+\fancyhead[RO]{\footnotesize[\textit{Leakage-aware plant disease recognition and lesion detection}]\quad\thepage}
+\fancyfoot[C]{\footnotesize\fbox{\thepage}}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\footnotesize\fbox{\thepage}}
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\twocolumn[
+{\centering
+\rule{\textwidth}{0.6pt}\\[10pt]
+{\large\bfseries Leakage-aware benchmarking of CNN backbones and YOLO-based lesion detection for multi-crop plant disease recognition\par}
+\vspace{6pt}
+{\normalsize PIYUSH SAINI$^1$, SOUBHIK SADHU$^2$ and KIRUTHIKA M$^{3*}$\par}
+\vspace{4pt}
+{\footnotesize\textit{Department of Computational Intelligence, SRM Institute of Science and Technology,
+Kattankulathur, Chennai, Tamil Nadu, India}\par}
+\vspace{4pt}
+{\footnotesize Received: --- ; Accepted: ---\par}
+\vspace{8pt}
+\rule{\textwidth}{0.6pt}\\[10pt]
+\par}
+
+\vspace{2pt}
+{\centering\bfseries\fontsize{10}{12}\selectfont ABSTRACT\par}
+\vspace{4pt}
+
+\noindent Deep learning models for plant disease recognition often report very high accuracy, but these figures are frequently obtained on test sets that share images with the training data and on photographs much cleaner than those taken in a field. In this study, four ImageNet-pretrained CNN backbones (ResNet50, MobileNetV2, EfficientNet-B0 and DenseNet121) were benchmarked on a 15,000-image dataset of 25 disease classes from corn, paddy, potato, tomato and wheat, and the evaluation itself was then audited. A content-hash check found 419 groups of byte-identical images, 88 of which crossed from the training set into the test set under the original random split. Removing the 95 affected test images reduced accuracy by 0.54--0.87 percentage points, changed macro-F1 by at most 0.2 points and left the ranking intact; EfficientNet-B0 remained the best model at 81.67\% accuracy (macro-F1 81.82). Paddy was the weakest crop for every backbone, with paddy macro-F1 of 44.0--61.2 against 92.2--95.9 for the remaining crops. To add spatial evidence, two YOLO26s detectors were trained. A single-class leaf detector trained on PlantDoc reached mAP50 of 0.796 on validation and 0.921 on test. A six-class lesion detector for paddy and wheat was built from two public datasets after removing augmentation copies, verifying near-duplicates with SIFT--RANSAC matching and discarding 217 rice images whose duplicates carried conflicting blast and brown-spot labels; it reached a test mAP50 of 0.550 at 1024 px (0.521 at 640 px). When used in front of the classifier on paddy test images, however, the lesion detector responded on fewer than 2\% of images and paddy macro-F1 stayed at 60.6. The gap between close-up training images and wide canopy photographs explains this result. The findings argue for leakage-aware data splits and domain-matched lesion annotation before detection-guided pipelines are put into practice.
+
+\vspace{4pt}
+\noindent\textbf{Keywords}: Data leakage, Domain shift, EfficientNet, Lesion detection, Paddy disease, YOLO26
+\vspace{8pt}
+]
+
+\footnotetext[1]{Research Scholar, Department of Computational Intelligence (Email: ps4726@srmist.edu.in)}
+\footnotetext[2]{Research Scholar, Department of Computational Intelligence (Email: ss3247@srmist.edu.in)}
+\footnotetext[3]{*Corresponding author, Department of Computational Intelligence (Email: kiruthim4@srmist.edu.in)}
+
+% =====================================================================
+% INTRODUCTION (no heading, per IJAS convention)
+% =====================================================================
+
+Plant diseases and pests remove a large share of attainable crop output every year, and the losses fall hardest on smallholder farms where expert diagnosis is rarely close at hand (FAO 2023). Image-based diagnosis with deep learning has therefore attracted steady attention. Early work on the PlantVillage collection (Hughes and Salath\'{e} 2015) reported accuracies above 99\% with convolutional neural networks (CNNs) (Mohanty \textit{et al.} 2016, Ferentinos 2018), and transfer learning from ImageNet has since become the standard starting point for new crops and classes (Brahimi \textit{et al.} 2017, Kamilaris and Prenafeta-Bold\'{u} 2018).
+
+The same studies also showed how fragile these numbers are. Accuracy fell sharply when models trained on laboratory images were tested on field photographs (Mohanty \textit{et al.} 2016, Ferentinos 2018), and later surveys describe drops from the high 90s to roughly 70--85\% once background clutter and uneven lighting enter the picture (Barbedo 2018, Shafay \textit{et al.} 2025). Part of the problem lies in the datasets themselves. A classifier trained on only eight background pixels of PlantVillage images still reached 49\% accuracy, far above chance, which points to capture bias that a deep model can exploit (Noyan 2022). More generally, overlap between training and test data, known as leakage, inflates reported performance across many fields that use machine learning (Kapoor and Narayanan 2023). In image benchmarks, near-duplicate images shared between training and test sets (Barz and Denzler 2020) and mislabelled test images (Northcutt \textit{et al.} 2021) can be enough to change which model appears best.
+
+Object detection offers a second route. Instead of assigning one label to a whole image, a detector localises leaves or lesions, which suits field images with several leaves, mixed infections or cluttered backgrounds (Singh \textit{et al.} 2020). Lesion-level analysis has been shown to improve recognition when whole-leaf images are ambiguous (Barbedo 2019), and single-stage YOLO detectors (Redmon \textit{et al.} 2016) are now widely applied to rice and wheat diseases (Jiang \textit{et al.} 2024, Fan \textit{et al.} 2025, Pan \textit{et al.} 2025). The most recent Ultralytics release, YOLO26, removes non-maximum suppression at inference and changes label assignment to give small objects more positive samples (Jocher \textit{et al.} 2026), a property that is directly relevant to small disease spots.
+
+This study combines both lines of work and asks a practical question: how much of the reported performance of a multi-crop disease classifier survives a careful check of its evaluation data, and can a lesion detector help where the classifier is weakest? The contributions are as follows:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item A controlled comparison of four CNN backbones (ResNet50, MobileNetV2, EfficientNet-B0 and DenseNet121) trained under one protocol on a 25-class, five-crop dataset of 15,000 images;
+    \item A duplicate audit of that dataset and a re-evaluation of all four models on a leakage-free test subset, showing the size of the leakage effect and confirming that the paddy classes set the accuracy ceiling;
+    \item A YOLO26s leaf detector trained on the PlantDoc field dataset, with an analysis of why its validation and test scores differ;
+    \item A curated six-class paddy and wheat lesion detection set, in which augmentation copies, near-duplicates and 217 conflicting-label rice images were identified and removed, together with a resolution ablation of the lesion detector (640 px against 1024 px);
+    \item A two-stage evaluation that places the lesion detector in front of the classifier, and an analysis of why it does not help on canopy-level paddy images.
+\end{enumerate}
+
+% =====================================================================
+\section*{LITERATURE SURVEY}
+% =====================================================================
+
+\parhead{CNN-based disease classification} PlantVillage, with more than 50,000 single-leaf images on uniform backgrounds, became the default benchmark soon after its release (Hughes and Salath\'{e} 2015). Mohanty \textit{et al.} (2016) reported 99.35\% accuracy on it but noted the fall in accuracy on images from other sources, and Ferentinos (2018) found the same with VGG and GoogLeNet. Transfer learning with fine-tuned upper layers reduces the amount of data needed for each new crop (Brahimi \textit{et al.} 2017), and mobile-oriented work has argued for compact networks such as MobileNetV2 and EfficientNet variants that can run on modest hardware (Ramcharan \textit{et al.} 2017, Sandler \textit{et al.} 2018, Cai \textit{et al.} 2023). For rice specifically, Ning \textit{et al.} (2023) reviewed CNN designs and stressed the trade-off between accuracy, speed and model size. Interpretation studies indicate that CNNs often attend to disease symptoms but can also learn shortcuts from the image background (Toda and Okura 2019).
+
+\parhead{Dataset quality and evaluation} Barbedo (2018) listed the factors that limit deep learning in plant pathology, including small and unrepresentative datasets, background effects and symptoms shared across diseases. Noyan (2022) showed that PlantVillage carries label-correlated capture bias. Outside agriculture, Barz and Denzler (2020) found that 3.3\% of CIFAR-10 and 10\% of CIFAR-100 test images had near-duplicates in the training set, and Kapoor and Narayanan (2023) documented leakage in at least 294 published studies across 17 fields. Northcutt \textit{et al.} (2021) estimated an average label error rate of at least 3.3\% in the test sets of widely used benchmarks and showed that such errors can reverse model rankings. Despite this, duplicate and label audits are seldom reported in plant disease papers.
+
+\parhead{Detection-based approaches} PlantDoc introduced 2,598 field images from 13 plant species with bounding-box annotations and showed that models trained on laboratory images transfer poorly to it (Singh \textit{et al.} 2020). Barbedo (2019) found that classifying individual lesions and spots, rather than whole leaves, improved accuracy because each sample carries a clearer symptom. Recent YOLO variants report high detection accuracy for rice brown spot, blast and bacterial blight (Fan \textit{et al.} 2025, Pan \textit{et al.} 2025) and for wheat stripe and leaf rust across growth stages (Jiang \textit{et al.} 2024). These studies usually train and test within a single source, so they say little about how a detector behaves on images captured in a different way. The present work examines exactly that situation.
+
+% =====================================================================
+\section*{MATERIALS AND METHODS}
+% =====================================================================
+
+\parhead{Study design} The study has three parts (Fig.\ 1). First, four CNN backbones were trained for 25-class image classification and then re-evaluated after a duplicate audit. Second, two YOLO26s detectors were trained: one that localises whole leaves and one that localises individual paddy and wheat lesions. Third, the lesion detector was placed in front of the best classifier to test whether lesion crops improve paddy classification.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{fig1_workflow.png}
+    \caption{Overview of the study. Left: four CNN backbones trained on the 25-class dataset and re-evaluated on a leakage-free test subset. Centre: YOLO26s leaf detector (PlantDoc) and lesion detector (curated paddy and wheat sets). Right: two-stage evaluation in which lesion crops from the detector are passed to EfficientNet-B0.}
+    \label{fig:workflow}
+\end{figure*}
+
+\parhead{Classification dataset} A dataset of 15,000 RGB images covering 25 classes from five crops was assembled, with 600 images per class (Table 1). % VERIFY: confirm the list of image sources below with the dataset records.
+Images were drawn from public plant pathology repositories, including PlantVillage (Hughes and Salath\'{e} 2015) and Kaggle collections, and from field photographs, and were screened manually to remove blurred or clearly mislabelled samples. All images were resized to $224\times224$ pixels before training. The ten paddy classes are photographed mostly as wide canopy views, whereas the other crops are mostly single-leaf close-ups; this difference becomes important later in the paper.
+
+\begin{table}[!ht]
+\caption{Composition of the classification dataset}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Crop} & \textbf{Classes} & \textbf{Images/class} & \textbf{Total} \\
+\midrule
+Corn   & 4  & 600 & 2,400 \\
+Paddy  & 10 & 600 & 6,000 \\
+Potato & 3  & 600 & 1,800 \\
+Tomato & 5  & 600 & 3,000 \\
+Wheat  & 3  & 600 & 1,800 \\
+\midrule
+\textbf{Total} & \textbf{25} & \textbf{600} & \textbf{15,000} \\
+\bottomrule
+\end{tabular}
+\label{tab:dataset}
+\end{table}
+
+The data were shuffled with a fixed seed (42) and split 70/15/15 into training (10,500 images), validation (2,250) and test (2,250) sets. Training images were augmented on the fly with horizontal and vertical flips, rotation up to $20^\circ$, scaling between $0.8\times$ and $1.2\times$ and brightness changes of $\pm30\%$.
+
+\parhead{Duplicate audit and leakage-free test subset} Because the dataset combines several sources, the same photograph can enter it more than once under different file names. Every file was therefore hashed, and files with identical content hashes were grouped. The original split was then rebuilt from its seed so that each group could be traced to the splits it occupied. A leakage-free test subset was formed by removing (i) every test image with an identical copy in the training set and (ii) all but one copy of duplicates inside the test set. The four trained models were evaluated on this subset without any retraining, and the model files were hashed before and after evaluation to confirm that they were unchanged.
+
+\parhead{CNN backbones and training} Four backbones covering three architecture families and roughly a tenfold range in size were compared: ResNet50 (He \textit{et al.} 2016), MobileNetV2 (Sandler \textit{et al.} 2018), EfficientNet-B0 (Tan and Le 2019) and DenseNet121 (Huang \textit{et al.} 2017). Each started from ImageNet weights and received the same classification head: global average pooling, batch normalisation, a 256-unit dense layer with 0.4 dropout, a 128-unit dense layer with 0.3 dropout and a 25-way softmax output.
+
+All models followed the same two-phase schedule. In phase 1 (15 epochs, learning rate $10^{-3}$) only the head was trained. In phase 2 (20 epochs, learning rate $10^{-5}$) the top 30 backbone layers were unfrozen, while batch-normalisation layers were kept frozen. % VERIFY: the ResNet50 notebook used FINE_TUNE_LR = 2e-5 after the batch-size fix; correct this line if so.
+Adam was used throughout, with mixed-precision training on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB) using PyTorch 2.5.1 and CUDA 12.1. The test set was used once, after training was complete.
+
+\parhead{Leaf detection on PlantDoc} The PlantDoc object detection release (Singh \textit{et al.} 2020) was converted to YOLO format with a single class, \textit{leaf}, so that the detector learns where leaves are and leaves disease identity to the classifier. Annotation files were checked before conversion: 11 files with no objects and 2 images whose stored size did not match the file were dropped, out-of-range boxes were clipped, rotated images were corrected from their EXIF orientation, and 11 training images that duplicated test images were removed. The official PlantDoc test split was kept, and 22\% of the training images were held out for validation. The final set contained 1,818 training, 513 validation and 236 test images with 6,583, 1,851 and 452 boxes. PlantDoc is only partly annotated, so some visible leaves have no box; this lowers measured precision.
+
+\parhead{Lesion detection dataset} Lesion-level boxes were taken from two public Roboflow exports. The paddy set (RLDDv2) annotates rice blast, brown spot and healthy leaves on images from the Rice Leaf Bacterial and Fungal Disease Dataset, whose authors note 1,701 original images and 5,188 additional augmented copies (Hasan \textit{et al.} 2023). The wheat set (Wheat-Dataset\_dr) annotates brown rust, powdery mildew, Septoria, yellow (stripe) rust and healthy leaves. Both exports contained only a training split, with every source photograph present as three Roboflow augmentations (Table 6).
+
+Several steps were needed before these data could be split safely. First, exactly one image was kept from each Roboflow augmentation group. Second, the remaining images were searched for near-duplicates, because the rice source already contained rotated and mirrored copies under new file names. Candidate pairs were proposed using cosine similarity between EfficientNet-B0 features computed over eight views of each image (four rotations, with and without mirroring), keeping the 15 nearest neighbours with similarity of at least 0.55. Each candidate was then verified by matching SIFT keypoints (Lowe 2004) and fitting an affine transform with RANSAC (Fischler and Bolles 1981); pairs with at least 14 inliers were treated as the same photograph. Matching was repeated on the mirrored image when the best view was a mirror. On a calibration set of known augmentation pairs, this rule recovered 97.0\% (paddy) and 95.0\% (wheat) of true copies, while different wheat photographs had a 95th-percentile inlier count of only 6. Matched images were grouped by leader clustering, in which an image joins a cluster only if it matches the cluster leader directly, so that weak matches cannot chain unrelated photographs together.
+
+Third, label consistency was checked inside each verified group. In the rice data, 217 images belonged to same-photograph pairs whose main lesion label differed (341 pairs, all blast against brown spot). These images were removed. Fourth, healthy-leaf boxes were deleted, and an image left without boxes was kept as a background image. Finally, whole clusters were assigned to training, validation and test so that each lesion class came close to a 70/20/10 split by box count, and the few images that still linked two splits through a verified match (193 images) were dropped. The final set has 2,401 training, 934 validation and 501 test images, of which 838 are background images (Table 7).
+
+\parhead{Detector training} Both detectors used YOLO26s (Jocher \textit{et al.} 2026) initialised from COCO-pretrained weights and trained with Ultralytics 8.4.213. Settings were shared: up to 100 epochs, early stopping on the validation fitness score, AdamW selected automatically by the library (initial learning rate 0.001), mosaic augmentation switched off for the last 10 epochs, HSV colour jitter, horizontal flips (no vertical flips), rotation up to $10^\circ$, translation 0.1, scale 0.5, mixed precision and seed 42. The leaf detector was trained at 640 px with batch 16. The lesion detector was trained twice: v1 at 640 px with batch 16 and patience 20, and v2 at 1024 px with batch 8 and patience 25. The lesion images are 640 px, so v2 adds no new pixel detail; it only presents small lesions at a larger scale to the network.
+
+\parhead{Two-stage evaluation} The lesion detector (v2) was run on all 898 paddy images in the leakage-free test subset at a confidence threshold of 0.25. Two variants were compared with the whole-image EfficientNet-B0 baseline. In variant A, the highest-confidence lesion box was cropped with 15\% padding and classified by EfficientNet-B0; images without a detection kept the baseline prediction. In variant B, the detector's own class (blast or brown spot) replaced the classifier output when its confidence was at least 0.5. Per-class F1 over the ten paddy classes and the detector hit rate (the share of images with any detection) were recorded.
+
+% =====================================================================
+\section*{MATHEMATICAL FORMULATION}
+% =====================================================================
+
+\rihead{Classification} The head produces logits $u \in \mathbb{R}^{25}$, converted to class probabilities by softmax:
+\begin{equation}
+\hat{y}_c = \frac{e^{u_c}}{\sum_{j=1}^{25} e^{u_j}}, \quad c = 1,\dots,25
+\label{eq:softmax}
+\end{equation}
+and training minimises weighted categorical cross-entropy:
+\begin{equation}
+\mathcal{L} = -\sum_{c=1}^{25} w_c \, y_c \log \hat{y}_c, \qquad w_c = \frac{N}{25\, n_c}
+\label{eq:ce}
+\end{equation}
+where $N$ is the number of training images and $n_c$ the number in class $c$. With balanced classes, $w_c = 1$.
+
+\rihead{Classification metrics} With $TP_c$, $FP_c$ and $FN_c$ the true positives, false positives and false negatives for class $c$:
+\begin{equation}
+P_c = \frac{TP_c}{TP_c+FP_c}, \quad R_c = \frac{TP_c}{TP_c+FN_c}, \quad F1_c = \frac{2P_cR_c}{P_c+R_c}
+\label{eq:prf}
+\end{equation}
+Accuracy is $\sum_c TP_c / N_{test}$, and macro-F1 is the unweighted mean of $F1_c$ over the classes considered.
+
+\rihead{Detection metrics} A predicted box $B_p$ matches a ground-truth box $B_g$ when their intersection over union exceeds a threshold $\tau$:
+\begin{equation}
+\mathrm{IoU}(B_p,B_g) = \frac{|B_p \cap B_g|}{|B_p \cup B_g|}
+\label{eq:iou}
+\end{equation}
+Average precision for class $c$ is the area under its precision--recall curve, $AP_c = \int_0^1 p_c(r)\,dr$, and the mean over $K$ classes gives
+\begin{equation}
+\mathrm{mAP}_{\tau} = \frac{1}{K}\sum_{c=1}^{K} AP_c^{\tau}
+\label{eq:map}
+\end{equation}
+mAP50 uses $\tau = 0.5$; mAP50-95 averages mAP over $\tau \in \{0.50, 0.55, \dots, 0.95\}$ (Lin \textit{et al.} 2014).
+
+\rihead{Near-duplicate rule} Two images $a$ and $b$ are treated as the same photograph when
+\begin{equation}
+\max_{v \in V} \cos\!\big(f(a), f(v(b))\big) \geq 0.55 \;\;\text{and}\;\; I_{\mathrm{RANSAC}}(a,b) \geq 14
+\label{eq:dup}
+\end{equation}
+where $f$ is the EfficientNet-B0 feature map, $V$ the set of eight rotation and mirror views, and $I_{\mathrm{RANSAC}}$ the number of SIFT inliers under the fitted affine transform.
+
+% =====================================================================
+\section*{RESULTS AND DISCUSSION}
+% =====================================================================
+
+\rihead{Duplicate audit} The audit found 419 groups of byte-identical images, covering 838 files (Table 2). Under the original split, 192 groups spread across more than one set, and 88 of them linked a training image to a test image. The duplicates were concentrated in a few classes, chiefly the three potato classes and healthy wheat. One group appeared under two different labels (Corn\_Blight and Corn\_Gray\_Leaf\_Spot), so at least one of those labels is wrong. These findings sit uneasily with the manual screening described earlier and show that visual checks alone do not catch repeated files across sources.
+
+\begin{table}[!ht]
+\caption{Duplicate audit of the classification dataset}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}
+\toprule
+\textbf{Item} & \textbf{Count} \\
+\midrule
+Duplicate groups (files) & 419 (838) \\
+Groups spanning more than one split & 192 \\
+\quad training--test & 88 \\
+\quad training--validation & 87 \\
+\quad validation--test & 17 \\
+Groups with conflicting class labels & 1 \\
+Most affected classes (groups) & Potato\_Healthy (152), \\
+ & Potato\_Late\_Blight (96), \\
+ & Potato\_Early\_Blight (94), \\
+ & Wheat\_Healthy (49) \\
+\midrule
+Original test images & 2,250 \\
+Removed: copy of a training image & 88 \\
+Removed: extra copy within test & 7 \\
+\textbf{Leakage-free test subset} & \textbf{2,155} \\
+\bottomrule
+\end{tabular}
+\label{tab:audit}
+\end{table}
+
+\rihead{Backbone comparison and effect of leakage} Table 3 reports all four backbones on the original test set and on the leakage-free subset. Accuracy fell by 0.54 to 0.87 percentage points, while macro-F1 moved by at most 0.2 points and in two cases rose slightly. No class lost more than 3 F1 points, and the ranking did not change: EfficientNet-B0 was best (81.67\%), followed by DenseNet121 (80.93\%), ResNet50 (77.49\%) and MobileNetV2 (73.13\%). The effect was small because the leaked images belonged almost entirely to classes that the models already recognised with F1 above 92\%. Removing easy, memorised images lowers accuracy slightly but barely changes the per-class picture. The leak was therefore real but did not distort the main conclusions, which is reassuring; it would have mattered far more had the duplicates fallen in the difficult classes.
+
+\begin{table}[!ht]
+\caption{Backbone comparison on the original test set and the leakage-free subset}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Accuracy (\%)}} & \multicolumn{2}{c}{\textbf{Macro-F1}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Backbone} & \textbf{Params} & \textbf{Orig.} & \textbf{Clean} & \textbf{Orig.} & \textbf{Clean} \\
+\midrule
+ResNet50        & 24.07M & 78.04 & 77.49 & 77.69 & 77.88 \\
+MobileNetV2     & 2.59M  & 74.00 & 73.13 & 72.90 & 72.89 \\
+\textbf{EfficientNet-B0} & 4.37M & \textbf{82.36} & \textbf{81.67} & \textbf{81.84} & \textbf{81.82} \\
+DenseNet121     & 7.25M  & 81.47 & 80.93 & 81.17 & 81.28 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Orig.: 2,250 test images; Clean: 2,155 images after removing training duplicates.}
+\label{tab:backbones}
+\end{table}
+
+EfficientNet-B0 gave the best accuracy with the second-smallest parameter count, which agrees with its design goal of balanced scaling (Tan and Le 2019). ResNet50 used about five and a half times as many parameters yet scored lower. This is more likely a result of the shared learning-rate schedule, which was not tuned for a network of that depth, than a sign that the architecture is unsuitable. Training and validation curves (Fig.\ 2) show the expected pattern for all four models: validation loss levels off or dips briefly after unfreezing at epoch 15 and then improves again, with no sign of collapse during fine-tuning.
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{resnet50_training_history.png}
+  \caption{ResNet50}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{mobilenetv2_training_history.png}
+  \caption{MobileNetV2}
+\end{subfigure}
+
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{efficientnetb0_training_history.png}
+  \caption{EfficientNet-B0}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{densenet121_training_history.png}
+  \caption{DenseNet121}
+\end{subfigure}
+\caption{Training and validation accuracy and loss for the four backbones. The dashed line marks the change from phase 1 to phase 2 at epoch 15.}
+\label{fig:history}
+\end{figure}
+
+\rihead{Paddy as the accuracy ceiling} The confusion matrices (Fig.\ 3) show that nearly all errors occur among the ten paddy classes, while corn, potato, tomato and wheat lie close to the diagonal. Table 4 makes this explicit: on the original split, paddy macro-F1 ranged from 44.0 (MobileNetV2) to 61.2 (DenseNet121), compared with 92.2 to 95.9 for the other 15 classes. The ranking of the four models on paddy follows their overall ranking, which suggests that the limitation lies in the paddy images rather than in any one architecture. Because the paddy classes contained almost no duplicates (0--2 removed per class), these low scores are not an artefact of leakage. The weakest classes for EfficientNet-B0 are listed in Table 5; hispa, blast and tungro all fall below 0.50 F1.
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{resnet50_confusion_matrix.png}
+  \caption{ResNet50}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{mobilenetv2_confusion_matrix.png}
+  \caption{MobileNetV2}
+\end{subfigure}
+
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{efficientnetb0_confusion_matrix.png}
+  \caption{EfficientNet-B0}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{densenet121_confusion_matrix.png}
+  \caption{DenseNet121}
+\end{subfigure}
+\caption{Normalised confusion matrices on the 25-class test set. Off-diagonal mass is concentrated in the paddy block.}
+\label{fig:cm}
+\end{figure}
+
+\begin{table}[!ht]
+\caption{Macro-F1 for paddy and non-paddy classes (original test split)}
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Backbone} & \textbf{Paddy (10)} & \textbf{Other crops (15)} \\
+\midrule
+ResNet50        & 53.8 & 93.6 \\
+MobileNetV2     & 44.0 & 92.2 \\
+EfficientNet-B0 & 60.7 & 95.9 \\
+DenseNet121     & 61.2 & 94.5 \\
+\bottomrule
+\end{tabular}
+\label{tab:paddy}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Weakest classes for EfficientNet-B0 by F1 (original test split)}
+\centering
+\footnotesize
+\begin{tabular}{lc}
+\toprule
+\textbf{Class} & \textbf{F1} \\
+\midrule
+Paddy\_Hispa                    & 0.446 \\
+Paddy\_Blast                    & 0.472 \\
+Paddy\_Tungro                   & 0.494 \\
+Paddy\_Downy\_Mildew            & 0.523 \\
+Paddy\_Bacterial\_Leaf\_Blight  & 0.536 \\
+Paddy\_Brown\_Spot              & 0.545 \\
+Corn\_Healthy (for contrast)    & 0.994 \\
+\bottomrule
+\end{tabular}
+\label{tab:weak}
+\end{table}
+
+These results are consistent with earlier observations that several rice diseases share symptoms at early stages and are hard to separate in whole-plant images (Ning \textit{et al.} 2023). In a canopy photograph, the diagnostic spot may cover only a few pixels of a $224\times224$ input, so the classifier has little to work with. This was the motivation for testing a lesion detector.
+
+\rihead{Leaf detection} The YOLO26s leaf detector trained for 100 epochs in 1.7 h and reached mAP50 of 0.796 and mAP50-95 of 0.537 on validation, and 0.921 and 0.695 on test (Table 8). Inference took 2.6 ms per image. The 12-point gap between validation and test does not mean the model generalises better than expected. It reflects the composition of the two sets: PlantDoc test images contain on average 1.92 boxes each, against 3.62 in training and 3.61 in validation, and 68.6\% of test boxes cover more than 10\% of the image, against about 36\% in the other two splits. Fewer, larger leaves are easier to find. The validation figure is therefore the more realistic estimate, and it is also lowered by leaves that are visible but unannotated. The training curves and example predictions are shown in Fig.\ 4. PlantDoc contains no paddy or wheat images, so this detector says nothing about the two crops of most interest here.
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}{\linewidth}
+  \includegraphics[width=\linewidth]{leaf_yolo_results.png}
+  \caption{Training and validation losses and metrics}
+\end{subfigure}
+
+\begin{subfigure}{\linewidth}
+  \includegraphics[width=\linewidth]{leaf_yolo_predictions.png}
+  \caption{Predictions on PlantDoc test images}
+\end{subfigure}
+\caption{YOLO26s leaf detector trained on PlantDoc.}
+\label{fig:leaf}
+\end{figure}
+
+\rihead{Lesion dataset curation} Table 6 traces the lesion data from export to final set. The two sources behaved very differently. The 7,317 wheat files reduced cleanly to 2,439 source photographs, and near-duplicate matching found only small groups (at most 6 photographs). The 1,807 rice photographs, by contrast, collapsed into 347 clusters, with 97\% of photographs sharing a cluster with at least one other image and the largest cluster holding 27. This follows from the rice source, which already included augmented copies before the Roboflow export (Hasan \textit{et al.} 2023). A split by file name alone would have scattered copies of the same leaf across training, validation and test.
+
+\begin{table}[!ht]
+\caption{Curation of the lesion detection data}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Step} & \textbf{Paddy} & \textbf{Wheat} \\
+\midrule
+Exported images            & 5,421 & 7,317 \\
+Source photographs (1 per group) & 1,807 & 2,439 \\
+Near-duplicate clusters    & 347   & 1,925 \\
+Largest cluster            & 27    & 6 \\
+Conflicting-label images removed & 217 & 0 \\
+Images in final set        & 1,421 & 2,415 \\
+\quad training / validation / test & 956 / 309 / 156 & 1,445 / 625 / 345 \\
+\bottomrule
+\end{tabular}
+\label{tab:curation}
+\end{table}
+
+The conflicting labels deserve attention. In 341 verified pairs, the same rice photograph carried a blast label in one copy and a brown-spot label in another (Fig.\ 5). Blast and brown spot are exactly the two classes the detector has to separate, so keeping both copies would have taught the model contradictory targets. Their removal is a small but useful finding for anyone using this public set, and it echoes the broader observation that benchmark labels need checking before results are trusted (Northcutt \textit{et al.} 2021).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{rldd_label_conflicts.png}
+\caption{Examples of verified same-photograph pairs in the rice lesion data that carry conflicting labels (blast in one copy, brown spot in the other). SIFT inlier counts are shown for each pair.}
+\label{fig:conflicts}
+\end{figure}
+
+\begin{table}[!ht]
+\caption{Final lesion detection split by number of boxes}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Class} & \textbf{Train} & \textbf{Val} & \textbf{Test} \\
+\midrule
+paddy\_blast            & 611   & 135 & 102 \\
+paddy\_brown\_spot      & 1,155 & 380 & 193 \\
+wheat\_septoria         & 378   & 114 & 57 \\
+wheat\_stripe\_rust     & 534   & 152 & 76 \\
+wheat\_brown\_rust      & 510   & 145 & 73 \\
+wheat\_powdery\_mildew  & 696   & 201 & 100 \\
+\midrule
+Images (background)     & 2,401 (580) & 934 (171) & 501 (87) \\
+\bottomrule
+\end{tabular}
+\label{tab:lesionsplit}
+\end{table}
+
+\rihead{Lesion detection} Lesion v1 (640 px) stopped early at epoch 49, with its best weights from epoch 29, after 0.83 h of training. It reached mAP50 of 0.532 on validation and 0.521 on test (Table 8). The close agreement between the two splits suggests that the curation removed most of the leakage; the leaf detector, by comparison, showed a 12-point gap. Lesion v2 (1024 px) took 141 s per epoch, about 2.3 times longer, stopped at epoch 67 with its best weights from epoch 42, and improved test mAP50 to 0.550 and test mAP50-95 to 0.218.
+
+\begin{table}[!ht]
+\caption{Detection results for the leaf and lesion detectors}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Validation}} & \multicolumn{2}{c}{\textbf{Test}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Model} & \textbf{mAP50} & \textbf{mAP50-95} & \textbf{mAP50} & \textbf{mAP50-95} \\
+\midrule
+Leaf (PlantDoc, 640 px)     & 0.796 & 0.537 & 0.921 & 0.695 \\
+Lesion v1 (640 px)          & 0.532 & 0.218 & 0.521 & 0.203 \\
+\textbf{Lesion v2 (1024 px)} & \textbf{0.565} & \textbf{0.232} & \textbf{0.550} & \textbf{0.218} \\
+\bottomrule
+\end{tabular}
+\label{tab:detection}
+\end{table}
+
+Per class (Table 9), the gains at 1024 px came mainly from paddy brown spot ($+0.135$), wheat brown rust ($+0.104$) and wheat stripe rust ($+0.046$). Rust pustules are among the smallest targets in the set, so they are the ones most likely to benefit from a larger input. Paddy blast, Septoria and powdery mildew fell slightly. With only 57 to 193 test boxes per class, single-class changes of a few points are within run-to-run noise, and only brown rust and stripe rust improved on both validation and test. Paddy blast remained the hardest lesion class (test AP50 0.325). Two further points apply when reading these numbers. The paddy boxes enclose single lesions, whereas the wheat boxes often enclose a whole infected leaf area, so wheat scores partly measure the detection of diseased regions rather than individual spots. The mAP50-95 values near 0.2 also show that the boxes are placed roughly correctly but are not tight. Training curves and test predictions are shown in Fig.\ 6.
+
+\begin{table}[!ht]
+\caption{Per-class test AP50 of the lesion detector}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+\textbf{Class} & \textbf{v1 (640)} & \textbf{v2 (1024)} & \textbf{Change} \\
+\midrule
+paddy\_blast            & 0.351 & 0.325 & $-0.026$ \\
+paddy\_brown\_spot      & 0.453 & 0.588 & $+0.135$ \\
+wheat\_septoria         & 0.583 & 0.561 & $-0.022$ \\
+wheat\_stripe\_rust     & 0.565 & 0.611 & $+0.046$ \\
+wheat\_brown\_rust      & 0.508 & 0.612 & $+0.104$ \\
+wheat\_powdery\_mildew  & 0.666 & 0.605 & $-0.061$ \\
+\midrule
+\textbf{Mean (mAP50)}   & \textbf{0.521} & \textbf{0.550} & $\mathbf{+0.029}$ \\
+\bottomrule
+\end{tabular}
+\label{tab:lesionclass}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{lesion_v2_results.png}
+  \caption{Training and validation curves (v2, 1024 px)}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{lesion_ap_v1_v2.png}
+  \caption{Per-class test AP50, v1 against v2}
+\end{subfigure}
+
+\vspace{4pt}
+\begin{subfigure}{0.98\textwidth}
+  \includegraphics[width=\linewidth]{lesion_v2_predictions.png}
+  \caption{Lesion predictions on held-out test images (paddy and wheat)}
+\end{subfigure}
+\caption{YOLO26s lesion detector for paddy and wheat.}
+\label{fig:lesion}
+\end{figure*}
+
+\rihead{Two-stage evaluation} The lesion detector did not help the classifier on the paddy test images (Table 10). It found a lesion in only 1.6\% of blast and brown-spot images and 0.6\% of the other paddy classes. Variant A changed three predictions, fixing none and introducing one new error; variant B never triggered, because no detection reached a confidence of 0.5. Paddy macro-F1 stayed at 60.6 in all three settings.
+
+\begin{table}[!ht]
+\caption{Two-stage evaluation on 898 paddy images of the leakage-free test subset}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Baseline} & \textbf{A (crop)} & \textbf{B (override)} \\
+\midrule
+Paddy macro-F1 (10 classes) & 60.6 & 60.6 & 60.6 \\
+Paddy\_Blast F1             & 47.2 & 46.0 & 47.2 \\
+Paddy\_Brown\_Spot F1       & 54.0 & 54.0 & 54.0 \\
+Predictions changed         & --   & 3    & 0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Detector hit rate (conf.\ $\geq$ 0.25): 1.6\% for blast and brown spot, 0.6\% for other paddy classes. Baseline recomputed on paddy images only.}
+\label{tab:twostage}
+\end{table}
+
+This is a domain-shift failure and not a fault in the pipeline. The same code found lesions in 55\% of the detector's own test images. On 120 blast and brown-spot images from the classification dataset it found none at input sizes of 1024, 640 or 256 px, and even with the confidence threshold lowered to 0.05 it fired on only 0--3\% of them. Fig.\ 7 shows the reason. The detector learned from close-ups of single rice leaves in which each lesion occupies a visible patch, while the classification images are wide canopy views at 256 px in which a lesion covers only a few pixels. The four detections that did occur were false alarms on panicles or debris.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{two_stage_domain_gap.png}
+\caption{Domain gap between the lesion training images (close-up rice leaves, top) and the paddy classification images (canopy views, bottom).}
+\label{fig:gap}
+\end{figure}
+
+\rihead{Implications} Three practical lessons follow. First, a duplicate check should be part of every split. It is cheap, and here it changed the headline accuracy by up to 0.9 points; with a different distribution of duplicates the effect could easily be larger. Second, public detection sets need checking before use. The rice set contained both heavy near-duplication and contradictory labels for the two classes it is meant to separate, and either problem alone would have inflated or confused the reported scores. Third, adding a detector does not by itself fix a weak classifier. A detection stage helps only when its training images resemble the images it will see in use. For paddy, this means annotating lesions on canopy-level photographs, or capturing close-up leaf images at inference time, before a two-stage design can be expected to raise accuracy. Lesion-level classification has been reported to help when the lesion is clearly visible (Barbedo 2019); the present results define the condition under which that benefit can be realised.
+
+% =====================================================================
+\section*{CONCLUSION}
+% =====================================================================
+
+This study benchmarked four CNN backbones for 25-class, five-crop disease recognition and checked the evaluation data behind the results. EfficientNet-B0 gave the best accuracy for its size, at 81.67\% on a leakage-free test subset (82.36\% on the original split). A content-hash audit found 419 duplicate groups, 88 of which linked training and test images; removing them lowered accuracy by under one percentage point and left the model ranking unchanged, because the duplicates fell mostly in easy classes. Paddy remained the limiting crop for every backbone. A YOLO26s leaf detector reached test mAP50 of 0.921 on PlantDoc, with validation (0.796) the more realistic figure, and a curated paddy and wheat lesion detector reached test mAP50 of 0.550 at 1024 px. Curating the lesion data exposed heavy near-duplication and 217 rice images with conflicting blast and brown-spot labels. Used in front of the classifier, the lesion detector did not improve paddy recognition, because it was trained on leaf close-ups and tested on canopy photographs.
+
+Several limitations remain. Each CNN was trained once, so repeated-seed runs are needed to confirm the smaller differences between models. The leakage-free subset still shares 17 images with the validation set, which was used for early stopping, and about 100 rice image pairs fall in an uncertain matching range (8--13 inliers) and may still leak. The lesion classes use two box styles, single lesions for paddy and leaf regions for wheat, and only two of the ten paddy diseases have lesion annotations. Lesion labels were not reviewed by a plant pathologist. Future work will annotate lesions directly on canopy-level paddy images, extend lesion labels to the remaining paddy diseases, compare YOLO26s with earlier YOLO versions on the same splits, and test the full pipeline on newly collected field photographs.
+
+\section*{ACKNOWLEDGEMENT}
+
+The authors thank the Department of Computational Intelligence, SRM Institute of Science and Technology, Kattankulathur, for institutional and computational support.
+
+\FloatBarrier
+
+% =====================================================================
+\section*{REFERENCES}
+% =====================================================================
+{\small
+\begin{flushleft}
+
+Barbedo J G A. 2018. Factors influencing the use of deep learning for plant disease recognition. \textit{Biosystems Engineering} \textbf{172}: 84--91.
+
+Barbedo J G A. 2019. Plant disease identification from individual lesions and spots using deep learning. \textit{Biosystems Engineering} \textbf{180}: 96--107.
+
+Barz B and Denzler J. 2020. Do we train on test data? Purging CIFAR of near-duplicates. \textit{Journal of Imaging} \textbf{6}(6): 41.
+
+Brahimi M, Boukhalfa K and Moussaoui A. 2017. Deep learning for tomato diseases: Classification and symptoms visualization. \textit{Applied Artificial Intelligence} \textbf{31}(4): 299--315.
+
+Cai J, Pan R, Lin J, Liu J, Zhang L, Wen X, Chen X and Zhang X. 2023. Improved EfficientNet for corn disease identification. \textit{Frontiers in Plant Science} \textbf{14}: 1224385.
+
+Fan Q, Chen R and Li B. 2025. Rice disease detection method based on multi-scale dynamic feature fusion. \textit{Frontiers in Plant Science} \textbf{16}: 1543986.
+
+FAO. 2023. \textit{The State of Food and Agriculture 2023}. Food and Agriculture Organization of the United Nations, Rome, Italy.
+
+Ferentinos K P. 2018. Deep learning models for plant disease detection and diagnosis. \textit{Computers and Electronics in Agriculture} \textbf{145}: 311--318.
+
+Fischler M A and Bolles R C. 1981. Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography. \textit{Communications of the ACM} \textbf{24}(6): 381--395.
+
+Hasan M, Khatun S, Raihan M A and Uddin A H. 2023. Rice leaf bacterial and fungal disease dataset (Version 2) [Data set]. \textit{Mendeley Data}. https://doi.org/10.17632/hx6f852hw4.2
+
+He K, Zhang X, Ren S and Sun J. 2016. Deep residual learning for image recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), Las Vegas, NV, USA, pp 770--778.
+
+Huang G, Liu Z, van der Maaten L and Weinberger K Q. 2017. Densely connected convolutional networks. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), Honolulu, HI, USA, pp 4700--4708.
+
+Hughes D P and Salath\'{e} M. 2015. An open access repository of images on plant health to enable the development of mobile disease diagnostics. \textit{arXiv preprint arXiv:1511.08060}.
+
+Jiang Q, Wang H, Sun Z, Cao S and Wang H. 2024. YOLOv5s-based image identification of stripe rust and leaf rust on wheat at different growth stages. \textit{Plants} \textbf{13}(20): 2835.
+
+Jocher G, Qiu J, Liu M, Lyu S, Akyon F C and Kalfaoglu M E. 2026. Ultralytics YOLO26: Unified real-time end-to-end vision models. \textit{arXiv preprint arXiv:2606.03748}.
+
+Kamilaris A and Prenafeta-Bold\'{u} F X. 2018. Deep learning in agriculture: A survey. \textit{Computers and Electronics in Agriculture} \textbf{147}: 70--90.
+
+Kapoor S and Narayanan A. 2023. Leakage and the reproducibility crisis in machine-learning-based science. \textit{Patterns} \textbf{4}(9): 100804.
+
+Lin T-Y, Maire M, Belongie S, Hays J, Perona P, Ramanan D, Doll\'{a}r P and Zitnick C L. 2014. Microsoft COCO: Common objects in context. Proceedings of the European Conference on Computer Vision (ECCV), Zurich, Switzerland, pp 740--755.
+
+Lowe D G. 2004. Distinctive image features from scale-invariant keypoints. \textit{International Journal of Computer Vision} \textbf{60}(2): 91--110.
+
+Mohanty S P, Hughes D P and Salath\'{e} M. 2016. Using deep learning for image-based plant disease detection. \textit{Frontiers in Plant Science} \textbf{7}: 1419.
+
+Ning H, Liu S, Zhu Q and Zhou T. 2023. Convolutional neural network in rice disease recognition: Accuracy, speed and lightweight. \textit{Frontiers in Plant Science} \textbf{14}: 1269371.
+
+Northcutt C G, Athalye A and Mueller J. 2021. Pervasive label errors in test sets destabilize machine learning benchmarks. Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks (NeurIPS 2021).
+
+Noyan M A. 2022. Uncovering bias in the PlantVillage dataset. \textit{arXiv preprint arXiv:2206.04374}.
+
+Pan C, Wang S, Wang Y and Liu C. 2025. SSD-YOLO: A lightweight network for rice leaf disease detection. \textit{Frontiers in Plant Science} \textbf{16}: 1643096.
+
+Ramcharan A, Baranowski K, McCloskey P, Ahmed B, Legg J and Hughes D P. 2017. Deep learning for image-based cassava disease detection. \textit{Frontiers in Plant Science} \textbf{8}: 1852.
+
+Redmon J, Divvala S, Girshick R and Farhadi A. 2016. You only look once: Unified, real-time object detection. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), Las Vegas, NV, USA, pp 779--788.
+
+Sandler M, Howard A, Zhu M, Zhmoginov A and Chen L-C. 2018. MobileNetV2: Inverted residuals and linear bottlenecks. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), Salt Lake City, UT, USA, pp 4510--4520.
+
+Shafay M, Hassan T, Owais M, Hussain I, Khawaja S G, Seneviratne L and Werghi N. 2025. Recent advances in plant disease detection: Challenges and opportunities. \textit{Plant Methods} \textbf{21}: 140.
+
+Singh D, Jain N, Jain P, Kayal P, Kumawat S and Batra N. 2020. PlantDoc: A dataset for visual plant disease detection. Proceedings of the 7th ACM IKDD CoDS and 25th COMAD, Hyderabad, India, pp 249--253.
+
+Tan M and Le Q V. 2019. EfficientNet: Rethinking model scaling for convolutional neural networks. Proceedings of the 36th International Conference on Machine Learning (ICML), Long Beach, CA, USA, pp 6105--6114.
+
+Toda Y and Okura F. 2019. How convolutional neural networks diagnose plant disease. \textit{Plant Phenomics} \textbf{2019}: 9237136.
+
+% VERIFY: add the exact Roboflow project owner/year if the journal requires dataset citations for the two lesion exports:
+% RLDDv2 (version 2), https://universe.roboflow.com/nrn-space/rlddv2
+% Wheat-Dataset_dr (version 3), https://universe.roboflow.com/wheatdataset/wheat-dataset_dr-kb98w
+
+\end{flushleft}
+}
+\balance
+
+\end{document}
