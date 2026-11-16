@@ -389,9 +389,34 @@ Corn\_Healthy (for contrast)    & 0.994 \\
 \label{tab:weak}
 \end{table}
 
+Example predictions on held-out test images (Fig.\ 4) show the same pattern. Corn, potato, tomato and wheat leaves are mostly labelled correctly by all four backbones, while the mistakes cluster among paddy canopy images, for example Paddy\_Dead\_Heart predicted as Paddy\_Blast by DenseNet121.
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{resnet50_sample_predictions.jpg}
+  \caption{ResNet50}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{mobilenetv2_sample_predictions.jpg}
+  \caption{MobileNetV2}
+\end{subfigure}
+
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{efficientnetb0_sample_predictions.jpg}
+  \caption{EfficientNet-B0}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{densenet121_sample_predictions.jpg}
+  \caption{DenseNet121}
+\end{subfigure}
+\caption{Predicted against actual labels for sample held-out test images, one panel per backbone.}
+\label{fig:samples}
+\end{figure}
+
 These results are consistent with earlier observations that several rice diseases share symptoms at early stages and are hard to separate in whole-plant images (Ning \textit{et al.} 2023). In a canopy photograph, the diagnostic spot may cover only a few pixels of a $224\times224$ input, so the classifier has little to work with. This was the motivation for testing a lesion detector.
 
-\rihead{Leaf detection} The YOLO26s leaf detector trained for 100 epochs in 1.7 h and reached mAP50 of 0.796 and mAP50-95 of 0.537 on validation, and 0.921 and 0.695 on test (Table 8). Inference took 2.6 ms per image. The 12-point gap between validation and test does not mean the model generalises better than expected. It reflects the composition of the two sets: PlantDoc test images contain on average 1.92 boxes each, against 3.62 in training and 3.61 in validation, and 68.6\% of test boxes cover more than 10\% of the image, against about 36\% in the other two splits. Fewer, larger leaves are easier to find. The validation figure is therefore the more realistic estimate, and it is also lowered by leaves that are visible but unannotated. The training curves and example predictions are shown in Fig.\ 4. PlantDoc contains no paddy or wheat images, so this detector says nothing about the two crops of most interest here.
+\rihead{Leaf detection} The YOLO26s leaf detector trained for 100 epochs in 1.7 h and reached mAP50 of 0.796 and mAP50-95 of 0.537 on validation, and 0.921 and 0.695 on test (Table 8). Inference took 2.6 ms per image. The 12-point gap between validation and test does not mean the model generalises better than expected. It reflects the composition of the two sets: PlantDoc test images contain on average 1.92 boxes each, against 3.62 in training and 3.61 in validation, and 68.6\% of test boxes cover more than 10\% of the image, against about 36\% in the other two splits. Fewer, larger leaves are easier to find. The validation figure is therefore the more realistic estimate, and it is also lowered by leaves that are visible but unannotated. The training curves and example predictions are shown in Fig.\ 5. PlantDoc contains no paddy or wheat images, so this detector says nothing about the two crops of most interest here.
 
 \begin{figure}[!t]
 \centering
@@ -431,7 +456,7 @@ Images in final set        & 1,421 & 2,415 \\
 \label{tab:curation}
 \end{table}
 
-The conflicting labels deserve attention. In 341 verified pairs, the same rice photograph carried a blast label in one copy and a brown-spot label in another (Fig.\ 5). Blast and brown spot are exactly the two classes the detector has to separate, so keeping both copies would have taught the model contradictory targets. Their removal is a small but useful finding for anyone using this public set, and it echoes the broader observation that benchmark labels need checking before results are trusted (Northcutt \textit{et al.} 2021).
+The conflicting labels deserve attention. In 341 verified pairs, the same rice photograph carried a blast label in one copy and a brown-spot label in another (Fig.\ 6). Blast and brown spot are exactly the two classes the detector has to separate, so keeping both copies would have taught the model contradictory targets. Their removal is a small but useful finding for anyone using this public set, and it echoes the broader observation that benchmark labels need checking before results are trusted (Northcutt \textit{et al.} 2021).
 
 \begin{figure}[!t]
 \centering
@@ -483,7 +508,7 @@ Lesion v1 (640 px)          & 0.532 & 0.218 & 0.521 & 0.203 \\
 \label{tab:detection}
 \end{table}
 
-Per class (Table 9), the gains at 1024 px came mainly from paddy brown spot ($+0.135$), wheat brown rust ($+0.104$) and wheat stripe rust ($+0.046$). Rust pustules are among the smallest targets in the set, so they are the ones most likely to benefit from a larger input. Paddy blast, Septoria and powdery mildew fell slightly. With only 57 to 193 test boxes per class, single-class changes of a few points are within run-to-run noise, and only brown rust and stripe rust improved on both validation and test. Paddy blast remained the hardest lesion class (test AP50 0.325). Two further points apply when reading these numbers. The paddy boxes enclose single lesions, whereas the wheat boxes often enclose a whole infected leaf area, so wheat scores partly measure the detection of diseased regions rather than individual spots. The mAP50-95 values near 0.2 also show that the boxes are placed roughly correctly but are not tight. Training curves and test predictions are shown in Fig.\ 6.
+Per class (Table 9), the gains at 1024 px came mainly from paddy brown spot ($+0.135$), wheat brown rust ($+0.104$) and wheat stripe rust ($+0.046$). Rust pustules are among the smallest targets in the set, so they are the ones most likely to benefit from a larger input. Paddy blast, Septoria and powdery mildew fell slightly. With only 57 to 193 test boxes per class, single-class changes of a few points are within run-to-run noise, and only brown rust and stripe rust improved on both validation and test. Paddy blast remained the hardest lesion class (test AP50 0.325). Two further points apply when reading these numbers. The paddy boxes enclose single lesions, whereas the wheat boxes often enclose a whole infected leaf area, so wheat scores partly measure the detection of diseased regions rather than individual spots. The mAP50-95 values near 0.2 also show that the boxes are placed roughly correctly but are not tight. Training curves and test predictions are shown in Fig.\ 7.
 
 \begin{table}[!ht]
 \caption{Per-class test AP50 of the lesion detector}
@@ -550,7 +575,7 @@ Predictions changed         & --   & 3    & 0 \\
 \label{tab:twostage}
 \end{table}
 
-This is a domain-shift failure and not a fault in the pipeline. The same code found lesions in 55\% of the detector's own test images. On 120 blast and brown-spot images from the classification dataset it found none at input sizes of 1024, 640 or 256 px, and even with the confidence threshold lowered to 0.05 it fired on only 0--3\% of them. Fig.\ 7 shows the reason. The detector learned from close-ups of single rice leaves in which each lesion occupies a visible patch, while the classification images are wide canopy views at 256 px in which a lesion covers only a few pixels. Only seven of the 898 images received any detection, all labelled blast with confidence between 0.28 and 0.40; four of these were panicle-blight or dead-heart images in which the box fell on panicles, and only two were true blast images.
+This is a domain-shift failure and not a fault in the pipeline. The same code found lesions in 55\% of the detector's own test images. On 120 blast and brown-spot images from the classification dataset it found none at input sizes of 1024, 640 or 256 px, and even with the confidence threshold lowered to 0.05 it fired on only 0--3\% of them. Fig.\ 8 shows the reason. The detector learned from close-ups of single rice leaves in which each lesion occupies a visible patch, while the classification images are wide canopy views at 256 px in which a lesion covers only a few pixels. Only seven of the 898 images received any detection, all labelled blast with confidence between 0.28 and 0.40; four of these were panicle-blight or dead-heart images in which the box fell on panicles, and only two were true blast images.
 
 \begin{figure}[!t]
 \centering

@@ -444,6 +444,21 @@ def label_conflicts():
     plt.close(fig)
 
 
+def sample_predictions():
+    """Backbone sample-prediction grids, with the old report title baked into the PNG cropped off."""
+    src = {
+        "resnet50": "sample_predictions.png",
+        "mobilenetv2": "mobilenetv2_sample_predictions.png",
+        "efficientnetb0": "efficientnetb0_sample_predictions.png",
+        "densenet121": "densenet121_sample_predictions.png",
+    }
+    for m, name in src.items():
+        im = Image.open(ROOT / "model_output" / f"{m}_pt" / name).convert("RGB")
+        im = im.crop((0, 175, im.width, im.height))  # printed at half-column width: 1600 px is ample
+        im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+        im.save(OUT / f"{m}_sample_predictions.png", dpi=(DPI, DPI))
+
+
 # photo-heavy figures go into the PDF as JPEG (quality 90) to keep it small; charts/curves stay PNG
 JPEG_FIGS = [
     *(f"{m}_confusion_matrix" for m in ("resnet50", "mobilenetv2", "efficientnetb0", "densenet121")),
@@ -451,6 +466,7 @@ JPEG_FIGS = [
     "lesion_v2_predictions",
     "rldd_label_conflicts",
     "two_stage_domain_gap",
+    *(f"{m}_sample_predictions" for m in ("resnet50", "mobilenetv2", "efficientnetb0", "densenet121")),
 ]
 
 
@@ -470,5 +486,6 @@ if __name__ == "__main__":
     label_conflicts()
     leaf_predictions()
     lesion_predictions()
+    sample_predictions()
     to_jpeg()
     print("figures written to", OUT)
