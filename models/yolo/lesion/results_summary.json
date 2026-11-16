@@ -1,0 +1,281 @@
+{
+  "yolo26s": {
+    "model": "yolo26s.pt",
+    "weights": "models/yolo/lesion/yolo26s_lesion_best.pt",
+    "run_dir": "runs/yolo_lesion/yolo26s_lesion_20261116_105800_b16",
+    "ultralytics": "8.4.213",
+    "dataset": "Roboflow RLDDv2 (paddy) + Wheat-Dataset_dr (wheat), unified lesion classes",
+    "classes": [
+      "paddy_blast",
+      "paddy_brown_spot",
+      "wheat_septoria",
+      "wheat_stripe_rust",
+      "wheat_brown_rust",
+      "wheat_powdery_mildew"
+    ],
+    "class_mapping": [
+      {
+        "source": "rldd_v2",
+        "crop": "paddy",
+        "src_id": 0,
+        "src_name": "brownspot",
+        "instances": 7166,
+        "target": "paddy_brown_spot",
+        "rule": "default rule"
+      },
+      {
+        "source": "rldd_v2",
+        "crop": "paddy",
+        "src_id": 1,
+        "src_name": "healthy",
+        "instances": 2434,
+        "target": "DROP_BOX (healthy \u2192 background)",
+        "rule": "default rule"
+      },
+      {
+        "source": "rldd_v2",
+        "crop": "paddy",
+        "src_id": 2,
+        "src_name": "rice blast",
+        "instances": 3500,
+        "target": "paddy_blast",
+        "rule": "default rule"
+      },
+      {
+        "source": "wheat_dr",
+        "crop": "wheat",
+        "src_id": 0,
+        "src_name": "BrownRust",
+        "instances": 2184,
+        "target": "wheat_brown_rust",
+        "rule": "default rule"
+      },
+      {
+        "source": "wheat_dr",
+        "crop": "wheat",
+        "src_id": 1,
+        "src_name": "Healthy",
+        "instances": 1955,
+        "target": "DROP_BOX (healthy \u2192 background)",
+        "rule": "default rule"
+      },
+      {
+        "source": "wheat_dr",
+        "crop": "wheat",
+        "src_id": 2,
+        "src_name": "Mildew",
+        "instances": 3013,
+        "target": "wheat_powdery_mildew",
+        "rule": "default rule"
+      },
+      {
+        "source": "wheat_dr",
+        "crop": "wheat",
+        "src_id": 3,
+        "src_name": "Septoria",
+        "instances": 1716,
+        "target": "wheat_septoria",
+        "rule": "default rule"
+      },
+      {
+        "source": "wheat_dr",
+        "crop": "wheat",
+        "src_id": 4,
+        "src_name": "YellowRust",
+        "instances": 2285,
+        "target": "wheat_stripe_rust",
+        "rule": "default rule"
+      }
+    ],
+    "dataset_images": {
+      "train": 2401,
+      "val": 934,
+      "test": 501
+    },
+    "dataset_composition": {
+      "train": {
+        "images": 2401,
+        "boxes": 3884,
+        "boxes_per_image": 1.62,
+        "background_images": 580,
+        "box_size_pct": {
+          "small (<1% of image)": 37.5,
+          "medium (1-10%)": 26.9,
+          "large (>10%)": 35.6
+        }
+      },
+      "val": {
+        "images": 934,
+        "boxes": 1127,
+        "boxes_per_image": 1.21,
+        "background_images": 171,
+        "box_size_pct": {
+          "small (<1% of image)": 37.7,
+          "medium (1-10%)": 16.0,
+          "large (>10%)": 46.3
+        }
+      },
+      "test": {
+        "images": 501,
+        "boxes": 601,
+        "boxes_per_image": 1.2,
+        "background_images": 87,
+        "box_size_pct": {
+          "small (<1% of image)": 36.6,
+          "medium (1-10%)": 18.0,
+          "large (>10%)": 45.4
+        }
+      }
+    },
+    "instances_per_class": {
+      "paddy_blast": {
+        "train": 611,
+        "val": 135,
+        "test": 102
+      },
+      "paddy_brown_spot": {
+        "train": 1155,
+        "val": 380,
+        "test": 193
+      },
+      "wheat_septoria": {
+        "train": 378,
+        "val": 114,
+        "test": 57
+      },
+      "wheat_stripe_rust": {
+        "train": 534,
+        "val": 152,
+        "test": 76
+      },
+      "wheat_brown_rust": {
+        "train": 510,
+        "val": 145,
+        "test": 73
+      },
+      "wheat_powdery_mildew": {
+        "train": 696,
+        "val": 201,
+        "test": 100
+      }
+    },
+    "hyperparameters": {
+      "epochs": 100,
+      "patience": 20,
+      "imgsz": 640,
+      "batch": 16,
+      "seed": 42,
+      "amp": true,
+      "deterministic": true,
+      "mosaic": 1.0,
+      "close_mosaic": 10,
+      "hsv_h": 0.015,
+      "hsv_s": 0.6,
+      "hsv_v": 0.4,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "degrees": 10.0,
+      "translate": 0.1,
+      "scale": 0.5,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "mixup": 0.0
+    },
+    "epochs_trained": 49,
+    "best_epoch": 29,
+    "val": {
+      "overall": {
+        "mAP50": 0.5324086574916823,
+        "mAP50_95": 0.21758484249709398,
+        "precision": 0.5780469706582354,
+        "recall": 0.5462664579463359
+      },
+      "per_class_AP": {
+        "paddy_blast": {
+          "AP50": 0.4656480668003259,
+          "AP50_95": 0.19432725632530198,
+          "precision": 0.4595711884390604,
+          "recall": 0.5732311910591618
+        },
+        "paddy_brown_spot": {
+          "AP50": 0.5128714028238412,
+          "AP50_95": 0.20782346192435094,
+          "precision": 0.7124196799105716,
+          "recall": 0.41842105263157897
+        },
+        "wheat_septoria": {
+          "AP50": 0.4510157514697745,
+          "AP50_95": 0.15970757845530698,
+          "precision": 0.6430231371078208,
+          "recall": 0.39473684210526316
+        },
+        "wheat_stripe_rust": {
+          "AP50": 0.6995214915371666,
+          "AP50_95": 0.3121170130345633,
+          "precision": 0.6264625604982406,
+          "recall": 0.7105263157894737
+        },
+        "wheat_brown_rust": {
+          "AP50": 0.5531993313138909,
+          "AP50_95": 0.22720430723927354,
+          "precision": 0.42641593665212724,
+          "recall": 0.7172413793103448
+        },
+        "wheat_powdery_mildew": {
+          "AP50": 0.5121959010050948,
+          "AP50_95": 0.2043294380037674,
+          "precision": 0.6003893213415915,
+          "recall": 0.4634419667821926
+        }
+      }
+    },
+    "test": {
+      "overall": {
+        "mAP50": 0.5210364603431236,
+        "mAP50_95": 0.20263549896043492,
+        "precision": 0.5390320491495909,
+        "recall": 0.5466671997027582
+      },
+      "per_class_AP": {
+        "paddy_blast": {
+          "AP50": 0.35134436408869935,
+          "AP50_95": 0.1455397840198202,
+          "precision": 0.5681016810408595,
+          "recall": 0.42558854350894515
+        },
+        "paddy_brown_spot": {
+          "AP50": 0.45283970415705366,
+          "AP50_95": 0.17253788314175952,
+          "precision": 0.36710788596379057,
+          "recall": 0.5077720207253886
+        },
+        "wheat_septoria": {
+          "AP50": 0.583066317821699,
+          "AP50_95": 0.18823397815189533,
+          "precision": 0.628866985554016,
+          "recall": 0.543859649122807
+        },
+        "wheat_stripe_rust": {
+          "AP50": 0.5646019126723332,
+          "AP50_95": 0.21743653964300572,
+          "precision": 0.5767847382130966,
+          "recall": 0.5789473684210527
+        },
+        "wheat_brown_rust": {
+          "AP50": 0.5084340362094109,
+          "AP50_95": 0.2212829217599365,
+          "precision": 0.4256111413193455,
+          "recall": 0.6438356164383562
+        },
+        "wheat_powdery_mildew": {
+          "AP50": 0.6659324271095448,
+          "AP50_95": 0.2707818870461921,
+          "precision": 0.6677198628064377,
+          "recall": 0.58
+        }
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "timestamp": "20261116_105800"
+  }
+}
