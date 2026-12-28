@@ -1,0 +1,108 @@
+{
+  "yolo26s": {
+    "model": "yolo26s.pt",
+    "weights": "models/yolo/yolo26s_plantdoc_leaf_best.pt",
+    "run_dir": "runs/yolo/yolo26s_leaf_20261115_173608_b16",
+    "ultralytics": "8.4.213",
+    "dataset": "PlantDoc object detection (single class 'leaf')",
+    "dataset_images": {
+      "test": 236,
+      "train": 1818,
+      "val": 513
+    },
+    "hyperparameters": {
+      "epochs": 100,
+      "patience": 20,
+      "imgsz": 640,
+      "batch": 16,
+      "seed": 42,
+      "amp": true,
+      "deterministic": true,
+      "mosaic": 1.0,
+      "close_mosaic": 10,
+      "hsv_h": 0.015,
+      "hsv_s": 0.6,
+      "hsv_v": 0.4,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "degrees": 10.0,
+      "translate": 0.1,
+      "scale": 0.5,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "mixup": 0.0
+    },
+    "epochs_trained": 100,
+    "best_epoch": 89,
+    "val": {
+      "overall": {
+        "mAP50": 0.7958699168078966,
+        "mAP50_95": 0.5367744861956839,
+        "precision": 0.7555854214675259,
+        "recall": 0.715829281469476
+      },
+      "per_class_AP": {
+        "leaf": {
+          "AP50": 0.7958699168078966,
+          "AP50_95": 0.5367744861956839,
+          "precision": 0.7555854214675259,
+          "recall": 0.715829281469476
+        }
+      }
+    },
+    "test": {
+      "overall": {
+        "mAP50": 0.9207315276269155,
+        "mAP50_95": 0.6952967763068918,
+        "precision": 0.8691546907704719,
+        "recall": 0.8817639160453596
+      },
+      "per_class_AP": {
+        "leaf": {
+          "AP50": 0.9207315276269155,
+          "AP50_95": 0.6952967763068918,
+          "precision": 0.8691546907704719,
+          "recall": 0.8817639160453596
+        }
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "timestamp": "20261115_173608",
+    "dataset_composition": {
+      "train": {
+        "images": 1818,
+        "boxes": 6583,
+        "boxes_per_image": 3.62,
+        "background_images": 0,
+        "box_size_pct": {
+          "small (<1% of image)": 7.6,
+          "medium (1-10%)": 56.2,
+          "large (>10%)": 36.2
+        }
+      },
+      "val": {
+        "images": 513,
+        "boxes": 1851,
+        "boxes_per_image": 3.61,
+        "background_images": 0,
+        "box_size_pct": {
+          "small (<1% of image)": 8.0,
+          "medium (1-10%)": 55.5,
+          "large (>10%)": 36.5
+        }
+      },
+      "test": {
+        "images": 236,
+        "boxes": 452,
+        "boxes_per_image": 1.92,
+        "background_images": 0,
+        "box_size_pct": {
+          "small (<1% of image)": 0.7,
+          "medium (1-10%)": 30.8,
+          "large (>10%)": 68.6
+        }
+      }
+    },
+    "metric_note": "Val is the realistic figure; test overstates field performance. The PlantDoc TEST split has about half as many leaves per image as train/val and is dominated by large boxes (close-up, mostly single-leaf photos), which are the easiest case for a detector. PlantDoc is also only partially annotated: visible leaves without a box count as false positives, which lowers precision/mAP on the crowded train/val-style images more than on the sparse test images. Report val mAP as the headline number and test mAP with this caveat."
+  }
+}

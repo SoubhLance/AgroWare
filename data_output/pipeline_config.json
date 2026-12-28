@@ -1,6 +1,6 @@
 {
-  "dataset_dir": "d:\\AgrowareV2\\Dataset\\AgroWare_Balanced",
-  "cache_dir": "d:\\AgrowareV2\\dataset_cache",
+  "dataset_dir": "Dataset/AgroWare_Balanced",
+  "cache_dir": "dataset_cache",
   "img_size": 224,
   "batch_size": 8,
   "seed": 42,

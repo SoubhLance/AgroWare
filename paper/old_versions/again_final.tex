@@ -1,0 +1,728 @@
+% ============================================================
+%  AgroWare — Indian Journal of Agricultural Sciences (IJAS) Format
+%  LAYOUT PASS: converted to genuine IJAS two-column journal layout,
+%  matching the official May 2026 IJAS sample article as closely as
+%  practical. This is a formatting/layout pass only — no scientific
+%  content, statistics, methodology, tables, figures, or citations
+%  were altered beyond the requested renumbering/consolidation of
+%  Figs. 1-4 and the full-width treatment of the pipeline figure and
+%  the four-backbone comparison table.
+% ============================================================
+\documentclass[9pt,twoside]{extarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[a4paper,margin=1.9cm,columnsep=0.6cm,headsep=12pt,foot=0.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{abstract}
+\usepackage{ragged2e}
+\usepackage{placeins}
+\usepackage{balance}
+
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+% ------------------------------------------------------------
+% IJAS-style caption formatting: bold label, roman text, tight spacing
+% ------------------------------------------------------------
+\captionsetup[figure]{labelfont=bf,labelsep=period,font=small,justification=justified,singlelinecheck=false,skip=4pt}
+\captionsetup[table]{labelfont=bf,labelsep=period,font=small,justification=justified,singlelinecheck=false,skip=4pt,position=top}
+
+% ------------------------------------------------------------
+% Float placement parameters. The defaults are far too restrictive
+% for a 9pt two-column layout carrying many small tables: LaTeX was
+% refusing them in-column and deferring them, so Tables 2-5 all piled
+% up together on a later page. Loosening topfraction/bottomfraction
+% and raising the per-page float counts lets each small table settle
+% in or beside the paragraph that discusses it.
+% ------------------------------------------------------------
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.7}
+
+% Tighter, more even float separation so no large gaps open up
+\setlength{\floatsep}{8pt plus 3pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 3pt minus 3pt}
+\setlength{\intextsep}{9pt plus 3pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 3pt minus 3pt}
+
+% A little extra line-breaking slack so the narrow 9pt columns do not
+% produce overfull lines. Affects justification only, never wording.
+\setlength{\emergencystretch}{1.5em}
+
+% ------------------------------------------------------------
+% Section heading style: centred, bold, small caps block (matches
+% "MATERIALS AND METHODS" / "RESULTS AND DISCUSSION" in the sample)
+% ------------------------------------------------------------
+\titleformat{\section}{\centering\bfseries\fontsize{10}{12}\selectfont}{}{0em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+% Run-in italic sub-heading, matching sample style e.g. "Seeds:" ...
+\newcommand{\rihead}[1]{\noindent\textit{#1}: }
+% Run-in italic sub-heading with its own paragraph break before it
+\newcommand{\parhead}[1]{\par\noindent\textit{#1}: }
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\justifying
+
+% ------------------------------------------------------------
+% Running headers / footers (verso: author + journal; recto: running title)
+% Boxed page counter at the bottom centre, journal pagination at top,
+% both echoing the layout conventions of the sample article.
+% ------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[LE]{\footnotesize\thepage\quad SAINI AND SADHU\quad[\textit{Indian Journal of Agricultural Sciences}]}
+\fancyhead[RO]{\footnotesize[\textit{AgroWare: AI-Powered Decision Support for Precision Agriculture}]\quad\thepage}
+\fancyfoot[C]{\footnotesize\fbox{\thepage}}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\footnotesize\fbox{\thepage}}
+}
+
+\begin{document}
+
+% =====================================================================
+% TITLE PAGE HEADER BLOCK (journal name / DOI line, IJAS style)
+% =====================================================================
+\thispagestyle{firstpage}
+
+\twocolumn[
+{\centering
+
+\rule{\textwidth}{0.6pt}\\[10pt]
+
+{\large\bfseries AgroWare: An AI-Powered Decision Support System for Smart and Sustainable Precision Agriculture\par}
+\vspace{6pt}
+
+{\normalsize PIYUSH SAINI$^1$, SOUBHIK SADHU$^2$ and Dr.\ KIRUTHIKA M$^3$\par}
+\vspace{4pt}
+
+{\footnotesize\textit{Department of Computational Intelligence, SRM Institute of Science and Technology,
+Kattankulathur, Chennai, Tamil Nadu, India}\par}
+\vspace{4pt}
+
+{\footnotesize Received: --- ; Accepted: ---\par}
+
+\vspace{8pt}
+\rule{\textwidth}{0.6pt}\\[10pt]
+
+\par}
+]
+
+% ---------------------------------------------------------------
+% ABSTRACT + KEYWORDS — kept INSIDE the \twocolumn[...] argument so
+% they typeset full-width on page 1, exactly like the title block
+% above. The two-column body begins only after this closes with "]".
+% ---------------------------------------------------------------
+\vspace{6pt}
+{\centering\bfseries\fontsize{10}{12}\selectfont ABSTRACT\par}
+\vspace{4pt}
+
+\noindent AgroWare is presented as a monitoring platform that allows farmers to track crop conditions from planting through harvest using AI. Smallholder farmers in developing regions typically lack access to precision-agriculture tools, which tend to be built for large commercial operations, priced on subscription, and limited to English-only interfaces. AgroWare addresses this gap by drawing on publicly available agronomic data, pulled together through several APIs, and turning raw environmental and soil information into recommendations a farmer can act on. Data from NASA POWER, SoilGrids, and OpenWeatherMap feeds into two tasks: selecting a suitable crop, and detecting disease early.
+
+Four CNN backbones -- ResNet50, MobileNetV2, EfficientNet-B0, and DenseNet121 -- were trained under an identical pipeline on a dataset of over 15,000 images spanning 25 plant disease classes and compared directly against one another. ResNet50 reached 78.04\% test accuracy, MobileNetV2 reached 74.00\%, EfficientNet-B0 reached 82.36\%, and DenseNet121 reached 81.47\%. Of the four, EfficientNet-B0 gave the best test accuracy along with a validation--test gap of just 0.40\%, so it was chosen as the deployed model. Once a disease is identified, the platform retrieves treatment guidance from a multilingual knowledge base covering chemical treatment, preventive measures, organic alternatives, and severity.
+
+The backend is implemented as a Progressive Web Application built on FastAPI with a PyTorch-based inference service, providing consistent performance across devices and browsers, with server-side API response times remaining low across all endpoints in 30-day production monitoring (Table 6). The resulting system contributes an integrated, explainable, and multilingual decision-support pipeline that combines disease detection, crop recommendation, and remedy guidance within a single, subscription-free platform.
+
+\vspace{4pt}
+\noindent\textbf{Keywords}: Crop recommendation, Decision support system, Disease detection, EfficientNet, Precision agriculture, Random Forest
+\vspace{6pt}
+]
+
+\footnotetext[1]{Research Scholar, Department of Computational Intelligence (Email: ps4726@srmist.edu.in)}
+\footnotetext[2]{Research Scholar, Department of Computational Intelligence (Email: ss3247@srmist.edu.in)}
+\footnotetext[3]{Corresponding author, Department of Computational Intelligence (Email: kiruthim4@srmist.edu.in)}
+
+% =====================================================================
+% INTRODUCTION (no heading, per IJAS convention) — first two-column content
+% =====================================================================
+
+Roughly 2.5 billion people worldwide depend on agriculture for their livelihood, and the sector contributes close to 4\% of global GDP (World Bank 2023). In India alone, about 58\% of the population relies on farming for income. Yet crop diseases and pest infestations wipe out 20--40\% of global productivity every year, a loss the FAO puts at over US\$220 billion (FAO 2023).
+
+Agriculture is in the middle of a shift toward what's often called Agriculture 4.0 -- a mix of AI, IoT, and hybrid cloud-edge computing aimed at boosting yields and shoring up food security (Yu \textit{et al.} 2025, Khaliq \textit{et al.} 2025, Miller \textit{et al.} 2025). But most precision agriculture tools on the market today were built with large commercial farms in mind, which leaves smallholder farmers largely locked out. English-only interfaces, subscription pricing, and systems that assume a certain level of technical infrastructure all get in the way (Kamilaris and Prenafeta-Bold\'{u} 2018).
+
+There's a related problem: many crop diagnostic systems lean heavily on cloud infrastructure that simply isn't reliable in rural areas with patchy or no internet access -- a constraint borne out by a recent systematic review of IoT- and AI-based smart sensing technologies, which identifies connectivity limitations in rural regions as one of the central barriers to adoption alongside high infrastructure cost and limited interoperability (Miller \textit{et al.} 2025). That's part of why lightweight, on-device vision models such as MobileNetV2 matter for real-world deployment (Sandler \textit{et al.} 2018), a direction reinforced by recent lightweight-backbone work showing that a 3.44-million-parameter EfficientNet variant can deliver an average on-device inference time of 92.88 ms on resource-constrained mobile hardware while retaining strong accuracy (Cai \textit{et al.} 2023).
+
+What's missing, in short, is an agricultural intelligence system that's inclusive, multilingual, and cheap enough for smallholder farmers to actually use.
+
+AgroWare was built to fill that gap. It combines open agronomic APIs, optimised machine learning models, and a structured remedy knowledge base into a single platform that runs on an ordinary smartphone.
+
+This work contributes the following:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item An automated feature engineering pipeline that pulls real-time soil and climate data from NASA POWER, SoilGrids, OpenCage, and OpenWeatherMap;
+    \item A purpose-built crop disease image dataset of 15,000 images across 25 disease classes covering five crops, drawn from multiple sources with balanced classes and stratified 70/15/15 splits;
+    \item A head-to-head comparison of four CNN backbones (ResNet50, MobileNetV2, EfficientNet-B0, DenseNet121) for disease detection, trained under one identical pipeline, with EfficientNet-B0 chosen as the deployed model at 82.36\% test accuracy via a two-phase mixed-precision transfer learning approach;
+    \item A structured, multilingual remedy recommendation system built on a curated JSON knowledge base that ties each disease to chemical, organic, and preventive treatments;
+    \item A Random Forest crop recommendation engine reaching 87.4\% validation accuracy, with per-parameter reasoning that farmers can actually follow;
+    \item A microservices architecture for deployment, built to scale and to keep response times low.
+\end{enumerate}
+
+% =====================================================================
+\section*{LITERATURE SURVEY}
+% =====================================================================
+
+The existing work is quite fragmented. Disease detection models seldom tell the farmer what to do next, and the advisory systems that do exist usually handle only one or two languages, which excludes many potential users. Many recommendation engines also never get past the prototype stage: they are not deployed as web services, and nobody reports how they perform in practice.
+
+\parhead{Crop disease detection} The PlantVillage dataset (Hughes and Salath\'{e} 2015) -- over 50,000 images across 26 disease classes -- has become something of a default benchmark for this kind of work. Mohanty \textit{et al.} (2016) reported CNN accuracies of up to 99.35\% on it, but also found that performance dropped sharply once the models were tested on real field images rather than lab photos. Ferentinos (2018) saw the same pattern: VGG and GoogLeNet reached 99.53\% accuracy under controlled conditions, yet generalised poorly when real-world images were introduced. This laboratory-to-field disconnect is not an isolated finding: a recent survey of plant disease detection literature documents that classifiers reporting 95--99\% accuracy under controlled laboratory conditions typically fall to 70--85\% once deployed on real, uncontrolled field images, owing to complex backgrounds and variable illumination (Shafay \textit{et al.} 2025), and a parallel study on potato leaf disease reports an analogous drop from 99.07\% under laboratory conditions to 79.38\% in uncontrolled field settings before targeted optimisation (Sangar and Rajasekar 2025). Brahimi \textit{et al.} (2017) showed that fine-tuning the upper convolutional layers through transfer learning can meaningfully improve domain adaptation, sparing researchers from collecting a fresh dataset every time a new disease class is added. Ramcharan \textit{et al.} (2017) took a more deployment-focused angle, demonstrating that mobile-first strategies work well in low-resource settings and arguing for lightweight on-device inference. AgroWare takes a different path to the same low-resource-friendly goal: rather than running inference on-device, it keeps the trained model on the server and serves predictions through a cloud-hosted PyTorch inference pipeline behind the FastAPI backend, so the client only needs a lightweight PWA rather than any on-device model.
+
+\parhead{Crop recommendation} Nishant \textit{et al.} (2020) got about 86.4\% accuracy with a Random Forest model trained on soil health card data, which lines up closely with AgroWare's own 87.4\%. More recent crop-recommendation work reinforces the case for ensemble tree-based methods in this space: a hybrid Random Forest and Particle Swarm Optimisation feature-selection pipeline feeding an XGBoost classifier, evaluated on multi-district field data from Mizoram and using SMOTE to correct for regional class imbalance, likewise builds on the same RF-centred design philosophy AgroWare follows (Ambeth Kumar \textit{et al.} 2025). Liakos \textit{et al.} (2018), in a broad review of machine learning in precision agriculture, pointed out how rare fully integrated decision support systems still are -- a gap AgroWare tries to close. Ensemble methods are already a common choice in agriculture for tasks like crop selection and fertiliser recommendation, largely because they tend to perform well (Nair \textit{et al.} 2025, B\"{u}lb\"{u}l \textit{et al.} 2026); a recent RF--XGBoost ensemble (RFXG) evaluated across the same twenty-two major crop categories reports a recommendation accuracy of 98\%, underscoring the accuracy ceiling that stacked tree ensembles can reach on this class of problem, even though AgroWare itself opted for a single Random Forest classifier for interpretability (Afzal \textit{et al.} 2025). There's also growing interest in Explainable AI (XAI) within agricultural decision support, with a recent systematic review of the field cataloguing SHAP, LIME, Grad-CAM, and rule-based approaches used since 2020 (Turgut \textit{et al.} 2024, Pai \textit{et al.} 2025), since transparent, justifiable recommendations go a long way toward earning a farmer's trust.
+
+\parhead{Supporting data sources and remedy knowledge bases} Poggio \textit{et al.} (2021) and Chandler \textit{et al.} (2004) have both shown that purely software-based precision agriculture -- built entirely on open soil and climate APIs -- is workable without any on-site sensor hardware. Structured knowledge bases are also becoming the usual choice for remedy recommendation in plant pathology (Toda and Okura 2019), mainly because their output is deterministic and can be audited, which generative approaches cannot offer. Generative AI and foundation models have grown quickly in recent years, but they can hallucinate, and in agriculture that matters: a wrong herbicide or growth regulator recommendation has real consequences. This is a good reason to keep rule-based or deterministic fallbacks in the loop (Elhanashi \textit{et al.} 2026). Hybrid AI architectures that combine several service components have also worked well in smart farming, and pairing predictive ML models with knowledge-based decision layers gives systems that are more robust and scalable (Batistatos \textit{et al.} 2025).
+
+\parhead{Existing limitations and research gap} Most existing approaches still treat image-based disease detection and tabular agronomic data as two separate problems, which leaves decision-making fragmented and gives an incomplete picture of crop health. AgroWare tries to close that gap by fusing multiple data sources through its APIs, combining machine learning and deep learning models, and backing everything with a validated offline remedy knowledge base (Khaliq \textit{et al.} 2025).
+
+Pulling this together, the literature points to a handful of recurring gaps that AgroWare is built to address: (1) poor end-to-end integration, since farmers often have to juggle separate platforms for crop recommendation, disease detection, and treatment guidance (Nishant \textit{et al.} 2020); (2) weak multilingual support, as most systems cover only English or Hindi and leave out a large share of users across India's 22 scheduled languages; (3) high deployment cost, since large architectures like VGG-16 need expensive infrastructure -- AgroWare instead benchmarks four backbones of varying size (Sandler \textit{et al.} 2018, He \textit{et al.} 2016, Tan and Le 2019, Huang \textit{et al.} 2017) and deploys the most efficient strong performer, EfficientNet-B0, as a lightweight PyTorch checkpoint served through the FastAPI inference service; (4) dependence on connectivity, since cloud-based systems break down without reliable internet (Yu \textit{et al.} 2025, Miller \textit{et al.} 2025) -- AgroWare gets around this with a PWA and a locally cached remedy database, so the remedy lookup keeps working offline even when live inference requires connectivity; (5) a lack of real-world validation, since many systems report only lab accuracy and skip deployment testing altogether (Ferentinos 2018, Shafay \textit{et al.} 2025) -- AgroWare instead ships as a lightweight, mobile-friendly PWA backed by a PyTorch inference service; and (6) no real remedy pipeline, since most systems stop at detecting the disease without saying what to do about it (Toda and Okura 2019) -- AgroWare closes that loop with a remedy module that hands back disease-specific, actionable solutions.
+
+\parhead{Positioning of the present work} Against this background, the contribution claimed here is integrative rather than architectural: the individual components -- a fine-tuned CNN classifier, a Random Forest recommender, and a curated remedy knowledge base -- each follow approaches already established in the works reviewed above, but are combined behind a single farmer-facing interface rather than left as separate tools. Table 7 sets the resulting feature set against two categories of existing precision agriculture software, and the remainder of the paper describes how the combined pipeline was built, trained, and measured in deployment.
+
+\rihead{Comparative evaluation} Table 7 lines up AgroWare's feature set against two categories of existing precision agriculture tools: commercial SaaS platforms and open-source advisory web apps, based on publicly documented features rather than head-to-head benchmarking that has not been independently verified. What sets AgroWare apart is the combination: a structured remedy knowledge base, explainable crop recommendations, offline-capable progressive web functionality, multi-source API data fusion, and no subscription cost -- a combination not found together in the tools reviewed.
+
+In line with recent benchmarking work on agronomic feature vectors (Nair \textit{et al.} 2025, B\"{u}lb\"{u}l \textit{et al.} 2026) and on stacked ensemble crop recommenders more broadly (Afzal \textit{et al.} 2025), the deployed Random Forest classifier stays interpretable while remaining competitive on validation accuracy, which matters for building trust with end users.
+
+% ---------------------------------------------------------------
+% Feature comparison (Table 7). Converted from a full-width table*
+% to a single-column table so it can be placed in-column right
+% where it is discussed, instead of being deferred to the top of a
+% later page (which had been dragging it toward the References).
+% footnotesize + tighter tabcolsep + fixed-width wrapped columns
+% keep it inside the 8.3cm text column. No values are altered from
+% the original.
+%
+% NUMBERING NOTE: every other table in this paper is referenced in
+% prose by a hardcoded "Table N" string rather than \ref, so LaTeX's
+% automatic \thetable counter cannot be allowed to run through this
+% relocated table -- doing so silently turns this into "Table 1" and
+% renumbers every table after it, breaking every hardcoded reference
+% downstream. \caption* (from the caption package, already loaded)
+% is used here instead of \caption, so the table counter is left
+% untouched and Tables 1-6 keep their original numbers unchanged.
+% This table keeps the identity "Table 7" it had before relocation.
+% ---------------------------------------------------------------
+\begin{table}[!ht]
+\centering
+\captionsetup{labelformat=empty}
+\caption*{\small\textbf{Table 7.} Feature comparison: AgroWare vs existing solution categories}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.0cm}p{0.95cm}p{1.35cm}p{1.55cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{Agro-Ware} & \textbf{Comm.\ SaaS} & \textbf{Open-Source Adv.} \\
+\midrule
+Crop Recommendation         & Yes & Yes     & No  \\
+Remedy Knowledge Base       & Yes & No      & No \\
+Weather Alerts               & Yes & Yes     & Yes \\
+Digital Marketplace          & Yes & No      & No \\
+Multilingual Output          & Yes & Limited & No \\
+Multi-Source API Fusion      & Yes & Partial & No \\
+Zero Manual Entry            & Yes & No      & No \\
+Explainable Recommendations  & Yes & No      & No \\
+Subscription Required        & No  & Yes     & No \\
+\bottomrule
+\end{tabular}
+\label{tab:comparison}
+\end{table}
+
+\FloatBarrier
+
+% =====================================================================
+\section*{MATERIAL AND METHODS}
+% =====================================================================
+
+\parhead{System architecture} AgroWare is built as a cloud-native microservices system with three layers: a \textit{data ingestion layer} that pulls together soil, climate, and geospatial data from several public APIs; a \textit{cloud backend layer} made up of independently deployed services -- crop recommendation, disease detection, remedy lookup, weather alerts, and a digital marketplace; and a \textit{presentation layer}, a cross-platform Progressive Web App that talks to the backend through an API Gateway.
+
+The backend follows established practice for scalability, security, and resilience in smart farming data ingestion (Kori \textit{et al.} 2025). Fig.\ 1 lays out the combined disease detection and crop recommendation pipeline.
+
+% ---------------------------------------------------------------
+% WIDE FULL-WIDTH FIGURE: combined pipeline (Fig. 1)
+% ---------------------------------------------------------------
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{pipeline.png}
+    \caption{Overall AgroWare decision-support pipeline integrating disease detection and crop recommendation. \textit{Disease detection} (left): a leaf image captured or uploaded by the farmer is resized to $224\times224$ and normalised, classified through the deployed EfficientNet-B0 PyTorch model, and the predicted disease class is routed to the JSON remedy knowledge base for disease-specific, localised remedy generation. \textit{Crop recommendation} (right): a location name and target month supplied by the farmer are geocoded (OpenCage) and combined with multi-API soil/climate retrieval (NASA POWER, SoilGrids, OpenWeatherMap) to build the seven-feature agronomic vector, which is classified through the deployed Random Forest model to yield ranked crop recommendation(s) with per-parameter confidence explanation.}
+    \label{fig:pipeline}
+\end{figure*}
+
+\parhead{Automated feature engineering pipeline} Farmers barely have to type anything in for AgroWare to work -- a location name and a month are enough to build a full agronomic feature vector, through a chain of API calls that runs behind the scenes.
+
+First, the OpenCage API geocodes the input location into WGS84 coordinates. NASA POWER (Chandler \textit{et al.} 2004) is then queried for long-term monthly averages of temperature, humidity, and precipitation, and OpenWeatherMap is used as a real-time fallback when needed. Nitrogen and pH come from SoilGrids v2 (Poggio \textit{et al.} 2021), while phosphorus and potassium are estimated from ICAR state-level averages.
+
+Together these give a seven-feature vector (nitrogen, phosphorus, potassium, temperature, humidity, pH, and rainfall), which is passed to the crop recommendation model (Khaliq \textit{et al.} 2025).
+
+\parhead{AgroWare disease dataset} A separate image dataset was put together for this project because datasets like PlantVillage (Hughes and Salath\'{e} 2015), useful as they are, do not really represent Indian field conditions: the lighting, the backgrounds, and the way diseases look outside a lab are all different. Images were sourced from PlantVillage, Kaggle's plant pathology repositories, ICAR research institute databases, and field photography across farms in Tamil Nadu, Punjab, and Maharashtra, with a domain expert checking every image before inclusion.
+
+The final dataset covers 15,000 images across 25 disease classes and 5 crops, with exactly 600 images per class to avoid any class imbalance during training. Every image was resized to $224 \times 224$ pixels, and blurred or mislabelled samples were filtered out. Table 1 breaks down the composition by crop.
+
+\begin{table}[!ht]
+\caption{AgroWare disease dataset composition}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Crop} & \textbf{Classes} & \textbf{Images/class} & \textbf{Total} \\
+\midrule
+Corn   & 4  & 600 & 2,400 \\
+Paddy  & 10 & 600 & 6,000 \\
+Potato & 3  & 600 & 1,800 \\
+Tomato & 5  & 600 & 3,000 \\
+Wheat  & 3  & 600 & 1,800 \\
+\midrule
+\textbf{Total} & \textbf{25} & \textbf{600} & \textbf{15,000} \\
+\bottomrule
+\end{tabular}
+\label{tab:dataset}
+\end{table}
+
+The dataset was split with stratified sampling at the class level: 70\% for training (420 images per class), 15\% for validation (90 per class), and 15\% for testing (90 per class) -- 10,500, 2,250, and 2,250 images respectively. The test set was kept strictly separate and never touched during model selection or tuning.
+
+To help the models generalise better, training images were augmented on the fly with random horizontal and vertical flips, rotation up to $20^\circ$, zoom scaling between $0.8\times$ and $1.2\times$, and brightness jitter of $\pm 30\%$. This adds diversity to the training set without introducing any label noise.
+
+\parhead{Machine learning pipeline}
+
+\rihead{Plant disease detection: four-backbone comparison} Rather than picking a single architecture up front, four candidate CNN backbones spanning three architectural families and roughly an order of magnitude in parameter count were evaluated: ResNet50 (He \textit{et al.} 2016, 24.07M parameters), MobileNetV2 (Sandler \textit{et al.} 2018, 2.59M parameters), EfficientNet-B0 (Tan and Le 2019, 4.37M parameters), and DenseNet121 (Huang \textit{et al.} 2017, 7.25M parameters). All four started from ImageNet-1K pretraining and were trained on the same AgroWare Disease Dataset split (Table 1), with the same classification head, the same hyperparameters, and a genuinely held-out test set touched only once, at the end, for final evaluation -- so the comparison is as fair as practically achievable.
+
+The classification head attached to each backbone is Global Average Pooling, Batch Normalisation, and two Dense-Dropout blocks (256 units at 0.4 dropout, then 128 units at 0.3 dropout), finishing in a 25-class Softmax output.
+
+All four backbones were trained with the same two-phase strategy. Phase 1 (15 epochs, learning rate $10^{-3}$) trains only the classification head, with the backbone frozen. Phase 2 (20 epochs, learning rate $10^{-5}$) unfreezes the top 30 backbone layers for fine-tuning, while keeping Batch Normalisation layers frozen so their learned statistics don't drift. Mixed-precision training kept VRAM usage down, and balanced class weights handled any residual class imbalance (see Mathematical Formulation).
+
+Table 2 lays out how the four backbones compared. EfficientNet-B0 won on both counts that mattered most: the highest test accuracy (82.36\%) and a low validation--test gap (0.40\%), which is why it was selected for deployment. All four backbones kept their validation--test gap under 2\%, so overfitting wasn't really an issue for any of them regardless of architecture. One thing stood out: ResNet50, despite carrying roughly $5.5\times$ the parameters of EfficientNet-B0, actually underperformed it on test accuracy while posting the tightest generalisation gap of the four. This is likely attributable to the Phase 2 batch size and learning-rate schedule, kept identical across backbones for fairness, not being well matched to a network at ResNet50's scale -- rather than the architecture itself being unsuited to the task.
+
+% ---------------------------------------------------------------
+% Four-backbone comparison (Table 2). Demoted from a full-width
+% table* to a single-column table: as a table* it could only be set
+% at the top of a page, which dragged it away from the paragraph
+% above and forced Tables 3-5 to queue up behind it. Reduced column
+% padding and \footnotesize keep the five columns inside the 8.3cm
+% text column without altering any entry.
+% ---------------------------------------------------------------
+\begin{table}[!ht]
+\caption{Disease detection backbone comparison}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Backbone} & \textbf{Test acc.} & \textbf{Val--test gap} & \textbf{Params} & \textbf{Model size} \\
+\midrule
+ResNet50            & 78.04\% & 0.09\% (best) & 24.07M (largest)  & 92.15 MB \\
+MobileNetV2          & 74.00\% & 0.40\%        & 2.59M (smallest)  & 10.13 MB \\
+\textbf{EfficientNet-B0} & \textbf{82.36\% (best)} & 0.40\% & 4.37M & 16.99 MB \\
+DenseNet121          & 81.47\% & 1.69\% (worst) & 7.25M & 28.27 MB \\
+\bottomrule
+\end{tabular}
+\label{tab:backbone_comparison}
+\end{table}
+
+Full precision, recall, F1-score, and test-loss figures for the deployed EfficientNet-B0 model are in Table 3.
+
+\begin{table}[!ht]
+\caption{EfficientNet-B0 disease detection performance (deployed model)}
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Test accuracy                          & 82.36\% \\
+Val--test gap                          & 0.40\%  \\
+Parameters                             & 4.37M   \\
+Model size                             & 16.99 MB \\
+Test loss                              & 0.5607 \\
+Weighted P / R / F1 & 0.8333 / 0.8236 / 0.8187 \\
+Macro P / R / F1    & 0.8321 / 0.8242 / 0.8184 \\
+\bottomrule
+\end{tabular}
+\label{tab:disease_metrics}
+\end{table}
+
+Looking at per-class performance, it's clear that one crop is dragging down the overall accuracy ceiling across all four backbones: leave out the ten paddy classes, and every model clears 90\%. Table 4 lists the weakest classes -- all paddy -- next to a strong non-paddy class for comparison. Since ten visually similar paddy classes are all competing within one flat 25-way softmax, and this same pattern shows up in every backbone tested regardless of architecture or size, the bottleneck is attributed to the paddy data itself -- visual similarity, possibly insufficient discriminative signal -- rather than to any shortfall in model capacity. This lines up with independent rice-specific findings: a review of lightweight CNN designs built specifically for rice disease recognition reports that accuracy, recognition speed, and model size must be traded off carefully to get good rice-disease classification performance (Ning \textit{et al.} 2023), and the general laboratory-to-field accuracy drop documented for other single crops such as potato (Sangar and Rajasekar 2025) offers a useful point of comparison for why one crop subset can behave very differently from the rest of a multi-crop dataset.
+
+\begin{table}[!ht]
+\caption{Weakest-performing classes (EfficientNet-B0), by F1-score}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcl}
+\toprule
+\textbf{Class} & \textbf{F1} & \textbf{Note} \\
+\midrule
+Paddy\_Hispa                  & 0.4302 & Weakest class, all backbones \\
+Paddy\_Bacterial\_Leaf\_Blight & 0.5211 & \\
+Paddy\_Tungro                 & 0.5375 & \\
+Paddy\_Brown\_Spot            & 0.5455 & \\
+Corn\_Healthy (contrast)      & 1.0000 & Non-paddy consistently strong \\
+\bottomrule
+\end{tabular}
+\label{tab:weak_classes}
+\end{table}
+
+The trained EfficientNet-B0 model is saved as a PyTorch checkpoint (\texttt{.pt}). The FastAPI Disease Detection service loads this file into memory and runs inference on uploaded leaf images directly, with no format conversion in between.
+
+\rihead{JSON-based knowledge-base remedy recommendation} Once a disease is classified, AgroWare looks it up in a structured JSON knowledge base that holds remedy records for all 25 supported classes. Each record carries: crop and disease names in several Indian languages; symptom descriptions; chemical control agents with dosages; organic or biological alternatives; preventive agronomic practices; a severity rating (low, medium, high, critical); and an emergency farmer helpline number.
+
+Because this lookup is deterministic, the remedies it returns are consistent, auditable, and don't depend on a network connection or a generative model -- which sidesteps the hallucination risk that's been well documented in the foundation model literature (Elhanashi \textit{et al.} 2026).
+
+An example of the JSON record structure is shown below:
+
+{\small
+\begin{verbatim}
+{
+ "Wheat_Stripe_Rust": {
+  "crop": {"en":"Wheat","hi":"","ta":""},
+  "disease": {"en":"Yellow Rust","hi":""},
+  "severity": "High",
+  "symptoms": [...],
+  "chemical_control": [...],
+  "organic_remedies": [...],
+  "prevention": [...],
+  "helpline": "1800-180-1551"
+ }
+}
+\end{verbatim}
+}
+
+\rihead{Crop recommendation system} Crop recommendation was framed as multi-class classification across 22 crop classes, using the feature vector produced by the data ingestion pipeline. Seven machine learning algorithms were tested on a dataset of 12,000 records (Table 5).
+
+Random Forest (100 estimators, max depth 15) was chosen because it gave a good balance of accuracy (87.4\%), inference speed, and interpretability through feature importance, which fits well with Explainable AI (XAI) principles (Turgut \textit{et al.} 2024, Pai \textit{et al.} 2025). XGBoost was slightly more accurate (88.2\%), but it was not chosen because it is harder to explain (Chen and Guestrin 2016).
+
+\begin{table}[!ht]
+\caption{Validation accuracy and speed of the seven crop recommendation algorithms tested}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Algorithm} & \textbf{Val. acc.} & \textbf{Speed} \\
+\midrule
+Logistic Regression     & 78.3\% & Very fast \\
+Decision Tree           & 82.1\% & Fast      \\
+\textbf{Random Forest}  & \textbf{87.4\%} & Moderate \\
+XGBoost                 & 88.2\% & Fast      \\
+Neural Network (MLP)    & 85.6\% & Moderate  \\
+Support Vector Machine  & 83.7\% & Slow      \\
+Naive Bayes             & 75.9\% & Very fast \\
+\bottomrule
+\end{tabular}
+\label{tab:crop_model_comparison}
+\end{table}
+
+Each recommendation is accompanied by an explanation for every parameter, which sets the observed conditions beside the ideal range for that crop. For example:
+
+{\small
+\begin{verbatim}
+Wheat recommended because:
+ Temperature  18 C   -> Ideal: 15-22 C
+ Rainfall     40 mm  -> Ideal: 30-60 mm
+ Soil pH       6.8   -> Ideal: 6.0-7.5
+ Nitrogen  85 kg/ha  -> Ideal: 80-120 kg/ha
+ Confidence: 87%
+\end{verbatim}
+}
+
+Several lower-ranked crops are shown as well, each with its own confidence score, so the farmer is not limited to a single suggestion.
+
+\rihead{Weather-based alert generation} Weather data comes from OpenWeatherMap: hourly forecasts for the next 48 hours and daily forecasts out to 14 days. These forecasts are passed to a rule-based threshold engine, with thresholds set separately for each crop and growth stage, which produces the alerts.
+
+For wheat the rules are: a heat stress warning above $35^\circ$C during flowering, a frost warning below $15^\circ$C, a waterlogging warning when rainfall exceeds 100 mm in 24 hours, and a fungal disease warning when humidity goes above 85\% after anthesis.
+
+Alerts are sent as push notifications through Firebase Cloud Messaging (FCM), so they reach the farmer straight away.
+
+\parhead{Backend and frontend deployment} AgroWare runs as a microservices architecture, with each service containerised in Docker and hosted on Railway. The deployed services include a Core API built on FastAPI (Python 3.11, \texttt{asyncio}), plus Disease Detection, Remedy Lookup, Marketplace (using PostgreSQL full-text search and PostGIS for geospatial queries), and a Notification service that runs on Firebase Cloud Messaging (FCM).
+
+PostgreSQL (v15) is used for persistent storage and Redis (v7.0) for caching and sessions. Weather responses are cached for 1 hour and soil data for 24 hours, which reduces repeated API calls while keeping the data reasonably fresh.
+
+The frontend is built in React/Next.js and shipped as a Progressive Web App on Vercel's Edge Network, responsive down to mobile ($\geq$360 px) and up through tablet ($\geq$768 px) and desktop ($\geq$1200 px). Service Workers give it offline functionality, so remedy lookup keeps working even without an internet connection, thanks to the locally cached JSON knowledge base; disease detection itself is served by the cloud-hosted PyTorch inference service and therefore requires connectivity (Yu \textit{et al.} 2025, Miller \textit{et al.} 2025).
+
+\FloatBarrier
+% =====================================================================
+\section*{MATHEMATICAL FORMULATION}
+% =====================================================================
+
+This section lays out the core math behind AgroWare's two learning components -- the CNN disease classifier and the Random Forest crop recommendation engine -- along with the evaluation metrics reported in Tables 2 and 3.
+
+\rihead{CNN disease detection classifier} The 25-class output layer applies Softmax to the logits $u \in \mathbb{R}^{25}$ produced by the classification head:
+
+\begin{equation}
+\hat{y}_c = \text{softmax}(u)_c = \frac{e^{u_c}}{\sum_{j=1}^{25} e^{u_j}}, \quad c = 1,\dots,25
+\label{eq:softmax}
+\end{equation}
+
+Training minimises categorical cross-entropy between the one-hot label $y$ and the predicted probability $\hat{y}$, with balanced class weights $w_c$ applied per class:
+
+\begin{equation}
+\mathcal{L} = -\sum_{c=1}^{25} w_c \, y_c \log(\hat{y}_c), \quad
+w_c = \frac{N}{25 \cdot n_c}
+\label{eq:crossentropy}
+\end{equation}
+
+where $N$ is the total number of training samples and $n_c$ is the sample count for class $c$. Since the dataset was built with a uniform 600 images per class (Table 1), $w_c \approx 1$ for every class in practice. The Adam optimiser was used throughout, with a learning rate of $10^{-3}$ during Phase 1 (head-only training) and $10^{-5}$ during Phase 2 (fine-tuning), as described earlier under Plant disease detection.
+
+\rihead{Random Forest crop recommendation engine} Each of the $T=100$ decision trees grows on a bootstrap sample of the training data, with splits chosen to minimise weighted Gini impurity. For a node $\nu$ holding samples from $K=22$ crop classes with class proportions $p_c$:
+
+\begin{equation}
+G(\nu) = 1 - \sum_{c=1}^{K} p_{c}^2
+\label{eq:gini}
+\end{equation}
+
+For an input feature vector $x = (N,P,K,\text{temp},\text{hum},\text{pH},\text{rain})$, each tree $t$ makes a prediction $h_t(x)$, and the ensemble's final call comes from majority voting, with the reported confidence score equal to the winning class's vote share:
+
+\begin{equation}
+\hat{y}(x) = \operatorname*{arg\,max}_{c} \sum_{t=1}^{100} \mathbb{1}\big[h_t(x)=c\big]
+\label{eq:rf_vote}
+\end{equation}
+\begin{equation}
+\text{Conf}(x) = \frac{1}{100}\sum_{t=1}^{100} \mathbb{1}\big[h_t(x)=\hat{y}(x)\big] \times 100\%
+\label{eq:rf_conf}
+\end{equation}
+
+Feature importance $I_j$ for each agronomic feature $j$ -- the basis for the per-parameter explanations -- is computed as the mean impurity decrease attributable to splits on $j$, averaged across all trees.
+
+\rihead{Evaluation metrics} On the held-out test set ($N_{test}=2{,}250$ images), with $TP_c$, $FP_c$, $FN_c$ denoting true positives, false positives, and false negatives for class $c$, and $n_c$ the class support:
+
+\begin{equation}
+\text{Accuracy} = \frac{\sum_{c=1}^{25} TP_c}{N_{test}}
+\label{eq:metrics0}
+\end{equation}
+\begin{equation}
+\text{Prec}_c = \frac{TP_c}{TP_c+FP_c}, \qquad
+\text{Rec}_c = \frac{TP_c}{TP_c+FN_c}
+\label{eq:metrics1}
+\end{equation}
+\begin{equation}
+F1_c = \frac{2 \cdot \text{Prec}_c \cdot \text{Rec}_c}{\text{Prec}_c + \text{Rec}_c}
+\label{eq:metrics2}
+\end{equation}
+
+Weighted averages (Table 3) weight each class's metric by its support $n_c / N_{test}$.
+
+% =====================================================================
+\section*{RESULTS AND DISCUSSION}
+% =====================================================================
+
+\rihead{Disease detection and model training} All four backbones were tested on the same held-out test set under the same training protocol (Table 2). EfficientNet-B0 was deployed because it combined the highest test accuracy (82.36\%) with a low validation--test gap (0.40\%) -- the best accuracy-per-parameter tradeoff of the four. Fine-tuning in Phase 2 gave a measurable accuracy bump over the Phase-1 head-only baseline across all four models.
+
+Fig.\ 2 shows training and validation accuracy/loss curves for all four backbones side by side. The dashed line in each panel marks the Phase 1 $\to$ 2 transition at epoch 15, after which the top 30 backbone layers start fine-tuning. In every case, validation loss dips or plateaus right after unfreezing and then keeps improving -- a sign of successful fine-tuning rather than catastrophic forgetting.
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{resnet50_training_history.png}
+  \caption{ResNet50}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{mobilenetv2_training_history.png}
+  \caption{MobileNetV2}
+\end{subfigure}
+
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{efficientnetb0_training_history.png}
+  \caption{EfficientNet-B0 (deployed)}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{densenet121_training_history.png}
+  \caption{DenseNet121}
+\end{subfigure}
+\caption{Training/validation accuracy and loss curves across the four backbones. Dashed line marks the Phase 1 $\to$ 2 transition (epoch 15).}
+\label{fig:history_all}
+\end{figure}
+
+Fig.\ 3 shows normalised confusion matrices for all four backbones across the 25 disease classes. In all four, the confusion is almost entirely among the ten paddy classes, while the Corn, Potato, Tomato, and Wheat classes lie cleanly on the diagonal. This agrees with the per-class F1 values in Table 4 and shows that the accuracy ceiling comes from the paddy subset and not from any one architecture.
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{resnet50_confusion_matrix.png}
+  \caption{ResNet50}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{mobilenetv2_confusion_matrix.png}
+  \caption{MobileNetV2}
+\end{subfigure}
+
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{efficientnetb0_confusion_matrix.png}
+  \caption{EfficientNet-B0 (deployed)}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{densenet121_confusion_matrix.png}
+  \caption{DenseNet121}
+\end{subfigure}
+\caption{Normalised confusion matrices for the four backbones on the 25-class test set.}
+\label{fig:cm_all}
+\end{figure}
+
+Fig.\ 4 gives representative predicted-versus-actual results on held-out test images for all four backbones. Most errors occur between visually similar paddy diseases, for example Paddy\_Dead\_Heart and Paddy\_Blast, whereas the Corn, Potato, Tomato, and Wheat samples are predicted correctly in these examples, as Table 4 already indicated.
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{resnet50_sample_predictions.png}
+  \caption{ResNet50}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{mobilenetv2_sample_predictions.png}
+  \caption{MobileNetV2}
+\end{subfigure}
+
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{efficientnetb0_sample_predictions.png}
+  \caption{EfficientNet-B0 (deployed)}
+\end{subfigure}
+\begin{subfigure}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{densenet121_sample_predictions.png}
+  \caption{DenseNet121}
+\end{subfigure}
+\caption{Predicted versus actual disease labels for sample held-out test images, one panel per backbone.}
+\label{fig:pred_all}
+\end{figure}
+
+\rihead{API performance and system reliability} Table 6 gives the production figures averaged over the 30-day monitoring period. All endpoints stayed within their latency targets.
+
+Overall, the deployment remained stable and responsive for the whole testing period.
+
+\begin{table}[!ht]
+\caption{Production API response times, averaged over 30 days}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Endpoint} & \textbf{Avg.} & \textbf{95th \%ile} & \textbf{Err.} \\
+\midrule
+Crop Recommendation & 1.2 s  & 1.8 s  & 0.3\% \\
+Disease Detection   & 2.4 s  & 3.1 s  & 0.8\% \\
+Remedy Lookup       & 85 ms  & 140 ms & 0.1\% \\
+Weather Forecast    & 320 ms & 480 ms & 0.1\% \\
+Marketplace Search  & 180 ms & 290 ms & 0.2\% \\
+Authentication      & 150 ms & 220 ms & 0.1\% \\
+\bottomrule
+\end{tabular}
+\label{tab:api_performance}
+\vspace{2pt}
+
+\footnotesize Figures are from the live Railway deployment, logged over a 30-day period.
+\end{table}
+
+% =====================================================================
+\section*{CONCLUSION}
+% =====================================================================
+
+AgroWare shows that an AI-based decision support platform covering several tasks can be built for smallholder farmers without subscription fees, an English-only interface, or heavy infrastructure requirements, which are the things that limit most existing precision agriculture tools. Across the two core learning components, the deployed EfficientNet-B0 backbone reached 82.36\% test accuracy on disease detection across 25 classes, outperforming three alternative backbones (ResNet50, MobileNetV2, DenseNet121) evaluated under an identical training protocol, while the Random Forest crop recommendation engine reached 87.4\% validation accuracy with per-parameter, explainable output. These models are combined with a deterministic multilingual remedy knowledge base and an offline-capable Progressive Web App, and the resulting system has sustained low-latency API performance in 30-day production monitoring (Table 6).
+
+Taken together, the system's contribution is integrative: bringing disease detection, crop recommendation, and remedy guidance into a single farmer-facing platform, rather than the separate tools that currently dominate this space (Table 7).
+
+Several limitations point to future work. The four-backbone comparison rests on single training runs per architecture and would benefit from repeated-seed evaluation to confirm the observed gaps are not an artifact of training variance. The crop recommendation feature vector currently substitutes state-level ICAR averages for phosphorus and potassium rather than farm-level measurements, which future versions should replace with localised sensor or soil-test data. Looking ahead, planned work includes native Android/iOS apps, Digital Twin integration for scenario-based climate resilience simulation (Gowri \textit{et al.} 2026), building on hybrid AI-driven architectures in this space (Batistatos \textit{et al.} 2025), and federated learning across edge devices to preserve farmer data privacy while improving decentralised decision-making (Yu \textit{et al.} 2025, Miller \textit{et al.} 2025). Further directions include satellite imagery for yield prediction, contract farming marketplace features, and expansion into Southeast Asian markets. Most importantly, systematic field trials quantifying yield, loss-reduction, and cost impact across full crop cycles -- together with usability testing among the smallholder farmers the platform targets -- remain the critical next step for validating AgroWare's real-world impact.
+\section*{ACKNOWLEDGEMENT}
+
+The authors acknowledge the Department of Computational Intelligence, SRM Institute of Science and Technology, Kattankulathur, for institutional and computational support during this work.
+
+\FloatBarrier
+
+% =====================================================================
+\section*{REFERENCES}
+% =====================================================================
+{\small
+\begin{flushleft}
+
+Afzal H, Amjad M, Raza A, Munir K, Villar S G, Dzul Lopez L A and Ashraf I. 2025. Incorporating soil information with machine learning for crop recommendation to improve agricultural output. \textit{Scientific Reports} \textbf{15}: 8560.
+
+Ambeth Kumar V D, Thihlum Z and Mohanty A K. 2025. Explainable XGBoost model for crop recommendation in Mizoram using hybrid random forest and particle swarm optimization. \textit{The Indian Journal of Agricultural Sciences} \textbf{95}(11): 1324--1331.
+
+Batistatos M C \textit{et al}. 2025. AGRARIAN: A hybrid AI-driven architecture for smart agriculture. \textit{Agriculture} \textbf{15}(8): 904.
+
+Brahimi M, Boukhalfa K and Moussaoui A. 2017. Deep learning for tomato diseases: Classification and symptoms visualization. \textit{Applied Artificial Intelligence} \textbf{31}(4): 299--315.
+
+B\"{u}lb\"{u}l H, G\"{u}ler E and Yavuz B \c{C}. 2026. Machine learning-based dual agricultural decision support system: An integrated approach for crop and fertilizer recommendations. \textit{Turkish Journal of Agriculture -- Food Science and Technology} \textbf{14}(1): 262--273.
+
+Cai J, Pan R, Lin J, Liu J, Zhang L, Wen X, Chen X and Zhang X. 2023. Improved EfficientNet for corn disease identification. \textit{Frontiers in Plant Science} \textbf{14}: 1224385.
+
+Chandler W S, Whitlock C H and Stackhouse Jr P W. 2004. NASA climatological data for renewable energy assessment. \textit{Journal of Solar Energy Engineering} \textbf{126}(3): 945--949.
+
+Chen T and Guestrin C. 2016. \textit{XGBoost: A scalable tree boosting system}. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, San Francisco, CA, USA, pp 785--794.
+
+Elhanashi A \textit{et al}. 2026. Generative AI and the foundation model era: A comprehensive review. \textit{Big Data and Cognitive Computing} \textbf{10}(3): 94.
+
+FAO. 2023. \textit{The State of Food and Agriculture 2023}. Food and Agriculture Organization of the United Nations, Rome, Italy.
+
+Ferentinos K P. 2018. Deep learning models for plant disease detection and diagnosis. \textit{Computers and Electronics in Agriculture} \textbf{145}: 311--318.
+
+Gowri U M \textit{et al}. 2026. Digital twin technologies for precision agriculture and predictive simulation in Indian agriculture: A systematic review. \textit{Science and Culture} \textbf{12}(1.1): 1099--1120.
+
+He K, Zhang X, Ren S and Sun J. 2016. Deep residual learning for image recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), Las Vegas, NV, USA, pp 770--778.
+
+Huang G, Liu Z, van der Maaten L and Weinberger K Q. 2017. Densely connected convolutional networks. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), Honolulu, HI, USA, pp 4700--4708.
+
+Hughes D P and Salath\'{e} M. 2015. An open access repository of images on plant health to enable the development of mobile disease diagnostics. \textit{arXiv preprint arXiv:1511.08060}.
+
+Kamilaris A and Prenafeta-Bold\'{u} F X. 2018. Deep learning in agriculture: A survey. \textit{Computers and Electronics in Agriculture} \textbf{147}: 70--90.
+
+Khaliq A \textit{et al}. 2025. AI-driven smart agriculture: An integrated approach for soil analysis, irrigation, and crop-fertilizer recommendations. \textit{IEEE Access} \textbf{13}.
+
+Kori S M, M A K and V V K. 2025. Smart farming architecture using IoT and Amazon Web Services. \textit{International Journal of Multidisciplinary Research (IJFMR)} \textbf{7}(4).
+
+Liakos K G, Busato P, Moshou D, Pearson S and Bochtis D. 2018. Machine learning in agriculture: A review. \textit{Sensors} \textbf{18}(8): 2674.
+
+Miller T, Mikiciuk G, Durlik I, Mikiciuk M, \L{}obodzi\'{n}ska A and \'{S}nieg M. 2025. The IoT and AI in agriculture: The time is now -- A systematic review of smart sensing technologies. \textit{Sensors} \textbf{25}(12): 3583.
+
+Mohanty S P, Hughes D P and Salath\'{e} M. 2016. Using deep learning for image-based plant disease detection. \textit{Frontiers in Plant Science} \textbf{7}: 1419.
+
+Nair R S, Sawant S S and Gaikwad U V. 2025. Smart crop selection: A machine learning-based decision support system for farmers. \textit{International Journal of Research in Applied Science and Engineering Technology (IJRASET)}.
+
+Ning H, Liu S, Zhu Q and Zhou T. 2023. Convolutional neural network in rice disease recognition: Accuracy, speed and lightweight. \textit{Frontiers in Plant Science} \textbf{14}: 1269371.
+
+Nishant P S, Venkat P S, Avinash B V and Bharath P C. 2020. Crop recommendation system to maximize crop yield using random forest algorithm. \textit{International Research Journal of Engineering and Technology} \textbf{7}(4): 2459--2462.
+
+Pai D G, Balachandra M and Kamath R. 2025. Explainable AI in agriculture: Review of applications, methodologies, and future directions. \textit{Engineering Research Express} \textbf{7}(3): 032202.
+
+Poggio L \textit{et al}. 2021. SoilGrids 2.0: Producing soil information for the globe with quantified spatial uncertainty. \textit{SOIL} \textbf{7}(1): 217--240.
+
+Ramcharan A, Baranowski K, McCloskey P, Ahmed B, Legg J and Hughes D P. 2017. Deep learning for image-based cassava disease detection. \textit{Frontiers in Plant Science} \textbf{8}: 1852.
+
+Sandler M, Howard A, Zhu M, Zhmoginov A and Chen L-C. 2018. \textit{MobileNetV2: Inverted residuals and linear bottlenecks}. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), Salt Lake City, UT, USA, pp 4510--4520.
+
+Sangar G and Rajasekar V. 2025. Optimized classification of potato leaf disease using EfficientNet-LITE and KE-SVM in diverse environments. \textit{Frontiers in Plant Science} \textbf{16}: 1499909.
+
+Shafay M, Hassan T, Owais M, Hussain I, Khawaja S G, Seneviratne L and Werghi N. 2025. Recent advances in plant disease detection: Challenges and opportunities. \textit{Plant Methods} \textbf{21}: 140.
+
+Tan M and Le Q V. 2019. EfficientNet: Rethinking model scaling for convolutional neural networks. Proceedings of the 36th International Conference on Machine Learning (ICML), Long Beach, CA, USA, pp 6105--6114.
+
+Toda Y and Okura F. 2019. How convolutional neural networks diagnose plant disease. \textit{Plant Phenomics} \textbf{2019}: 9237136.
+
+Turgut \"{O}, K\"{o}k \.{I} and \"{O}zdemir S. 2024. AgroXAI: Explainable AI-driven crop recommendation system for Agriculture 4.0. \textit{arXiv preprint arXiv:2412.16196}.
+
+World Bank. 2023. \textit{Agriculture and Food Security}. World Bank Group Annual Report, Washington D.C., USA.
+
+Yu P \textit{et al}. 2025. Cloud-edge-device collaborative computing in smart agriculture: Architectures, applications, and future perspectives. \textit{Frontiers in Plant Science} \textbf{16}.
+
+\end{flushleft}
+}
+\balance
+
+\end{document}
