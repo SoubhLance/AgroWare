@@ -9,14 +9,14 @@ const features = [
   { icon: Cloud, title: "Weather-based Alerts", desc: "Get timely notifications about weather changes, optimal planting times, and harvest windows.", color: "bg-blue-100 text-blue-600" },
   { icon: Microscope, title: "Disease Detection", desc: "Upload crop images and get instant AI-powered disease diagnosis with treatment recommendations.", color: "bg-red-100 text-red-500" },
   { icon: ShoppingBag, title: "Farmer Marketplace", desc: "Connect directly with buyers and sellers. Get fair prices for your produce without middlemen.", color: "bg-amber-100 text-amber-700" },
-  { icon: Languages, title: "Local Language Support", desc: "Use AgroWare in Hindi, Bengali, Tamil, Telugu, and 8+ regional languages.", color: "bg-blue-50 text-blue-500" },
+  { icon: Languages, title: "Local Language Support", desc: "Chat with AgroBot in English, Hindi, Punjabi, and Hinglish.", color: "bg-blue-50 text-blue-500" },
   { icon: Sprout, title: "Growth Tracking", desc: "Monitor your crop growth stages and get personalized care tips throughout the season.", color: "bg-emerald-100 text-emerald-600" },
 ];
 
 const stats = [
-  { value: "50K+", label: "Active Farmers" },
-  { value: "98%", label: "Accuracy Rate" },
-  { value: "12+", label: "Languages" },
+  { value: "25", label: "Crop Conditions" },
+  { value: "82%", label: "Test Accuracy" },
+  { value: "4", label: "Chat Languages" },
 ];
 
 const sectionVariants = {
