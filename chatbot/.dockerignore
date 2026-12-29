@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!app.py
+!utils
+!dataset/agri_faq.json
+**/__pycache__

@@ -1,0 +1,97 @@
+# ===========================
+# AgroWare V2 — .gitignore
+# ===========================
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Virtual Environments
+venv/
+.venv/
+env/
+.env/
+
+# Distribution / Packaging
+*.egg-info/
+*.egg
+dist/
+build/
+wheels/
+
+# ----- Jupyter Notebooks -----
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# ----- IDE / Editor -----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ----- Dataset -----
+# Large dataset files — do NOT commit to git
+Dataset/*
+# ...except the small split/audit files every notebook depends on
+!Dataset/splits.json
+!Dataset/duplicates_report.csv
+!Dataset/external/
+Dataset/external/*
+!Dataset/external/README_sources.md
+dataset_cache/
+Model_training/dataset_cache/
+Model_training/data_output/
+data/yolo_agroware/
+data/yolo_lesion/
+data/yolo_lesion_cache/
+
+# ----- YOLO stage-1 outputs -----
+outputs/
+
+# ----- Model Outputs -----
+# Trained model weights (large binary files — use Git LFS or DVC instead)
+model_output/
+model_output_resnet50/
+Model_training/model_output/
+Model_training/model_output_resnet50/
+model_output_v3_leakfree/
+
+# Model weight files anywhere
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.h5
+*.hdf5
+*.pb
+*.savedmodel/
+# The one checkpoint the API serves
+!weights/efficientnetb0_best_final.pt
+
+# ----- OS Files -----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# ----- Logs & Temp -----
+*.log
+logs/
+runs/
+tensorboard_logs/
+
+# ----- Misc -----
+*.bak
+*.tmp
+*.temp
+
+# LaTeX build files
+paper/*.aux
+paper/*.out
+paper/*.synctex.gz

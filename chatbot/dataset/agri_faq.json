@@ -1,0 +1,729 @@
+[
+    {
+        "intent": "wheat_irrigation",
+        "patterns": {
+            "en": [
+                "How often should I irrigate wheat?",
+                "When to water wheat crop?",
+                "Wheat irrigation schedule"
+            ],
+            "hi": [
+                "गेहूं को कितनी बार पानी देना चाहिए?",
+                "गेहूं की सिंचाई कब करें?",
+                "गेहूं में पानी कब लगाएं?"
+            ],
+            "pa": [
+                "ਗੰਹੂ ਨੂੰ ਕਿੰਨੀ ਵਾਰ ਪਾਣੀ ਦੇਣਾ ਚਾਹੀਦਾ ਹੈ?",
+                "ਗੰਹੂ ਦੀ ਸਿੰਚਾਈ ਕਦੋਂ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "gehu ko kitni baar paani dena chahiye?",
+                "wheat ko paani kab dena chahiye?",
+                "gehu mein sinchai kab karein?",
+                "gehu ki sichai kaise kare?",
+                "gehu ki sinchai kaise karein?",
+                "gehun ko paani kab lagaye?",
+                "gehu ko pani kab dena hai?",
+                "wheat mein sichai kab kare?"
+            ]
+        },
+        "responses": {
+            "en": "Wheat generally requires 4-6 irrigations depending on soil type and weather. Critical stages are Crown Root Initiation (21 days), tillering, jointing, flowering, and grain filling.",
+            "hi": "गेहूं को मिट्टी के प्रकार और मौसम के अनुसार 4-6 बार सिंचाई की आवश्यकता होती है। महत्वपूर्ण चरण हैं: क्राउन रूट (21 दिन), टिलरिंग, जोड़, फूल आना और दाना भरना।",
+            "pa": "ਗੰਹੂ ਨੂੰ ਮਿੱਟੀ ਦੇ ਪ੍ਰਕਾਰ ਅਤੇ ਮੌਸਮ ਅਨੁਸਾਰ 4-6 ਵਾਰ ਸਿੰਚਾਈ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ।",
+            "hinglish": "Gehu ko mitti ke type aur mausam ke hisaab se 4-6 baar paani dena chahiye. Crown root, tillering, flowering aur grain filling pe zaroor paani dein."
+        }
+    },
+    {
+        "intent": "rice_planting",
+        "patterns": {
+            "en": [
+                "When should I plant rice?",
+                "Best time to sow rice",
+                "Rice planting season"
+            ],
+            "hi": [
+                "चावल कब बोना चाहिए?",
+                "धान की बुवाई कब करें?",
+                "धान लगाने का सही समय क्या है?"
+            ],
+            "pa": [
+                "ਝੋਨਾ ਕਦੋਂ ਬੀਜਣਾ ਚਾਹੀਦਾ ਹੈ?",
+                "ਝੋਨੇ ਦੀ ਬਿਜਾਈ ਕਦੋਂ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "chawal kab bona chahiye?",
+                "dhan ki buvai kab karein?",
+                "rice lagane ka sahi time kya hai?",
+                "dhan kab lagaye?",
+                "chawal ki kheti kab kare?",
+                "rice kab bone ka time hai?"
+            ]
+        },
+        "responses": {
+            "en": "Rice is typically planted in the Kharif season (June-July). Nursery should be prepared 25-30 days before transplanting. Ensure fields are well-puddled before transplanting.",
+            "hi": "धान आमतौर पर खरीफ मौसम (जून-जुलाई) में लगाया जाता है। रोपाई से 25-30 दिन पहले नर्सरी तैयार करें। रोपाई से पहले खेत को अच्छे से तैयार करें।",
+            "pa": "ਝੋਨਾ ਆਮ ਤੌਰ 'ਤੇ ਖਰੀਫ਼ ਮੌਸਮ (ਜੂਨ-ਜੁਲਾਈ) ਵਿੱਚ ਲਗਾਇਆ ਜਾਂਦਾ ਹੈ। ਪਨੀਰੀ 25-30 ਦਿਨ ਪਹਿਲਾਂ ਤਿਆਰ ਕਰੋ।",
+            "hinglish": "Dhan kharif season (June-July) mein lagaya jaata hai. Nursery 25-30 din pehle taiyar karein. Ropai se pehle khet ko achhe se taiyar karein."
+        }
+    },
+    {
+        "intent": "fertilizer_usage",
+        "patterns": {
+            "en": [
+                "What fertilizer should I use for crops?",
+                "How much fertilizer for wheat?",
+                "Best fertilizer for farming"
+            ],
+            "hi": [
+                "फसल के लिए कौन सी खाद इस्तेमाल करें?",
+                "गेहूं के लिए कितनी खाद डालें?",
+                "खेती के लिए सबसे अच्छी खाद कौन सी है?"
+            ],
+            "pa": [
+                "ਫ਼ਸਲ ਲਈ ਕਿਹੜੀ ਖਾਦ ਵਰਤਣੀ ਚਾਹੀਦੀ ਹੈ?",
+                "ਗੰਹੂ ਲਈ ਕਿੰਨੀ ਖਾਦ ਪਾਉਣੀ ਚਾਹੀਦੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "fasal ke liye kaun si khad use karein?",
+                "gehu ke liye kitni khad daalein?",
+                "farming ke liye best khad kya hai?",
+                "khad kitni daalni chahiye?",
+                "fertilizer kitna dalna hai?",
+                "gehu mein khad kab dale?"
+            ]
+        },
+        "responses": {
+            "en": "For wheat, apply NPK (Nitrogen-Phosphorus-Potassium) at recommended doses: 120 kg N, 60 kg P₂O₅, and 40 kg K₂O per hectare. Apply nitrogen in split doses — half at sowing and half at first irrigation.",
+            "hi": "गेहूं के लिए NPK (नाइट्रोजन-फास्फोरस-पोटाश) की सिफारिश: 120 किग्रा N, 60 किग्रा P₂O₅, 40 किग्रा K₂O प्रति हेक्टेयर। नाइट्रोजन को दो भागों में दें — आधा बुवाई पर, आधा पहली सिंचाई पर।",
+            "pa": "ਗੰਹੂ ਲਈ NPK (ਨਾਈਟ੍ਰੋਜਨ-ਫਾਸਫੋਰਸ-ਪੋਟਾਸ਼) ਦੀ ਸਿਫਾਰਸ਼: 120 ਕਿਲੋ N, 60 ਕਿਲੋ P₂O₅, 40 ਕਿਲੋ K₂O ਪ੍ਰਤੀ ਹੈਕਟੇਅਰ।",
+            "hinglish": "Gehu ke liye NPK ki sifaarish: 120 kg nitrogen, 60 kg phosphorus, 40 kg potash per hectare. Nitrogen ko do hisson mein dein — aadha buvai pe, aadha pehli sinchai pe."
+        }
+    },
+    {
+        "intent": "crop_rotation",
+        "patterns": {
+            "en": [
+                "What is crop rotation?",
+                "Benefits of crop rotation",
+                "How to do crop rotation?"
+            ],
+            "hi": [
+                "फसल चक्र क्या है?",
+                "फसल चक्र के फायदे क्या हैं?",
+                "फसल बदल कर बोने के क्या लाभ हैं?"
+            ],
+            "pa": [
+                "ਫ਼ਸਲ ਚੱਕਰ ਕੀ ਹੈ?",
+                "ਫ਼ਸਲ ਚੱਕਰ ਦੇ ਕੀ ਫਾਇਦੇ ਹਨ?"
+            ],
+            "hinglish": [
+                "fasal chakra kya hai?",
+                "crop rotation ke kya fayde hain?",
+                "fasal badal kar bone ke kya labh hain?",
+                "crop rotation kya hota hai?",
+                "fasal chakr kaise kare?"
+            ]
+        },
+        "responses": {
+            "en": "Crop rotation means growing different crops in sequence on the same field. Benefits include improved soil fertility, reduced pest/disease buildup, and better yields. Example: Wheat → Rice → Mustard.",
+            "hi": "फसल चक्र का अर्थ है एक ही खेत में बारी-बारी से अलग-अलग फसलें उगाना। इससे मिट्टी की उर्वरता बढ़ती है, कीट-रोग कम होते हैं और उपज बेहतर होती है। उदाहरण: गेहूं → धान → सरसों।",
+            "pa": "ਫ਼ਸਲ ਚੱਕਰ ਦਾ ਮਤਲਬ ਹੈ ਇੱਕੋ ਖੇਤ ਵਿੱਚ ਵਾਰੀ-ਵਾਰੀ ਵੱਖ-ਵੱਖ ਫ਼ਸਲਾਂ ਉਗਾਉਣੀਆਂ। ਇਸ ਨਾਲ ਮਿੱਟੀ ਦੀ ਉਪਜਾਊ ਸ਼ਕਤੀ ਵਧਦੀ ਹੈ।",
+            "hinglish": "Fasal chakra ka matlab hai ek hi khet mein alag-alag faslein ugana. Isse mitti ki quality improve hoti hai, keet-rog kam hote hain aur paydawaar badhti hai."
+        }
+    },
+    {
+        "intent": "pest_control",
+        "patterns": {
+            "en": [
+                "How to control pests in crops?",
+                "Pest management techniques",
+                "What are natural pest control methods?"
+            ],
+            "hi": [
+                "फसल में कीट नियंत्रण कैसे करें?",
+                "कीड़ों से फसल कैसे बचाएं?",
+                "प्राकृतिक कीट नियंत्रण के उपाय क्या हैं?"
+            ],
+            "pa": [
+                "ਫ਼ਸਲ ਵਿੱਚ ਕੀੜੇ ਕਿਵੇਂ ਕੰਟਰੋਲ ਕਰੀਏ?",
+                "ਕੀੜਿਆਂ ਤੋਂ ਫ਼ਸਲ ਕਿਵੇਂ ਬਚਾਈਏ?"
+            ],
+            "hinglish": [
+                "fasal mein keede kaise control karein?",
+                "keedon se fasal kaise bachayein?",
+                "natural pest control ke tarike kya hain?",
+                "keede makode kaise hataye?",
+                "fasal mein kida lag gaya kya kare?",
+                "pest control kaise kare?"
+            ]
+        },
+        "responses": {
+            "en": "Integrated Pest Management (IPM) is recommended: 1) Use resistant crop varieties. 2) Crop rotation. 3) Biological control using natural predators. 4) Neem-based sprays as organic pesticide. 5) Chemical pesticides only as last resort.",
+            "hi": "एकीकृत कीट प्रबंधन (IPM) की सिफारिश है: 1) प्रतिरोधी किस्में उगाएं। 2) फसल चक्र अपनाएं। 3) प्राकृतिक शत्रुओं का उपयोग करें। 4) नीम आधारित स्प्रे का इस्तेमाल करें। 5) रासायनिक कीटनाशक अंतिम विकल्प के रूप में।",
+            "pa": "ਏਕੀਕ੍ਰਿਤ ਕੀਟ ਪ੍ਰਬੰਧਨ (IPM) ਦੀ ਸਿਫਾਰਸ਼ ਹੈ: 1) ਰੋਧਕ ਕਿਸਮਾਂ ਉਗਾਓ। 2) ਫ਼ਸਲ ਚੱਕਰ ਅਪਣਾਓ। 3) ਨਿੰਮ ਅਧਾਰਿਤ ਸਪ੍ਰੇ ਵਰਤੋ।",
+            "hinglish": "IPM (Integrated Pest Management) apnayein: 1) Resistant kismein ugayein. 2) Fasal chakra karein. 3) Neem spray use karein. 4) Chemical pesticide sirf last option mein."
+        }
+    },
+    {
+        "intent": "soil_testing",
+        "patterns": {
+            "en": [
+                "How to test soil quality?",
+                "Why is soil testing important?",
+                "Where can I get soil tested?"
+            ],
+            "hi": [
+                "मिट्टी की जांच कैसे करें?",
+                "मिट्टी परीक्षण क्यों जरूरी है?",
+                "मिट्टी कहां से जांच करवाएं?"
+            ],
+            "pa": [
+                "ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਕਿਵੇਂ ਕਰੀਏ?",
+                "ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਕਿਉਂ ਜ਼ਰੂਰੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "mitti ki jaanch kaise karein?",
+                "soil testing kyun zaroori hai?",
+                "mitti kahan se test karvayein?",
+                "mitti ki janch kaise hoti hai?",
+                "soil test kaise kare?",
+                "mitti ki quality kaise check kare?"
+            ]
+        },
+        "responses": {
+            "en": "Soil testing determines nutrient levels, pH, and organic matter. Get it done every 2-3 years at your nearest Krishi Vigyan Kendra (KVK) or agricultural university. Collect samples from 6-8 spots in the field, mix, and send 500g for testing.",
+            "hi": "मिट्टी परीक्षण से पोषक तत्वों, pH और जैविक पदार्थ का पता चलता है। हर 2-3 साल में अपने नजदीकी कृषि विज्ञान केंद्र (KVK) या कृषि विश्वविद्यालय से करवाएं। खेत के 6-8 जगहों से नमूने लें, मिलाएं और 500 ग्राम भेजें।",
+            "pa": "ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਨਾਲ ਪੋਸ਼ਕ ਤੱਤਾਂ, pH ਅਤੇ ਜੈਵਿਕ ਪਦਾਰਥ ਦਾ ਪਤਾ ਲੱਗਦਾ ਹੈ। ਹਰ 2-3 ਸਾਲ ਵਿੱਚ ਆਪਣੇ ਨੇੜੇ ਦੇ KVK ਤੋਂ ਕਰਵਾਓ।",
+            "hinglish": "Mitti ki jaanch se nutrients, pH aur organic matter ka pata chalta hai. Har 2-3 saal mein KVK ya agriculture university se karwayein. Khet ke 6-8 jagah se sample lein."
+        }
+    },
+    {
+        "intent": "organic_farming",
+        "patterns": {
+            "en": [
+                "How to start organic farming?",
+                "What is organic farming?",
+                "Benefits of organic agriculture"
+            ],
+            "hi": [
+                "जैविक खेती कैसे शुरू करें?",
+                "जैविक खेती क्या है?",
+                "ऑर्गेनिक खेती के फायदे क्या हैं?"
+            ],
+            "pa": [
+                "ਜੈਵਿਕ ਖੇਤੀ ਕਿਵੇਂ ਸ਼ੁਰੂ ਕਰੀਏ?",
+                "ਜੈਵਿਕ ਖੇਤੀ ਕੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "organic farming kaise shuru karein?",
+                "jaivik kheti kya hai?",
+                "organic kheti ke fayde kya hain?",
+                "organic farming kaise kare?",
+                "jaivik kheti kaise shuru kare?",
+                "chemical free kheti kaise kare?"
+            ]
+        },
+        "responses": {
+            "en": "Organic farming avoids synthetic chemicals and uses natural inputs. Steps to start: 1) Get soil tested. 2) Use compost & vermicompost. 3) Practice crop rotation. 4) Use bio-pesticides. 5) Apply for organic certification after 3 years of transition.",
+            "hi": "जैविक खेती में रासायनिक खाद और कीटनाशकों का उपयोग नहीं होता। शुरू करने के चरण: 1) मिट्टी जांच करवाएं। 2) कंपोस्ट और वर्मीकंपोस्ट का उपयोग करें। 3) फसल चक्र अपनाएं। 4) जैव कीटनाशक इस्तेमाल करें। 5) 3 साल बाद जैविक प्रमाणन के लिए आवेदन करें।",
+            "pa": "ਜੈਵਿਕ ਖੇਤੀ ਵਿੱਚ ਰਸਾਇਣਿਕ ਖਾਦ ਅਤੇ ਕੀਟਨਾਸ਼ਕ ਨਹੀਂ ਵਰਤੇ ਜਾਂਦੇ। 1) ਮਿੱਟੀ ਜਾਂਚ ਕਰਵਾਓ। 2) ਕੰਪੋਸਟ ਵਰਤੋ। 3) ਫ਼ਸਲ ਚੱਕਰ ਅਪਣਾਓ। 4) ਜੈਵ ਕੀਟਨਾਸ਼ਕ ਵਰਤੋ।",
+            "hinglish": "Organic farming mein chemical khad aur pesticide nahi use hota. Shuru karne ke steps: 1) Mitti test karwayein. 2) Compost aur vermicompost use karein. 3) Fasal chakra apnayein. 4) Bio-pesticide use karein."
+        }
+    },
+    {
+        "intent": "weather_impact",
+        "patterns": {
+            "en": [
+                "How does weather affect crops?",
+                "What to do during drought?",
+                "How to protect crops from frost?"
+            ],
+            "hi": [
+                "मौसम का फसल पर क्या प्रभाव पड़ता है?",
+                "सूखे में क्या करें?",
+                "पाले से फसल कैसे बचाएं?"
+            ],
+            "pa": [
+                "ਮੌਸਮ ਦਾ ਫ਼ਸਲ 'ਤੇ ਕੀ ਅਸਰ ਪੈਂਦਾ ਹੈ?",
+                "ਸੋਕੇ ਵਿੱਚ ਕੀ ਕਰੀਏ?"
+            ],
+            "hinglish": [
+                "mausam ka fasal par kya asar padta hai?",
+                "sukhe mein kya karein?",
+                "paale se fasal kaise bachayein?",
+                "mausam kharab ho to kya kare?",
+                "baarish zyada ho to fasal kaise bachaye?",
+                "thand se fasal kaise bachaye?"
+            ]
+        },
+        "responses": {
+            "en": "Weather significantly impacts agriculture. During drought: use mulching, drip irrigation, and drought-resistant varieties. For frost protection: light irrigation in evening, cover crops with straw, and use smoke screens. Monitor weather forecasts from IMD regularly.",
+            "hi": "मौसम का खेती पर बहुत प्रभाव पड़ता है। सूखे में: मल्चिंग, ड्रिप सिंचाई और सूखा प्रतिरोधी किस्में अपनाएं। पाले से बचाव: शाम को हल्की सिंचाई करें, फसल को पुआल से ढकें, और धुएं का उपयोग करें।",
+            "pa": "ਮੌਸਮ ਦਾ ਖੇਤੀ 'ਤੇ ਬਹੁਤ ਅਸਰ ਪੈਂਦਾ ਹੈ। ਸੋਕੇ ਵਿੱਚ: ਮਲਚਿੰਗ, ਡ੍ਰਿਪ ਸਿੰਚਾਈ ਅਤੇ ਸੋਕਾ ਸਹਿਣਸ਼ੀਲ ਕਿਸਮਾਂ ਵਰਤੋ।",
+            "hinglish": "Mausam ka kheti par bahut asar padta hai. Sukhe mein: mulching, drip irrigation aur drought-resistant kismein apnayein. Paale se bachav ke liye sham ko halki sinchai karein."
+        }
+    },
+    {
+        "intent": "seed_selection",
+        "patterns": {
+            "en": [
+                "How to select good seeds?",
+                "Best seeds for wheat",
+                "Where to buy certified seeds?"
+            ],
+            "hi": [
+                "अच्छे बीज कैसे चुनें?",
+                "गेहूं के लिए सबसे अच्छे बीज कौन से हैं?",
+                "प्रमाणित बीज कहां से खरीदें?"
+            ],
+            "pa": [
+                "ਚੰਗੇ ਬੀਜ ਕਿਵੇਂ ਚੁਣੀਏ?",
+                "ਗੰਹੂ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਬੀਜ ਕਿਹੜੇ ਹਨ?"
+            ],
+            "hinglish": [
+                "achhe beej kaise chunein?",
+                "gehu ke liye best beej kaunse hain?",
+                "certified beej kahan se khareedein?",
+                "beej kahan se le?",
+                "achha beej kaise pehchane?",
+                "gehu ka beej kaunsa lu?"
+            ]
+        },
+        "responses": {
+            "en": "Select certified seeds from authorized dealers or Krishi Vigyan Kendras. Look for high germination rate (>85%), disease resistance, and suitability to your agro-climatic zone. Popular wheat varieties: HD-2967, PBW-343, WH-1105.",
+            "hi": "अधिकृत डीलरों या कृषि विज्ञान केंद्रों से प्रमाणित बीज खरीदें। अच्छे अंकुरण दर (>85%), रोग प्रतिरोधकता और अपने कृषि-जलवायु क्षेत्र के अनुकूल बीज चुनें। लोकप्रिय गेहूं किस्में: HD-2967, PBW-343, WH-1105।",
+            "pa": "ਅਧਿਕ੍ਰਿਤ ਡੀਲਰਾਂ ਜਾਂ KVK ਤੋਂ ਪ੍ਰਮਾਣਿਤ ਬੀਜ ਖਰੀਦੋ। ਚੰਗੀ ਉਗਣ ਦਰ (>85%), ਰੋਗ ਰੋਧਕਤਾ ਵਾਲੇ ਬੀਜ ਚੁਣੋ।",
+            "hinglish": "Certified beej authorized dealers ya KVK se khareedein. Achhi germination rate (>85%), rog pratirodh aur apne area ke liye suitable beej chunein. Popular gehu varieties: HD-2967, PBW-343, WH-1105."
+        }
+    },
+    {
+        "intent": "government_schemes",
+        "patterns": {
+            "en": [
+                "What government schemes are available for farmers?",
+                "How to apply for PM Kisan?",
+                "Farm subsidies information"
+            ],
+            "hi": [
+                "किसानों के लिए कौन सी सरकारी योजनाएं हैं?",
+                "पीएम किसान में आवेदन कैसे करें?",
+                "कृषि सब्सिडी की जानकारी दें"
+            ],
+            "pa": [
+                "ਕਿਸਾਨਾਂ ਲਈ ਕਿਹੜੀਆਂ ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਹਨ?",
+                "PM ਕਿਸਾਨ ਵਿੱਚ ਅਰਜ਼ੀ ਕਿਵੇਂ ਦੇਈਏ?"
+            ],
+            "hinglish": [
+                "kisaanon ke liye kaun si sarkari yojnayein hain?",
+                "PM Kisan mein apply kaise karein?",
+                "farming subsidy ki jaankari dein",
+                "sarkari yojna kya hai kisano ke liye?",
+                "PM kisan yojana kaise milegi?",
+                "government scheme kaunsi hai farmer ke liye?"
+            ]
+        },
+        "responses": {
+            "en": "Key schemes: 1) PM-KISAN: ₹6000/year in 3 installments. 2) PM Fasal Bima Yojana: crop insurance. 3) Kisan Credit Card (KCC): low-interest loans. 4) Soil Health Card Scheme. Apply through your local agriculture office or the PM-KISAN portal (pmkisan.gov.in).",
+            "hi": "प्रमुख योजनाएं: 1) PM-KISAN: ₹6000/वर्ष 3 किस्तों में। 2) PM फसल बीमा योजना। 3) किसान क्रेडिट कार्ड (KCC): कम ब्याज पर ऋण। 4) मृदा स्वास्थ्य कार्ड। अपने स्थानीय कृषि कार्यालय या pmkisan.gov.in पर आवेदन करें।",
+            "pa": "ਮੁੱਖ ਯੋਜਨਾਵਾਂ: 1) PM-KISAN: ₹6000/ਸਾਲ। 2) PM ਫ਼ਸਲ ਬੀਮਾ ਯੋਜਨਾ। 3) ਕਿਸਾਨ ਕ੍ਰੈਡਿਟ ਕਾਰਡ। ਆਪਣੇ ਸਥਾਨਕ ਖੇਤੀਬਾੜੀ ਦਫ਼ਤਰ ਤੋਂ ਅਰਜ਼ੀ ਦਿਓ।",
+            "hinglish": "Main yojnayein: 1) PM-KISAN: ₹6000/saal 3 kiston mein. 2) PM Fasal Bima Yojana. 3) Kisan Credit Card (KCC). Apply karein local agriculture office ya pmkisan.gov.in par."
+        }
+    },
+    {
+        "intent": "market_prices",
+        "patterns": {
+            "en": [
+                "What is the current market price of wheat?",
+                "How to check mandi prices?",
+                "Where to sell crops at best price?"
+            ],
+            "hi": [
+                "गेहूं का बाजार भाव क्या है?",
+                "मंडी भाव कैसे चेक करें?",
+                "फसल का सबसे अच्छा दाम कहां मिलेगा?"
+            ],
+            "pa": [
+                "ਗੰਹੂ ਦਾ ਮੰਡੀ ਭਾਅ ਕੀ ਹੈ?",
+                "ਮੰਡੀ ਭਾਅ ਕਿਵੇਂ ਚੈੱਕ ਕਰੀਏ?"
+            ],
+            "hinglish": [
+                "gehu ka market price kya hai?",
+                "mandi bhav kaise check karein?",
+                "fasal ka sabse achha daam kahan milega?",
+                "gehu ka rate kya hai aaj?",
+                "mandi rate kaise dekhe?",
+                "fasal kahan beche achhe daam pe?"
+            ]
+        },
+        "responses": {
+            "en": "Check MSP (Minimum Support Price) and mandi rates on eNAM portal (enam.gov.in) or Agmarknet (agmarknet.gov.in). Current wheat MSP is ₹2275/quintal (2024-25). Register on eNAM for transparent trading. Compare prices across mandis before selling.",
+            "hi": "MSP और मंडी भाव eNAM (enam.gov.in) या Agmarknet (agmarknet.gov.in) पर देखें। गेहूं का MSP ₹2275/क्विंटल (2024-25) है। eNAM पर पंजीकरण करें। बेचने से पहले विभिन्न मंडियों के भाव तुलना करें।",
+            "pa": "MSP ਅਤੇ ਮੰਡੀ ਭਾਅ eNAM (enam.gov.in) ਜਾਂ Agmarknet 'ਤੇ ਦੇਖੋ। ਗੰਹੂ ਦਾ MSP ₹2275/ਕੁਇੰਟਲ (2024-25) ਹੈ।",
+            "hinglish": "MSP aur mandi bhav eNAM (enam.gov.in) ya Agmarknet par dekhein. Gehu ka MSP ₹2275/quintal (2024-25) hai. eNAM par register karein. Bechne se pehle alag-alag mandiyon ke bhav compare karein."
+        }
+    },
+    {
+        "intent": "water_conservation",
+        "patterns": {
+            "en": [
+                "How to conserve water in farming?",
+                "Water saving techniques for agriculture",
+                "What is drip irrigation?"
+            ],
+            "hi": [
+                "खेती में पानी कैसे बचाएं?",
+                "कृषि में जल संरक्षण के उपाय",
+                "ड्रिप सिंचाई क्या है?"
+            ],
+            "pa": [
+                "ਖੇਤੀ ਵਿੱਚ ਪਾਣੀ ਕਿਵੇਂ ਬਚਾਈਏ?",
+                "ਡ੍ਰਿਪ ਸਿੰਚਾਈ ਕੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "kheti mein paani kaise bachayein?",
+                "water conservation ke tarike kya hain?",
+                "drip irrigation kya hai?",
+                "pani kaise bachaye kheti mein?",
+                "drip sichai kya hoti hai?",
+                "paani bachane ka tarika batao"
+            ]
+        },
+        "responses": {
+            "en": "Water conservation methods: 1) Drip irrigation saves 30-50% water. 2) Sprinkler irrigation for even distribution. 3) Mulching to reduce evaporation. 4) Rainwater harvesting. 5) Laser land leveling for uniform water spread. Government subsidies available for micro-irrigation systems.",
+            "hi": "जल संरक्षण के उपाय: 1) ड्रिप सिंचाई से 30-50% पानी बचता है। 2) स्प्रिंकलर सिंचाई। 3) मल्चिंग से वाष्पीकरण कम होता है। 4) वर्षा जल संचयन। 5) लेजर लैंड लेवलिंग। सूक्ष्म सिंचाई प्रणालियों पर सरकारी सब्सिडी उपलब्ध है।",
+            "pa": "ਪਾਣੀ ਬਚਾਉਣ ਦੇ ਤਰੀਕੇ: 1) ਡ੍ਰਿਪ ਸਿੰਚਾਈ ਨਾਲ 30-50% ਪਾਣੀ ਬਚਦਾ ਹੈ। 2) ਸਪ੍ਰਿੰਕਲਰ ਸਿੰਚਾਈ। 3) ਮਲਚਿੰਗ। 4) ਬਰਸਾਤ ਦਾ ਪਾਣੀ ਇਕੱਠਾ ਕਰੋ।",
+            "hinglish": "Paani bachane ke tarike: 1) Drip irrigation se 30-50% paani bachta hai. 2) Sprinkler irrigation. 3) Mulching se evaporation kam hota hai. 4) Rainwater harvesting. 5) Laser land leveling. Sarkari subsidy bhi milti hai."
+        }
+    },
+    {
+        "intent": "kisan_call_center",
+        "patterns": {
+            "en": [
+                "What is Kisan Call Centre?",
+                "How to contact Kisan Call Centre?",
+                "KCC helpline number"
+            ],
+            "hi": [
+                "किसान कॉल सेंटर क्या है?",
+                "किसान कॉल सेंटर से कैसे संपर्क करें?",
+                "KCC हेल्पलाइन नंबर क्या है?"
+            ],
+            "pa": [
+                "ਕਿਸਾਨ ਕਾਲ ਸੈਂਟਰ ਕੀ ਹੈ?",
+                "ਕਿਸਾਨ ਕਾਲ ਸੈਂਟਰ ਨਾਲ ਕਿਵੇਂ ਸੰਪਰਕ ਕਰੀਏ?"
+            ],
+            "hinglish": [
+                "Kisan Call Centre kya hai?",
+                "KCC se kaise contact karein?",
+                "KCC helpline number kya hai?"
+            ]
+        },
+        "responses": {
+            "en": "Kisan Call Centre (KCC) is a government helpline providing free agricultural advice to farmers. Call toll-free at 1800-180-1551 from 6 AM to 10 PM, 7 days a week. Services available in 22 local languages. Expert Farm Tele Advisors answer queries on crops, pests, weather, schemes, and more.",
+            "hi": "किसान कॉल सेंटर (KCC) सरकार की मुफ्त कृषि सलाह हेल्पलाइन है। टोल-फ्री नंबर 1800-180-1551 पर सुबह 6 बजे से रात 10 बजे तक, सातों दिन कॉल करें। 22 स्थानीय भाषाओं में सेवाएं उपलब्ध हैं। विशेषज्ञ फार्म टेली सलाहकार फसल, कीट, मौसम, योजनाओं आदि पर प्रश्नों का उत्तर देते हैं।",
+            "pa": "ਕਿਸਾਨ ਕਾਲ ਸੈਂਟਰ (KCC) ਸਰਕਾਰ ਦੀ ਮੁਫ਼ਤ ਖੇਤੀਬਾੜੀ ਸਲਾਹ ਹੈਲਪਲਾਈਨ ਹੈ। ਟੋਲ-ਫ੍ਰੀ 1800-180-1551 'ਤੇ ਸਵੇਰੇ 6 ਵਜੇ ਤੋਂ ਰਾਤ 10 ਵਜੇ ਤੱਕ, ਸੱਤੇ ਦਿਨ ਕਾਲ ਕਰੋ। 22 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਸੇਵਾਵਾਂ ਉਪਲਬਧ ਹਨ।",
+            "hinglish": "Kisan Call Centre (KCC) sarkar ki free agriculture advice helpline hai. Toll-free 1800-180-1551 par subah 6 baje se raat 10 baje tak, saaton din call karein. 22 languages mein services available hain. Expert advisors fasal, keet, mausam, schemes par sawaalon ke jawab dete hain."
+        }
+    },
+    {
+        "intent": "kharif_crops",
+        "patterns": {
+            "en": [
+                "What are Kharif crops?",
+                "When to sow Kharif crops?",
+                "Examples of Kharif season crops"
+            ],
+            "hi": [
+                "खरीफ फसलें कौन सी हैं?",
+                "खरीफ फसलों की बुवाई कब करें?",
+                "खरीफ मौसम की फसलों के उदाहरण"
+            ],
+            "pa": [
+                "ਖਰੀਫ਼ ਫ਼ਸਲਾਂ ਕਿਹੜੀਆਂ ਹਨ?",
+                "ਖਰੀਫ਼ ਫ਼ਸਲਾਂ ਦੀ ਬਿਜਾਈ ਕਦੋਂ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "Kharif faslein kaun si hain?",
+                "Kharif crops ki buvai kab karein?",
+                "Kharif season crops ke examples"
+            ]
+        },
+        "responses": {
+            "en": "Kharif crops are monsoon crops sown in June-July and harvested in September-October. Main Kharif crops include: Rice (Paddy), Maize, Cotton, Soybean, Bajra, Jowar, Groundnut, and Sugarcane. These crops require warm weather and plenty of water during growth.",
+            "hi": "खरीफ फसलें मानसून की फसलें हैं जो जून-जुलाई में बोई जाती हैं और सितंबर-अक्टूबर में काटी जाती हैं। मुख्य खरीफ फसलें: धान, मक्का, कपास, सोयाबीन, बाजरा, ज्वार, मूंगफली और गन्ना। इन फसलों को गर्म मौसम और विकास के दौरान अधिक पानी की आवश्यकता होती है।",
+            "pa": "ਖਰੀਫ਼ ਫ਼ਸਲਾਂ ਮਾਨਸੂਨ ਦੀਆਂ ਫ਼ਸਲਾਂ ਹਨ ਜੋ ਜੂਨ-ਜੁਲਾਈ ਵਿੱਚ ਬੀਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਸਤੰਬਰ-ਅਕਤੂਬਰ ਵਿੱਚ ਵੱਢੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਮੁੱਖ ਖਰੀਫ਼ ਫ਼ਸਲਾਂ: ਝੋਨਾ, ਮੱਕੀ, ਕਪਾਹ, ਸੋਇਆਬੀਨ, ਬਾਜਰਾ।",
+            "hinglish": "Kharif faslein monsoon crops hain jo June-July mein boyi jaati hain aur September-October mein kaati jaati hain. Main Kharif crops: Dhan, Makka, Cotton, Soybean, Bajra, Jowar, Groundnut aur Ganna. In faslon ko garam mausam aur zyada paani ki zaroorat hoti hai."
+        }
+    },
+    {
+        "intent": "rabi_crops",
+        "patterns": {
+            "en": [
+                "What are Rabi crops?",
+                "When to sow Rabi crops?",
+                "List of Rabi season crops"
+            ],
+            "hi": [
+                "रबी फसलें कौन सी हैं?",
+                "रबी फसलों की बुवाई कब करें?",
+                "रबी मौसम की फसलों की सूची"
+            ],
+            "pa": [
+                "ਰਬੀ ਫ਼ਸਲਾਂ ਕਿਹੜੀਆਂ ਹਨ?",
+                "ਰਬੀ ਫ਼ਸਲਾਂ ਦੀ ਬਿਜਾਈ ਕਦੋਂ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "Rabi faslein kaun si hain?",
+                "Rabi crops ki buvai kab karein?",
+                "Rabi season crops ki list"
+            ]
+        },
+        "responses": {
+            "en": "Rabi crops are winter crops sown in October-November and harvested in March-April. Main Rabi crops include: Wheat, Barley, Mustard, Gram (Chickpea), Peas, Lentils, and Oats. These crops require cool weather for germination and warm weather during grain maturation.",
+            "hi": "रबी फसलें शीतकालीन फसलें हैं जो अक्टूबर-नवंबर में बोई जाती हैं और मार्च-अप्रैल में काटी जाती हैं। मुख्य रबी फसलें: गेहूं, जौ, सरसों, चना, मटर, मसूर और जई। इन फसलों को अंकुरण के लिए ठंडे मौसम और अनाज परिपक्वता के दौरान गर्म मौसम की आवश्यकता होती है।",
+            "pa": "ਰਬੀ ਫ਼ਸਲਾਂ ਸਰਦੀਆਂ ਦੀਆਂ ਫ਼ਸਲਾਂ ਹਨ ਜੋ ਅਕਤੂਬਰ-ਨਵੰਬਰ ਵਿੱਚ ਬੀਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਮਾਰਚ-ਅਪ੍ਰੈਲ ਵਿੱਚ ਵੱਢੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਮੁੱਖ ਰਬੀ ਫ਼ਸਲਾਂ: ਕਣਕ, ਜੌਂ, ਸਰ੍ਹੋਂ, ਚਣੇ, ਮਟਰ।",
+            "hinglish": "Rabi faslein winter crops hain jo October-November mein boyi jaati hain aur March-April mein kaati jaati hain. Main Rabi crops: Gehu, Jau, Sarson, Chana, Matar, Masoor aur Oats. In faslon ko ankuran ke liye thande mausam ki zaroorat hoti hai."
+        }
+    },
+    {
+        "intent": "compost_making",
+        "patterns": {
+            "en": [
+                "How to make compost at home?",
+                "What is vermicompost?",
+                "Benefits of composting"
+            ],
+            "hi": [
+                "घर पर कंपोस्ट कैसे बनाएं?",
+                "वर्मीकंपोस्ट क्या है?",
+                "कंपोस्टिंग के फायदे क्या हैं?"
+            ],
+            "pa": [
+                "ਘਰ ਵਿੱਚ ਕੰਪੋਸਟ ਕਿਵੇਂ ਬਣਾਈਏ?",
+                "ਵਰਮੀਕੰਪੋਸਟ ਕੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "ghar par compost kaise banayein?",
+                "vermicompost kya hai?",
+                "composting ke fayde kya hain?"
+            ]
+        },
+        "responses": {
+            "en": "To make compost: 1) Collect organic waste (crop residue, kitchen waste, animal dung). 2) Layer green and brown materials in a pit. 3) Add water to maintain moisture. 4) Turn regularly for aeration. Ready in 2-3 months. Vermicompost uses earthworms to decompose waste faster (45-60 days). Benefits: improves soil structure, adds nutrients, retains moisture.",
+            "hi": "कंपोस्ट बनाने के लिए: 1) जैविक कचरा इकट्ठा करें (फसल अवशेष, रसोई कचरा, गोबर)। 2) गड्ढे में हरी और भूरी सामग्री की परतें लगाएं। 3) नमी बनाए रखने के लिए पानी डालें। 4) हवा के लिए नियमित रूप से पलटें। 2-3 महीने में तैयार। वर्मीकंपोस्ट में केंचुए कचरे को तेजी से विघटित करते हैं (45-60 दिन)। लाभ: मिट्टी की संरचना में सुधार, पोषक तत्व जोड़ना, नमी बनाए रखना।",
+            "pa": "ਕੰਪੋਸਟ ਬਣਾਉਣ ਲਈ: 1) ਜੈਵਿਕ ਕੂੜਾ ਇਕੱਠਾ ਕਰੋ (ਫ਼ਸਲ ਅਵਸ਼ੇਸ਼, ਰਸੋਈ ਕੂੜਾ, ਗੋਹਾ)। 2) ਟੋਏ ਵਿੱਚ ਹਰੀ ਅਤੇ ਭੂਰੀ ਸਮੱਗਰੀ ਦੀਆਂ ਪਰਤਾਂ ਪਾਓ। 3) ਨਮੀ ਬਣਾਈ ਰੱਖਣ ਲਈ ਪਾਣੀ ਪਾਓ। 2-3 ਮਹੀਨਿਆਂ ਵਿੱਚ ਤਿਆਰ।",
+            "hinglish": "Compost banane ke liye: 1) Organic waste ikattha karein (fasal awashesh, kitchen waste, gobar). 2) Pit mein green aur brown materials ki layers lagayein. 3) Moisture ke liye paani daalein. 4) Hawa ke liye regular palat-te rahein. 2-3 mahine mein tayar. Vermicompost mein kenchuye waste ko jaldi decompose karte hain (45-60 din). Fayde: mitti ki quality sudharta hai, nutrients milte hain."
+        }
+    },
+    {
+        "intent": "cotton_cultivation",
+        "patterns": {
+            "en": [
+                "How to grow cotton?",
+                "Cotton farming tips",
+                "Best time to plant cotton"
+            ],
+            "hi": [
+                "कपास की खेती कैसे करें?",
+                "कपास की खेती के टिप्स",
+                "कपास बोने का सबसे अच्छा समय"
+            ],
+            "pa": [
+                "ਕਪਾਹ ਦੀ ਖੇਤੀ ਕਿਵੇਂ ਕਰੀਏ?",
+                "ਕਪਾਹ ਬੀਜਣ ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਸਮਾਂ"
+            ],
+            "hinglish": [
+                "kapas ki kheti kaise karein?",
+                "cotton farming tips",
+                "kapas bone ka best time"
+            ]
+        },
+        "responses": {
+            "en": "Cotton cultivation: 1) Sow in May-June (Kharif season). 2) Requires well-drained black soil with pH 5.5-8.5. 3) Seed rate: 12-15 kg/hectare. 4) Spacing: 60-90 cm between rows. 5) Needs 6-8 irrigations. 6) Watch for pests like bollworms and whitefly. 7) Apply NPK fertilizer: 80:40:40 kg/hectare. 8) Harvest after 150-180 days when bolls open fully.",
+            "hi": "कपास की खेती: 1) मई-जून (खरीफ मौसम) में बुवाई करें। 2) pH 5.5-8.5 वाली अच्छी जल निकासी वाली काली मिट्टी की आवश्यकता। 3) बीज दर: 12-15 किग्रा/हेक्टेयर। 4) दूरी: पंक्तियों के बीच 60-90 सेमी। 5) 6-8 सिंचाई की आवश्यकता। 6) गुलाबी सुंडी और सफेद मक्खी जैसे कीटों से सावधान रहें। 7) NPK खाद डालें: 80:40:40 किग्रा/हेक्टेयर। 8) 150-180 दिनों बाद जब फली पूरी तरह खुल जाए तो कटाई करें।",
+            "pa": "ਕਪਾਹ ਦੀ ਖੇਤੀ: 1) ਮਈ-ਜੂਨ (ਖਰੀਫ਼ ਸੀਜ਼ਨ) ਵਿੱਚ ਬਿਜਾਈ ਕਰੋ। 2) pH 5.5-8.5 ਵਾਲੀ ਚੰਗੀ ਨਿਕਾਸੀ ਵਾਲੀ ਕਾਲੀ ਮਿੱਟੀ ਚਾਹੀਦੀ ਹੈ। 3) 6-8 ਸਿੰਚਾਈ ਦੀ ਲੋੜ। 4) 150-180 ਦਿਨਾਂ ਬਾਅਦ ਵਾਢੀ ਕਰੋ।",
+            "hinglish": "Cotton cultivation: 1) May-June (Kharif) mein buvai karein. 2) Well-drained black soil chahiye pH 5.5-8.5 ke saath. 3) Seed rate: 12-15 kg/hectare. 4) 6-8 sinchai chahiye. 5) Bollworm aur whitefly se savdhaan rahein. 6) NPK khad: 80:40:40 kg/hectare. 7) 150-180 din baad jab boll khul jaye tab harvest karein."
+        }
+    },
+    {
+        "intent": "sugarcane_cultivation",
+        "patterns": {
+            "en": [
+                "How to grow sugarcane?",
+                "Sugarcane farming techniques",
+                "Best season for sugarcane planting"
+            ],
+            "hi": [
+                "गन्ने की खेती कैसे करें?",
+                "गन्ने की खेती की तकनीक",
+                "गन्ना बोने का सबसे अच्छा मौसम"
+            ],
+            "pa": [
+                "ਗੰਨੇ ਦੀ ਖੇਤੀ ਕਿਵੇਂ ਕਰੀਏ?",
+                "ਗੰਨਾ ਬੀਜਣ ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਸੀਜ਼ਨ"
+            ],
+            "hinglish": [
+                "ganne ki kheti kaise karein?",
+                "sugarcane farming techniques",
+                "ganna bone ka best season"
+            ]
+        },
+        "responses": {
+            "en": "Sugarcane cultivation: 1) Plant in February-March (Spring) or October-November (Autumn). 2) Requires well-drained loamy soil with pH 6.5-7.5. 3) Use 3-budded setts, 40,000-50,000 setts/hectare. 4) Spacing: 90-120 cm between rows. 5) Heavy feeder: Apply 280 kg N, 90 kg P₂O₅, 60 kg K₂O/hectare. 6) Needs frequent irrigation (every 7-15 days). 7) Ready for harvest in 10-12 months. 8) Ratoon crops possible for 2-3 years.",
+            "hi": "गन्ने की खेती: 1) फरवरी-मार्च (वसंत) या अक्टूबर-नवंबर (शरद) में रोपण करें। 2) pH 6.5-7.5 वाली अच्छी जल निकासी वाली दोमट मिट्टी की आवश्यकता। 3) 3 आंख वाले टुकड़े, 40,000-50,000 टुकड़े/हेक्टेयर। 4) दूरी: पंक्तियों के बीच 90-120 सेमी। 5) भारी खुराक: 280 किग्रा N, 90 किग्रा P₂O₅, 60 किग्रा K₂O/हेक्टेयर। 6) बार-बार सिंचाई की आवश्यकता (हर 7-15 दिन)। 7) 10-12 महीने में कटाई के लिए तैयार। 8) 2-3 साल तक पेड़ी फसल संभव।",
+            "pa": "ਗੰਨੇ ਦੀ ਖੇਤੀ: 1) ਫਰਵਰੀ-ਮਾਰਚ (ਬਸੰਤ) ਜਾਂ ਅਕਤੂਬਰ-ਨਵੰਬਰ (ਪਤਝੜ) ਵਿੱਚ ਰੋਪਣ ਕਰੋ। 2) pH 6.5-7.5 ਵਾਲੀ ਦੋਮਟ ਮਿੱਟੀ ਚਾਹੀਦੀ ਹੈ। 3) ਵਾਰ-ਵਾਰ ਸਿੰਚਾਈ ਚਾਹੀਦੀ ਹੈ (ਹਰ 7-15 ਦਿਨ)। 4) 10-12 ਮਹੀਨਿਆਂ ਵਿੱਚ ਵਾਢੀ।",
+            "hinglish": "Ganne ki kheti: 1) February-March (Spring) ya October-November (Autumn) mein lagayein. 2) Well-drained loamy soil chahiye pH 6.5-7.5. 3) 3-budded setts use karein. 4) Heavy fertilizer: 280 kg N, 90 kg P₂O₅, 60 kg K₂O/hectare. 5) Baar-baar sinchai chahiye (har 7-15 din). 6) 10-12 mahine mein harvest karein. 7) 2-3 saal tak ratooning possible."
+        }
+    },
+    {
+        "intent": "tomato_cultivation",
+        "patterns": {
+            "en": [
+                "How to grow tomatoes?",
+                "Tomato farming guide",
+                "Best time to plant tomatoes"
+            ],
+            "hi": [
+                "टमाटर की खेती कैसे करें?",
+                "टमाटर उगाने का सही तरीका",
+                "टमाटर बोने का सबसे अच्छा समय"
+            ],
+            "pa": [
+                "ਟਮਾਟਰ ਦੀ ਖੇਤੀ ਕਿਵੇਂ ਕਰੀਏ?",
+                "ਟਮਾਟਰ ਬੀਜਣ ਦਾ ਵਧੀਆ ਸਮਾਂ"
+            ],
+            "hinglish": [
+                "tamatar ki kheti kaise karein?",
+                "tomato ugane ka sahi tarika",
+                "tamatar bone ka best time"
+            ]
+        },
+        "responses": {
+            "en": "Tomato cultivation: 1) Grow in Kharif (July-Aug) or Rabi (Oct-Nov) season. 2) Prefers well-drained sandy loam with pH 6-7. 3) Prepare nursery 4-5 weeks before transplanting. 4) Spacing: 60x45 cm. 5) Fertilizer: 100 kg N, 50 kg P₂O₅, 50 kg K₂O/hectare. 6) Apply staking for support. 7) Water regularly but avoid waterlogging. 8) Watch for early blight, late blight. 9) Harvest in 70-90 days after transplanting.",
+            "hi": "टमाटर की खेती: 1) खरीफ (जुलाई-अगस्त) या रबी (अक्टूबर-नवंबर) मौसम में उगाएं। 2) pH 6-7 वाली अच्छी जल निकासी वाली बलुई दोमट पसंद करता है। 3) रोपाई से 4-5 सप्ताह पहले नर्सरी तैयार करें। 4) दूरी: 60x45 सेमी। 5) खाद: 100 किग्रा N, 50 किग्रा P₂O₅, 50 किग्रा K₂O/हेक्टेयर। 6) सहारे के लिए खूंटी लगाएं। 7) नियमित रूप से पानी दें लेकिन जलभराव से बचें। 8) अगेती झुलसा, पछेती झुलसा से सावधान रहें। 9) रोपाई के 70-90 दिन बाद कटाई।",
+            "pa": "ਟਮਾਟਰ ਦੀ ਖੇਤੀ: 1) ਖਰੀਫ਼ (ਜੁਲਾਈ-ਅਗਸਤ) ਜਾਂ ਰਬੀ (ਅਕਤੂਬਰ-ਨਵੰਬਰ) ਵਿੱਚ ਉਗਾਓ। 2) pH 6-7 ਵਾਲੀ ਰੇਤਲੀ ਦੋਮਟ ਮਿੱਟੀ ਚਾਹੀਦੀ ਹੈ। 3) ਰੋਪਾਈ ਤੋਂ 4-5 ਹਫ਼ਤੇ ਪਹਿਲਾਂ ਨਰਸਰੀ ਤਿਆਰ ਕਰੋ। 4) ਰੋਪਾਈ ਦੇ 70-90 ਦਿਨਾਂ ਬਾਅਦ ਵਾਢੀ।",
+            "hinglish": "Tamatar ki kheti: 1) Kharif (July-Aug) ya Rabi (Oct-Nov) mein ugayein. 2) Well-drained sandy loam pH 6-7. 3) Transplanting se 4-5 hafte pehle nursery tayar karein. 4) Spacing: 60x45 cm. 5) Fertilizer: 100 kg N, 50 kg P₂O₅, 50 kg K₂O/hectare. 6) Support ke liye staking karein. 7) Regular paani dein par waterlogging se bachein. 8) Early blight, late blight se savdhaan. 9) 70-90 din baad harvest."
+        }
+    },
+    {
+        "intent": "agricultural_insurance",
+        "patterns": {
+            "en": [
+                "What is crop insurance?",
+                "How to get crop insurance?",
+                "PM Fasal Bima Yojana details"
+            ],
+            "hi": [
+                "फसल बीमा क्या है?",
+                "फसल बीमा कैसे लें?",
+                "PM फसल बीमा योजना की जानकारी"
+            ],
+            "pa": [
+                "ਫ਼ਸਲ ਬੀਮਾ ਕੀ ਹੈ?",
+                "ਫ਼ਸਲ ਬੀਮਾ ਕਿਵੇਂ ਲਈਏ?"
+            ],
+            "hinglish": [
+                "fasal beema kya hai?",
+                "crop insurance kaise lein?",
+                "PM Fasal Bima Yojana ki jaankari"
+            ]
+        },
+        "responses": {
+            "en": "PM Fasal Bima Yojana (PMFBY) provides crop insurance against natural calamities, pests, diseases. Premium: 2% for Kharif, 1.5% for Rabi, 5% for horticulture. Coverage includes: drought, flood, hail, cyclone, fire, lightning, landslide, pest/disease infestation. Apply through banks, CSC, or online at pmfby.gov.in within cutoff dates. Compensation based on yield loss assessment.",
+            "hi": "PM फसल बीमा योजना (PMFBY) प्राकृतिक आपदाओं, कीट-रोगों के खिलाफ फसल बीमा प्रदान करती है। प्रीमियम: खरीफ के लिए 2%, रबी के लिए 1.5%, बागवानी के लिए 5%। कवरेज में शामिल: सूखा, बाढ़, ओलावृष्टि, चक्रवात, आग, बिजली, भूस्खलन, कीट/रोग प्रकोप। बैंकों, CSC या pmfby.gov.in के माध्यम से निर्धारित तिथि के भीतर आवेदन करें। उपज हानि मूल्यांकन के आधार पर मुआवजा।",
+            "pa": "PM ਫ਼ਸਲ ਬੀਮਾ ਯੋਜਨਾ (PMFBY) ਕੁਦਰਤੀ ਆਫ਼ਤਾਂ, ਕੀੜਿਆਂ-ਬਿਮਾਰੀਆਂ ਖਿਲਾਫ਼ ਫ਼ਸਲ ਬੀਮਾ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ। ਪ੍ਰੀਮੀਅਮ: ਖਰੀਫ਼ ਲਈ 2%, ਰਬੀ ਲਈ 1.5%। ਬੈਂਕਾਂ, CSC ਜਾਂ pmfby.gov.in ਰਾਹੀਂ ਅਰਜ਼ੀ ਦਿਓ।",
+            "hinglish": "PM Fasal Bima Yojana (PMFBY) natural calamities, pests, diseases ke khilaaf crop insurance deti hai. Premium: Kharif ke liye 2%, Rabi ke liye 1.5%, horticulture ke liye 5%. Coverage mein shamil: sukha, baadh, ole, aandhi, aag, bijli, landslide, pest/disease. Banks, CSC ya pmfby.gov.in par apply karein cutoff date ke andar. Yield loss ke basis par compensation."
+        }
+    },
+    {
+        "intent": "agriculture_loans",
+        "patterns": {
+            "en": [
+                "How to get agricultural loan?",
+                "What is Kisan Credit Card?",
+                "Farm loan schemes"
+            ],
+            "hi": [
+                "कृषि ऋण कैसे लें?",
+                "किसान क्रेडिट कार्ड क्या है?",
+                "खेती के लिए लोन योजनाएं"
+            ],
+            "pa": [
+                "ਖੇਤੀ ਲੋਨ ਕਿਵੇਂ ਲਈਏ?",
+                "ਕਿਸਾਨ ਕ੍ਰੈਡਿਟ ਕਾਰਡ ਕੀ ਹੈ?"
+            ],
+            "hinglish": [
+                "krishi loan kaise lein?",
+                "Kisan Credit Card kya hai?",
+                "farming ke liye loan schemes"
+            ]
+        },
+        "responses": {
+            "en": "Kisan Credit Card (KCC) provides short-term credit for farming needs at 4% interest (with 3% subvention). Credit limit based on land holding and crop pattern. Features: Flexible withdrawal, no prepayment penalty, accident insurance cover of ₹50,000. Apply at nearest bank with land records, Aadhaar, photo. Other schemes: Agriculture Infrastructure Fund, PM-KUSUM (solar pumps), National Agriculture Market loans.",
+            "hi": "किसान क्रेडिट कार्ड (KCC) 4% ब्याज पर (3% सब्वेंशन के साथ) खेती की जरूरतों के लिए अल्पकालिक ऋण प्रदान करता है। भूमि धारण और फसल पैटर्न के आधार पर क्रेडिट सीमा। विशेषताएं: लचीली निकासी, कोई प्रीपेमेंट पेनल्टी नहीं, ₹50,000 का दुर्घटना बीमा कवर। भूमि रिकॉर्ड, आधार, फोटो के साथ निकटतम बैंक में आवेदन करें। अन्य योजनाएं: कृषि अवसंरचना कोष, PM-KUSUM (सौर पंप), राष्ट्रीय कृषि बाजार ऋण।",
+            "pa": "ਕਿਸਾਨ ਕ੍ਰੈਡਿਟ ਕਾਰਡ (KCC) 4% ਵਿਆਜ (3% ਸਬਵੈਂਸ਼ਨ ਦੇ ਨਾਲ) 'ਤੇ ਖੇਤੀ ਦੀਆਂ ਲੋੜਾਂ ਲਈ ਥੋੜ੍ਹੇ ਸਮੇਂ ਦਾ ਕਰਜ਼ਾ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਜ਼ਮੀਨ ਰਿਕਾਰਡ, ਆਧਾਰ ਦੇ ਨਾਲ ਨੇੜਲੇ ਬੈਂਕ ਵਿੱਚ ਅਰਜ਼ੀ ਦਿਓ।",
+            "hinglish": "Kisan Credit Card (KCC) 4% interest par (3% subvention ke saath) farming needs ke liye short-term credit deta hai. Land holding aur crop pattern ke basis par credit limit. Features: Flexible withdrawal, no prepayment penalty, ₹50,000 ka accident insurance. Nearest bank mein land records, Aadhaar, photo ke saath apply karein. Anya schemes: Agriculture Infrastructure Fund, PM-KUSUM, NAM loans."
+        }
+    },
+    {
+        "intent": "drip_irrigation_subsidy",
+        "patterns": {
+            "en": [
+                "What is subsidy for drip irrigation?",
+                "How to get micro-irrigation subsidy?",
+                "PMKSY drip irrigation scheme"
+            ],
+            "hi": [
+                "ड्रिप सिंचाई पर सब्सिडी क्या है?",
+                "सूक्ष्म सिंचाई पर सब्सिडी कैसे मिलेगी?",
+                "PMKSY ड्रिप सिंचाई योजना"
+            ],
+            "pa": [
+                "ਡ੍ਰਿਪ ਸਿੰਚਾਈ 'ਤੇ ਸਬਸਿਡੀ ਕੀ ਹੈ?",
+                "ਮਾਈਕ੍ਰੋ-ਇਰੀਗੇਸ਼ਨ ਸਬਸਿਡੀ ਕਿਵੇਂ ਪ੍ਰਾਪਤ ਕਰੀਏ?"
+            ],
+            "hinglish": [
+                "drip irrigation par subsidy kya hai?",
+                "micro-irrigation subsidy kaise milegi?",
+                "PMKSY drip irrigation scheme"
+            ]
+        },
+        "responses": {
+            "en": "Under PMKSY (Pradhan Mantri Krishi Sinchai Yojana), subsidy for micro-irrigation: Small/Marginal farmers: 55% subsidy, Other farmers: 45% subsidy, Special categories (SC/ST/Women): Additional 5%. Covers drip irrigation, sprinkler systems, rain guns. Apply through State Agriculture Department or horticulture department with land records, quotations from authorized dealers, bank account details. Installation must be done by approved vendors.",
+            "hi": "PMKSY (प्रधानमंत्री कृषि सिंचाई योजना) के तहत सूक्ष्म सिंचाई पर सब्सिडी: छोटे/सीमांत किसान: 55% सब्सिडी, अन्य किसान: 45% सब्सिडी, विशेष श्रेणी (SC/ST/महिला): अतिरिक्त 5%। ड्रिप सिंचाई, स्प्रिंकलर सिस्टम, रेन गन शामिल हैं। भूमि रिकॉर्ड, अधिकृत डीलरों से कोटेशन, बैंक खाता विवरण के साथ राज्य कृषि विभाग या बागवानी विभाग के माध्यम से आवेदन करें। स्थापना अनुमोदित विक्रेताओं द्वारा की जानी चाहिए।",
+            "pa": "PMKSY (ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਕ੍ਰਿਸ਼ੀ ਸਿੰਚਾਈ ਯੋਜਨਾ) ਦੇ ਤਹਿਤ ਮਾਈਕ੍ਰੋ-ਇਰੀਗੇਸ਼ਨ ਲਈ ਸਬਸਿਡੀ: ਛੋਟੇ/ਸੀਮਾਂਤ ਕਿਸਾਨ: 55% ਸਬਸਿਡੀ, ਹੋਰ ਕਿਸਾਨ: 45% ਸਬਸਿਡੀ, ਵਿਸ਼ੇਸ਼ ਸ਼੍ਰੇਣੀ (SC/ST/ਔਰਤਾਂ): ਵਾਧੂ 5%। ਜ਼ਮੀਨ ਰਿਕਾਰਡ ਦੇ ਨਾਲ ਰਾਜ ਖੇਤੀਬਾੜੀ ਵਿਭਾਗ ਰਾਹੀਂ ਅਰਜ਼ੀ ਦਿਓ।",
+            "hinglish": "PMKSY (Pradhan Mantri Krishi Sinchai Yojana) ke tahat micro-irrigation par subsidy: Chhote/Seemaant kisaan: 55% subsidy, Anya kisaan: 45% subsidy, Special category (SC/ST/Women): Extra 5%. Drip irrigation, sprinkler system, rain gun shamil hain. Land records, authorized dealers se quotation, bank account details ke saath State Agriculture Department ya Horticulture Department mein apply karein."
+        }
+    },
+    {
+        "intent": "soil_health_card",
+        "patterns": {
+            "en": [
+                "What is Soil Health Card?",
+                "How to get Soil Health Card?",
+                "Benefits of Soil Health Card"
+            ],
+            "hi": [
+                "मृदा स्वास्थ्य कार्ड क्या है?",
+                "मृदा स्वास्थ्य कार्ड कैसे प्राप्त करें?",
+                "मृदा स्वास्थ्य कार्ड के लाभ"
+            ],
+            "pa": [
+                "ਮਿੱਟੀ ਸਿਹਤ ਕਾਰਡ ਕੀ ਹੈ?",
+                "ਮਿੱਟੀ ਸਿਹਤ ਕਾਰਡ ਕਿਵੇਂ ਪ੍ਰਾਪਤ ਕਰੀਏ?"
+            ],
+            "hinglish": [
+                "Soil Health Card kya hai?",
+                "Soil Health Card kaise prapt karein?",
+                "SHC ke fayde kya hain?"
+            ]
+        },
+        "responses": {
+            "en": "Soil Health Card (SHC) reports soil nutrient status and provides crop-wise fertilizer recommendations. Parameters tested: N, P, K, pH, EC, organic carbon, micronutrients (Zn, Fe, Cu, Mn, B). Free service by government every 2 years. Register at soilhealth.dac.gov.in or visit nearest Krishi Vigyan Kendra. Benefits: Reduces fertilizer cost by 10-15%, improves soil quality, increases yield, prevents over-fertilization.",
+            "hi": "मृदा स्वास्थ्य कार्ड (SHC) मिट्टी की पोषक स्थिति की रिपोर्ट करता है और फसल-वार उर्वरक सिफारिशें प्रदान करता है। परीक्षण किए गए पैरामीटर: N, P, K, pH, EC, जैविक कार्बन, सूक्ष्म पोषक तत्व (Zn, Fe, Cu, Mn, B)। सरकार द्वारा हर 2 साल में मुफ्त सेवा। soilhealth.dac.gov.in पर पंजीकरण करें या निकटतम कृषि विज्ञान केंद्र पर जाएं। लाभ: उर्वरक लागत में 10-15% की कमी, मिट्टी की गुणवत्ता में सुधार, उपज में वृद्धि, अति-निषेचन रोकना।",
+            "pa": "ਮਿੱਟੀ ਸਿਹਤ ਕਾਰਡ (SHC) ਮਿੱਟੀ ਦੀ ਪੋਸ਼ਕ ਸਥਿਤੀ ਦੀ ਰਿਪੋਰਟ ਕਰਦਾ ਹੈ ਅਤੇ ਫ਼ਸਲ-ਅਨੁਸਾਰ ਖਾਦ ਸਿਫ਼ਾਰਸ਼ਾਂ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਟੈਸਟ ਕੀਤੇ ਗਏ ਪੈਰਾਮੀਟਰ: N, P, K, pH, EC। ਸਰਕਾਰ ਦੁਆਰਾ ਹਰ 2 ਸਾਲ ਵਿੱਚ ਮੁਫ਼ਤ ਸੇਵਾ। soilhealth.dac.gov.in 'ਤੇ ਰਜਿਸਟਰ ਕਰੋ।",
+            "hinglish": "Soil Health Card (SHC) mitti ki nutrient status report karta hai aur crop-wise fertilizer recommendation deta hai. Test parameters: N, P, K, pH, EC, organic carbon, micronutrients (Zn, Fe, Cu, Mn, B). Sarkar dwara har 2 saal mein free service. soilhealth.dac.gov.in par register karein ya nearest KVK jaayein. Fayde: Fertilizer cost 10-15% kam hoti hai, soil quality improve hoti hai, yield badhti hai."
+        }
+    }
+]

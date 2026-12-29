@@ -117,18 +117,11 @@ def build_model(arch: str = "efficientnetb0", num_classes: int = 25) -> nn.Modul
     Returns:
         The instantiated PyTorch model.
     """
-    # Avoid SSL cert-chain issues when downloading pretrained weights on some environments
-    import ssl
-    ssl._create_default_https_context = ssl._create_unverified_context
-
+    # The checkpoint overwrites every weight, so ImageNet weights are not downloaded.
     arch = arch.lower().strip()
 
     if "efficientnet" in arch:
-        try:
-            weights = models.EfficientNet_B0_Weights.IMAGENET1K_V1
-            base_model = models.efficientnet_b0(weights=weights)
-        except AttributeError:
-            base_model = models.efficientnet_b0(pretrained=True)
+        base_model = models.efficientnet_b0(weights=None)
             
         in_features = base_model.classifier[1].in_features  # 1280
         base_model.classifier = nn.Sequential(
@@ -144,11 +137,7 @@ def build_model(arch: str = "efficientnetb0", num_classes: int = 25) -> nn.Modul
         return base_model
 
     elif "densenet" in arch:
-        try:
-            weights = models.DenseNet121_Weights.IMAGENET1K_V1
-            base_model = models.densenet121(weights=weights)
-        except AttributeError:
-            base_model = models.densenet121(pretrained=True)
+        base_model = models.densenet121(weights=None)
             
         in_features = base_model.classifier.in_features  # 1024
         base_model.classifier = nn.Sequential(
@@ -164,11 +153,7 @@ def build_model(arch: str = "efficientnetb0", num_classes: int = 25) -> nn.Modul
         return base_model
 
     elif "mobilenet" in arch:
-        try:
-            weights = models.MobileNet_V2_Weights.IMAGENET1K_V2
-            base_model = models.mobilenet_v2(weights=weights)
-        except AttributeError:
-            base_model = models.mobilenet_v2(pretrained=True)
+        base_model = models.mobilenet_v2(weights=None)
             
         in_features = base_model.last_channel  # 1280
         base_model.classifier = nn.Sequential(
@@ -184,11 +169,7 @@ def build_model(arch: str = "efficientnetb0", num_classes: int = 25) -> nn.Modul
         return base_model
 
     elif "resnet" in arch:
-        try:
-            weights = models.ResNet50_Weights.IMAGENET1K_V2
-            base_model = models.resnet50(weights=weights)
-        except AttributeError:
-            base_model = models.resnet50(pretrained=True)
+        base_model = models.resnet50(weights=None)
             
         in_features = base_model.fc.in_features  # 2048
         base_model.fc = nn.Sequential(
