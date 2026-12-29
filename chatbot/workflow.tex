@@ -1,0 +1,796 @@
+\documentclass[12pt, a4paper]{article}
+
+% ======================== PACKAGES ========================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+
+% ======================== STYLING ========================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!70!black,
+    citecolor=green!50!black,
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{red!60!black},
+    backgroundcolor=\color{gray!5},
+    frame=single,
+    rulecolor=\color{gray!30},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{AgroWare Chatbot}}
+\fancyhead[R]{\textit{Technical Workflow Documentation}}
+\fancyfoot[C]{\thepage}
+
+\newtcolorbox{keyinsight}{
+    colback=blue!5!white,
+    colframe=blue!50!black,
+    title=\textbf{Key Insight},
+    fonttitle=\small,
+}
+
+% ======================== DOCUMENT ========================
+\begin{document}
+
+% -------------------- TITLE PAGE --------------------
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries AgroWare Chatbot\\[0.4cm]}
+    {\Large\itshape Technical Workflow Documentation\\[0.8cm]}
+    {\large Farmer-Centric Multilingual Agriculture Chatbot\\[0.3cm]}
+    {\normalsize Confidence-Gated Hybrid Retrieval + Controlled Generative Architecture\\[0.2cm]}
+    {\normalsize Using TF-IDF, Cosine Similarity, and Google Gemini API\\[2cm]}
+    \rule{\textwidth}{0.4pt}\\[0.5cm]
+    {\large
+    \textbf{Tech Stack:} Python 3.10.15 \textbullet\ FastAPI \textbullet\ scikit-learn \textbullet\ Google Gemini\\[0.3cm]
+    \textbf{Languages:} English \textbullet\ Hindi \textbullet\ Punjabi (Gurmukhi) \textbullet\ Hinglish\\[0.5cm]}
+    \rule{\textwidth}{0.4pt}\\[2cm]
+    {\large \today}
+    \vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+% SECTION 1: SYSTEM OVERVIEW
+% ============================================================
+\section{System Overview}
+
+AgroWare is a \textbf{confidence-gated hybrid agriculture chatbot} designed for Indian farmers. It answers common farming questions in four languages: English, Hindi (Devanagari), Punjabi (Gurmukhi), and Hinglish (Romanized Hindi).
+
+The system combines \textbf{retrieval-based} and \textbf{controlled generative} approaches:
+\begin{itemize}
+    \item \textbf{Retrieval}: User queries are matched against a curated JSON knowledge base using TF-IDF vectorization and cosine similarity.
+    \item \textbf{Generative (Controlled)}: Google Gemini API serves two roles — (1) refining high-confidence FAQ matches for clarity, and (2) providing cautious, safety-constrained answers for queries that don't match any FAQ.
+\end{itemize}
+
+This hybrid design ensures that \textbf{known topics} get deterministic, verified answers while \textbf{unknown topics} still receive a helpful (but cautious) response instead of a dead-end fallback.
+
+\subsection{Design Principles}
+\begin{enumerate}
+    \item \textbf{Safety First} — FAQ responses are never overridden by Gemini. Unknown-topic answers are constrained to avoid specific dosages, medical claims, and hallucination.
+    \item \textbf{Multilingual by Design} — Separate NLP pipelines per language.
+    \item \textbf{Zero External Dependencies for Core Logic} — Language detection uses Unicode analysis; intent matching uses scikit-learn.
+    \item \textbf{Scalable} — Add new intents by editing a single JSON file.
+    \item \textbf{Confidence-Gated} — Three tiers of response handling based on cosine similarity score.
+    \item \textbf{Production-Ready} — FastAPI with async support, CORS, Swagger docs, hot-reload.
+\end{enumerate}
+
+
+% ============================================================
+% SECTION 2: ARCHITECTURE
+% ============================================================
+\section{System Architecture}
+
+\subsection{High-Level Pipeline}
+
+The chatbot processes every user query through the following pipeline:
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    block/.style={rectangle, draw, rounded corners, fill=blue!10, 
+                  text width=6cm, text centered, minimum height=1cm,
+                  font=\small},
+    tier/.style={rectangle, draw, rounded corners, minimum height=1cm,
+                 text width=6cm, text centered, font=\small},
+    decision/.style={diamond, draw, fill=orange!15, 
+                     text width=3cm, text centered, aspect=2,
+                     font=\small},
+    arrow/.style={-{Stealth[length=3mm]}, thick}
+]
+    \node[block] (input) {1. User sends query via \texttt{POST /chat}};
+    \node[block, below=of input] (lang) {2. Language Detection\\(Unicode script analysis + Hinglish keywords)};
+    \node[block, below=of lang] (preprocess) {3. Text Preprocessing\\(NFC normalization, lowercase, clean)};
+    \node[block, below=of preprocess] (tfidf) {4. TF-IDF Vectorization\\(Convert query to numerical vector)};
+    \node[block, below=of tfidf] (cosine) {5. Cosine Similarity\\(Compare against all patterns)};
+    \node[decision, below=1.5cm of cosine] (threshold) {Score $\geq$ 0.3?};
+    \node[tier, right=2.5cm of threshold, fill=red!10] (safefallback) {\textbf{TIER 1}: Gemini Safe Fallback\\(Cautious general answer)};
+    \node[decision, below=1.5cm of threshold] (gemini_check) {Score $>$ 0.55?};
+    \node[tier, below left=1.2cm and 0.5cm of gemini_check, fill=yellow!15] (raw) {\textbf{TIER 2}: Raw JSON Response\\(No Gemini, deterministic)};
+    \node[tier, below right=1.2cm and 0.5cm of gemini_check, fill=green!15] (gemini) {\textbf{TIER 3}: Gemini Refinement\\(Improve clarity only)};
+    \node[block, below=2.5cm of gemini_check, fill=blue!10] (respond) {6. Return Response to User};
+
+    \draw[arrow] (input) -- (lang);
+    \draw[arrow] (lang) -- (preprocess);
+    \draw[arrow] (preprocess) -- (tfidf);
+    \draw[arrow] (tfidf) -- (cosine);
+    \draw[arrow] (cosine) -- (threshold);
+    \draw[arrow] (threshold) -- node[above] {No} (safefallback);
+    \draw[arrow] (threshold) -- node[right] {Yes} (gemini_check);
+    \draw[arrow] (gemini_check) -- node[left, pos=0.3] {No} (raw);
+    \draw[arrow] (gemini_check) -- node[right, pos=0.3] {Yes} (gemini);
+    \draw[arrow] (safefallback) |- (respond);
+    \draw[arrow] (raw) |- (respond);
+    \draw[arrow] (gemini) |- (respond);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Project Structure}
+
+\begin{lstlisting}[language={}, title=Directory Layout]
+AgroWare_Chatbot/
+|-- app.py                     # FastAPI entry point
+|-- dataset/
+|   \-- agri_faq.json          # Knowledge base (22 intents x 4 langs)
+|-- utils/
+|   |-- __init__.py            # Package init
+|   |-- preprocessing.py       # Text normalization
+|   |-- language_detector.py   # Unicode-based language detection
+|   |-- intent_matcher.py      # TF-IDF + cosine similarity engine
+|   \-- gemini_refiner.py      # Gemini refinement + safe fallback
+|-- requirements.txt
+|-- Dockerfile
+\-- .gitignore
+\end{lstlisting}
+
+
+% ============================================================
+% SECTION 3: KNOWLEDGE BASE
+% ============================================================
+\section{Knowledge Base: \texttt{agri\_faq.json}}
+
+The knowledge base is a JSON array where each entry represents one \textbf{intent} (a topic the chatbot can answer about). Each intent has:
+
+\begin{lstlisting}[language=Python, title=Intent Structure]
+{
+    "intent": "wheat_irrigation",    # Unique identifier
+    "patterns": {
+        "en": ["How often should I irrigate wheat?", ...],
+        "hi": ["...Hindi patterns..."],
+        "pa": ["...Punjabi patterns..."],
+        "hinglish": ["gehu ko paani kab dena chahiye?", ...]
+    },
+    "responses": {
+        "en": "Wheat requires 4-6 irrigations...",
+        "hi": "...Hindi response...",
+        "pa": "...Punjabi response...",
+        "hinglish": "...Hinglish response..."
+    }
+}
+\end{lstlisting}
+
+\begin{keyinsight}
+\textbf{Patterns} are training examples — the more patterns you add per intent, the better the TF-IDF model becomes at recognizing variations of the same question. The \textbf{responses} are the fixed answers returned to the user.
+\end{keyinsight}
+
+\subsection{Scalability}
+
+To add a new topic (e.g., mushroom farming), simply append a new JSON object with the intent name, patterns in all four languages, and responses. Then call \texttt{POST /reload} or restart the server.
+
+
+% ============================================================
+% SECTION 4: LANGUAGE DETECTION
+% ============================================================
+\section{Language Detection}
+
+\subsection{Why Not Use a Library?}
+
+Most language detection libraries (e.g., \texttt{langdetect}, \texttt{fasttext}) are designed for Latin-script European languages and struggle with:
+\begin{itemize}
+    \item Short Indian-language text (5-10 words).
+    \item Hinglish (Romanized Hindi in Latin script).
+    \item Distinguishing Hindi from Punjabi when both use similar vocabulary.
+\end{itemize}
+
+AgroWare uses a \textbf{custom zero-dependency detector} based on Unicode script analysis.
+
+\subsection{Detection Algorithm}
+
+\begin{enumerate}
+    \item \textbf{Scan Unicode code points} of every character in the input:
+    \begin{itemize}
+        \item \textbf{Gurmukhi range} (\texttt{U+0A00}--\texttt{U+0A7F}): If any Gurmukhi characters found $\rightarrow$ language = \texttt{"pa"} (Punjabi).
+        \item \textbf{Devanagari range} (\texttt{U+0900}--\texttt{U+097F}): If any Devanagari characters found $\rightarrow$ language = \texttt{"hi"} (Hindi).
+    \end{itemize}
+    \item \textbf{If text is Latin-only}, check for Hinglish keywords:
+    \begin{itemize}
+        \item A curated set of $\sim$50 common Hinglish words: \texttt{kya, kaise, hai, paani, fasal, kheti, gehu, khad, ...}
+        \item If $\geq 20\%$ of words in the query are Hinglish keywords $\rightarrow$ language = \texttt{"hinglish"}.
+    \end{itemize}
+    \item \textbf{Default} $\rightarrow$ language = \texttt{"en"} (English).
+\end{enumerate}
+
+\begin{keyinsight}
+Gurmukhi is checked \textit{before} Devanagari because some Unicode points overlap in rendering. This priority order ensures Punjabi text is never misclassified as Hindi.
+\end{keyinsight}
+
+\subsection{Manual Override}
+
+Users can bypass auto-detection by passing a \texttt{language} parameter in the API request:
+\begin{lstlisting}[language=Python]
+{"message": "How to irrigate wheat?", "language": "hi"}
+\end{lstlisting}
+This forces the system to match against Hindi patterns and return a Hindi response, regardless of the input script.
+
+
+% ============================================================
+% SECTION 5: TEXT PREPROCESSING
+% ============================================================
+\section{Text Preprocessing}
+
+Before any NLP analysis, raw user input is normalized through a four-step pipeline in \texttt{preprocessing.py}:
+
+\subsection{Step 1: Unicode NFC Normalization}
+
+Unicode text can represent the same character in multiple ways. For example, the Hindi character \textbf{``गे''} (ga + e-matra) can be stored as:
+\begin{itemize}
+    \item \textbf{Precomposed}: A single code point.  
+    \item \textbf{Decomposed}: Base character + combining mark (two code points).
+\end{itemize}
+
+NFC (Canonical Composition) normalizes both forms into one consistent representation, ensuring that identical-looking text always compares as equal.
+
+\begin{lstlisting}[language=Python]
+text = unicodedata.normalize("NFC", text)
+\end{lstlisting}
+
+\subsection{Step 2: Lowercasing}
+
+\begin{lstlisting}[language=Python]
+text = text.lower()
+\end{lstlisting}
+
+This only affects Latin characters (a-z). Hindi and Punjabi scripts do not have case distinctions, so they remain unchanged.
+
+\subsection{Step 3: Punctuation Removal (Unicode-Safe)}
+
+This is the most critical step. The regex must remove punctuation (\texttt{? ! . ,}) while preserving:
+\begin{itemize}
+    \item Latin letters and digits (\texttt{a-z, 0-9})
+    \item Full Devanagari block (\texttt{U+0900}--\texttt{U+097F}), including \textbf{matras} (vowel signs)
+    \item Full Gurmukhi block (\texttt{U+0A00}--\texttt{U+0A7F})
+\end{itemize}
+
+\begin{lstlisting}[language=Python]
+text = re.sub(
+    r"[^\u0900-\u097F\u0A00-\u0A7Fa-z0-9\s]", " ", text
+)
+\end{lstlisting}
+
+\begin{keyinsight}
+\textbf{Why not use \texttt{\textbackslash w}?} Python's \texttt{\textbackslash w} regex matches Unicode letters (category L) and digits (category N), but it does \textbf{NOT} match combining marks (category M). Hindi matras like \textbf{e-matra}, \textbf{uu-matra}, \textbf{anusvara} are classified as nonspacing marks (Mn). Using \texttt{[\^{}\textbackslash w\textbackslash s]} would strip these matras, corrupting Hindi words.
+\end{keyinsight}
+
+\subsection{Step 4: Whitespace Collapsing}
+
+\begin{lstlisting}[language=Python]
+text = re.sub(r"\s+", " ", text).strip()
+\end{lstlisting}
+
+Multiple spaces left by punctuation removal are collapsed into a single space.
+
+
+% ============================================================
+% SECTION 6: TF-IDF EXPLAINED
+% ============================================================
+\section{TF-IDF: How the Chatbot Understands Text}
+
+TF-IDF (Term Frequency--Inverse Document Frequency) is a numerical representation technique that converts text into vectors of numbers, allowing mathematical comparison between texts.
+
+\subsection{What is Term Frequency (TF)?}
+
+Term Frequency measures how often a word appears in a specific document (pattern):
+
+\begin{equation}
+    \text{TF}(t, d) = \frac{\text{Number of times term } t \text{ appears in document } d}{\text{Total number of terms in document } d}
+\end{equation}
+
+\textbf{Example}: In the pattern \textit{``How often should I irrigate wheat''}:
+\begin{itemize}
+    \item TF(``irrigate'') = $\frac{1}{6} = 0.167$
+    \item TF(``wheat'') = $\frac{1}{6} = 0.167$
+    \item TF(``often'') = $\frac{1}{6} = 0.167$
+\end{itemize}
+
+AgroWare uses \textbf{sublinear TF}, which applies logarithmic scaling:
+\begin{equation}
+    \text{TF}_{\text{sublinear}}(t, d) = 1 + \log(\text{TF}(t, d)) \quad \text{if } \text{TF} > 0
+\end{equation}
+
+This prevents very frequent words from dominating the vector.
+
+\subsection{What is Inverse Document Frequency (IDF)?}
+
+IDF measures how \textit{rare} or \textit{informative} a word is across \textit{all} patterns in a language:
+
+\begin{equation}
+    \text{IDF}(t) = \log\left(\frac{N}{1 + \text{df}(t)}\right) + 1
+\end{equation}
+
+where $N$ = total number of patterns, and $\text{df}(t)$ = number of patterns containing term $t$.
+
+\textbf{Example} (English corpus with 30 patterns):
+\begin{itemize}
+    \item ``irrigate'' appears in 3 patterns $\rightarrow$ IDF = $\log(\frac{30}{4}) + 1 \approx 3.01$ (informative)
+    \item ``how'' appears in 20 patterns $\rightarrow$ IDF = $\log(\frac{30}{21}) + 1 \approx 1.36$ (common, less useful)
+\end{itemize}
+
+\subsection{TF-IDF Score}
+
+The final score for each term in a document is:
+
+\begin{equation}
+    \text{TF-IDF}(t, d) = \text{TF}(t, d) \times \text{IDF}(t)
+\end{equation}
+
+Words that are \textbf{frequent in a specific pattern} but \textbf{rare across all patterns} get the highest scores. This is exactly what we want — ``irrigate'' and ``wheat'' should score high because they are distinctive, while ``how'' and ``should'' should score low because they appear in many patterns.
+
+\subsection{Vectorization}
+
+Each pattern becomes a vector of TF-IDF scores, where each dimension corresponds to a unique term (or n-gram) in the vocabulary:
+
+\begin{equation}
+    \vec{d} = [\text{TF-IDF}(t_1, d), \text{TF-IDF}(t_2, d), \ldots, \text{TF-IDF}(t_n, d)]
+\end{equation}
+
+\textbf{Example}: If the vocabulary is \{``irrigate'', ``wheat'', ``how'', ``pest'', ``control''\}, then:
+\begin{align*}
+    \text{``How to irrigate wheat''} &\rightarrow [3.01, 3.01, 1.36, 0.00, 0.00] \\
+    \text{``How to control pests''} &\rightarrow [0.00, 0.00, 1.36, 2.80, 2.80]
+\end{align*}
+
+
+% ============================================================
+% SECTION 7: N-GRAMS
+% ============================================================
+\section{N-Grams: Handling Spelling Variations}
+
+\subsection{What are N-Grams?}
+
+An \textbf{n-gram} is a contiguous sequence of $n$ items from a given text. There are two types:
+
+\textbf{Word-level n-grams} (used for English, Hindi, Punjabi):
+\begin{itemize}
+    \item Unigrams (1-gram): [``irrigate'', ``wheat'']
+    \item Bigrams (2-gram): [``irrigate wheat'', ``wheat crop'']
+\end{itemize}
+
+AgroWare uses \texttt{ngram\_range=(1,2)} for these languages — both unigrams and bigrams.
+
+\textbf{Character-level n-grams} (used for Hinglish):
+\begin{itemize}
+    \item For the word ``sinchai'':
+    \item 3-grams: [``sin'', ``inc'', ``nch'', ``cha'', ``hai'']
+    \item 4-grams: [``sinc'', ``inch'', ``ncha'', ``chai'']
+    \item 5-grams: [``sinch'', ``incha'', ``nchai'']
+\end{itemize}
+
+AgroWare uses \texttt{analyzer="char\_wb"} with \texttt{ngram\_range=(3,5)} for Hinglish.
+
+\subsection{Why Character N-Grams for Hinglish?}
+
+Hinglish has \textbf{no standardized spelling}. Farmers may type the same word differently:
+
+\begin{center}
+\begin{tabular}{lll}
+    \toprule
+    \textbf{Meaning} & \textbf{Variation 1} & \textbf{Variation 2} \\
+    \midrule
+    Irrigation & sinchai & sichai \\
+    Wheat & gehu & gehun \\
+    Do/Make & karein & kare / kaare \\
+    Water & paani & pani \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+With \textbf{word-level} analysis, ``sinchai'' and ``sichai'' are completely different tokens $\rightarrow$ cosine similarity = 0.0.
+
+With \textbf{character n-grams}, they share most substrings:
+
+\begin{center}
+\begin{tabular}{ll}
+    \toprule
+    \textbf{``sinchai'' 3-grams} & sin, inc, nch, cha, hai \\
+    \textbf{``sichai'' 3-grams} & sic, ich, cha, hai \\
+    \midrule
+    \textbf{Shared} & cha, hai \quad (40\% overlap even at 3-gram level) \\
+    \textbf{At 4 \& 5-gram levels} & chai, nchai (even more overlap) \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+This gives a cosine similarity of \textbf{$\sim$0.6--0.8} instead of 0.0, allowing the system to correctly match spelling variants.
+
+\begin{keyinsight}
+The \texttt{char\_wb} analyzer respects word boundaries, so character n-grams don't cross word gaps. This prevents false matches between unrelated words that happen to share substrings.
+\end{keyinsight}
+
+
+% ============================================================
+% SECTION 8: COSINE SIMILARITY
+% ============================================================
+\section{Cosine Similarity: Finding the Best Match}
+
+Once both the query and all patterns are converted to TF-IDF vectors, we need to find which pattern vector is most similar to the query vector. AgroWare uses \textbf{cosine similarity}.
+
+\subsection{The Formula}
+
+\begin{equation}
+    \text{cosine\_similarity}(\vec{q}, \vec{p}) = \frac{\vec{q} \cdot \vec{p}}{\|\vec{q}\| \times \|\vec{p}\|} = \frac{\sum_{i=1}^{n} q_i \times p_i}{\sqrt{\sum_{i=1}^{n} q_i^2} \times \sqrt{\sum_{i=1}^{n} p_i^2}}
+\end{equation}
+
+\begin{itemize}
+    \item $\vec{q}$ = TF-IDF vector of the user's query.
+    \item $\vec{p}$ = TF-IDF vector of a stored pattern.
+    \item Result range: $[0, 1]$ where 1 = identical, 0 = completely different.
+\end{itemize}
+
+\subsection{Why Cosine Similarity (Not Euclidean Distance)?}
+
+Cosine similarity measures the \textbf{angle} between vectors, not the magnitude. This means:
+\begin{itemize}
+    \item ``How to irrigate wheat?'' and ``Tell me about wheat irrigation'' have similar \textit{directions} (same topic words) even though the sentences differ in length.
+    \item Euclidean distance would penalize length differences, making short queries less likely to match longer patterns.
+\end{itemize}
+
+\subsection{Worked Example}
+
+\textbf{Query}: ``wheat irrigation schedule''\\
+\textbf{Pattern}: ``How often should I irrigate wheat?''
+
+After TF-IDF vectorization (simplified to key terms):
+
+\begin{center}
+\begin{tabular}{lccccc}
+    \toprule
+    & irrigat & wheat & schedul & often & how \\
+    \midrule
+    Query $\vec{q}$ & 2.8 & 2.8 & 3.5 & 0.0 & 0.0 \\
+    Pattern $\vec{p}$ & 2.8 & 2.8 & 0.0 & 1.5 & 1.2 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{equation*}
+    \text{cosine\_sim} = \frac{(2.8 \times 2.8) + (2.8 \times 2.8) + 0 + 0 + 0}{\sqrt{2.8^2 + 2.8^2 + 3.5^2} \times \sqrt{2.8^2 + 2.8^2 + 1.5^2 + 1.2^2}} \approx 0.55
+\end{equation*}
+
+Score 0.55 $\geq$ threshold 0.3 $\rightarrow$ \textbf{Match accepted!}
+
+\subsection{Per-Language Matching}
+
+AgroWare maintains a \textbf{separate TF-IDF vectorizer and matrix per language}. This is critical because:
+
+\begin{enumerate}
+    \item Hindi tokens (Devanagari) and English tokens (Latin) would pollute each other's vocabulary if mixed.
+    \item Each language needs its own IDF statistics — ``irrigation'' is informative in English but meaningless in the Hindi corpus.
+    \item Hinglish uses character n-grams while others use word n-grams — different analyzer per language.
+\end{enumerate}
+
+
+% ============================================================
+% SECTION 9: THRESHOLDS AND DECISION LOGIC
+% ============================================================
+\section{Confidence-Gated Routing}
+
+AgroWare uses a \textbf{three-tier confidence gate} to determine how each query is handled. Two thresholds divide the cosine similarity score into three zones:
+
+\begin{center}
+\begin{tabular}{lcl}
+    \toprule
+    \textbf{Threshold} & \textbf{Value} & \textbf{Purpose} \\
+    \midrule
+    Match threshold & 0.30 & Below this $\rightarrow$ Gemini Safe Fallback \\
+    Refinement threshold & 0.55 & Above this $\rightarrow$ Gemini Refinement \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Three-Tier Decision Table}
+
+\begin{center}
+\begin{tabular}{llll}
+    \toprule
+    \textbf{Tier} & \textbf{Cosine Score} & \textbf{Action} & \textbf{Gemini Role} \\
+    \midrule
+    \textbf{Tier 1} & $< 0.30$ (or no match) & Gemini Safe Fallback & Cautious answer generator \\
+    \textbf{Tier 2} & $0.30 - 0.55$ & Raw JSON response & Not used \\
+    \textbf{Tier 3} & $> 0.55$ & Gemini-refined JSON & Clarity enhancer only \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keyinsight}
+Tier 2 exists as a \textbf{safety buffer} — the match is good enough to trust the FAQ response, but not confident enough to justify a Gemini API call. This keeps costs low and latency minimal for medium-confidence matches.
+\end{keyinsight}
+
+
+% ============================================================
+% SECTION 10: GEMINI API — DUAL MODE ARCHITECTURE
+% ============================================================
+\section{Gemini API — Dual Mode Architecture}
+
+Gemini operates in two distinct modes, each with its own prompt, safety rules, and fallback behavior. Both modes share the same model configuration.
+
+\subsection{Model Configuration (Shared)}
+
+\begin{center}
+\begin{tabular}{ll}
+    \toprule
+    \textbf{Parameter} & \textbf{Value} \\
+    \midrule
+    Model & \texttt{gemini-1.5-flash} \\
+    Temperature & 0.3 (low creativity, high consistency) \\
+    Max output tokens & 400 \\
+    Initialization & Lazy (first call only, no startup delay) \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mode A: Refinement Mode (Tier 3, Score $> 0.55$)}
+
+\textbf{Function}: \texttt{refine\_with\_gemini(user\_query, intent, structured\_reply, language)}
+
+\textbf{Purpose}: Improve clarity and readability of a matched FAQ response without changing its content.
+
+\textbf{Prompt includes}:
+\begin{itemize}
+    \item The user's original question
+    \item The detected language
+    \item The matched intent name
+    \item The raw structured response from JSON
+\end{itemize}
+
+\textbf{Strict constraints}:
+\begin{itemize}
+    \item Do NOT add new agricultural facts
+    \item Do NOT hallucinate or invent data
+    \item Do NOT change the meaning of the response
+    \item Keep the response in the detected language
+    \item Make it conversational, warm, and easy for a farmer to understand
+\end{itemize}
+
+\textbf{Error handling}: If Gemini fails, the original raw JSON response is returned silently.
+
+\subsection{Mode B: Safe Fallback Mode (Tier 1, Score $< 0.30$ or No Match)}
+
+\textbf{Function}: \texttt{gemini\_safe\_fallback(user\_query, language)}
+
+\textbf{Purpose}: Provide a cautious, general agricultural answer when no FAQ matches the query.
+
+\textbf{Safety rules enforced in the prompt}:
+\begin{enumerate}
+    \item Only answer agriculture-related questions; politely reject off-topic queries.
+    \item Give general, helpful advice based on common agricultural knowledge.
+    \item Do NOT give specific pesticide names, chemical dosages, or quantities.
+    \item Do NOT make medical-level or veterinary claims.
+    \item Do NOT invent statistics, government scheme details, or prices.
+    \item If unsure, suggest consulting local Krishi Vigyan Kendra (KVK) or agricultural officer.
+    \item Keep the answer concise (3--5 sentences).
+    \item Respond in the detected language.
+\end{enumerate}
+
+\textbf{Error handling}: If Gemini fails, a minimal emergency message is returned directing the farmer to call Kisan Call Centre (\texttt{1800-180-1551}) or visit their local KVK.
+
+\begin{keyinsight}
+\textbf{Mode A can never override FAQ data} — it only rephrases what the JSON already says. \textbf{Mode B can never invent dangerous information} — the prompt explicitly forbids specific dosages, chemical names, and unverifiable claims. This dual-constraint design makes the system both \textit{helpful} and \textit{safe}.
+\end{keyinsight}
+
+
+% ============================================================
+% SECTION 11: API ENDPOINTS
+% ============================================================
+\section{API Endpoints}
+
+\begin{center}
+\begin{tabular}{llp{7cm}}
+    \toprule
+    \textbf{Method} & \textbf{Path} & \textbf{Description} \\
+    \midrule
+    GET & \texttt{/} & Health check (returns service status) \\
+    GET & \texttt{/languages} & List all supported languages \\
+    POST & \texttt{/chat} & Main chat endpoint (query $\rightarrow$ response) \\
+    POST & \texttt{/reload} & Hot-reload the FAQ dataset without restart \\
+    GET & \texttt{/docs} & Auto-generated Swagger UI (interactive testing) \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Chat Request/Response Format}
+
+\textbf{Request}:
+\begin{lstlisting}[language=Python]
+{
+    "message": "gehu ko paani kab dena chahiye?",
+    "language": null   // null = auto-detect
+}
+\end{lstlisting}
+
+\textbf{Response}:
+\begin{lstlisting}[language=Python]
+{
+    "reply": "Gehu ko mitti ke type aur mausam ke hisaab se...",
+    "detected_language": "hinglish",
+    "matched_intent": "wheat_irrigation",
+    "confidence": 0.8072
+}
+\end{lstlisting}
+
+
+% ============================================================
+% SECTION 12: COMPLETE WORKED EXAMPLE
+% ============================================================
+\section{Complete Worked Example}
+
+Let us trace a query through the entire pipeline step by step.
+
+\subsection{Input}
+User sends: \texttt{\{"message": "gehu ki sichai kaise kaare"\}}
+
+\subsection{Step 1: Language Detection}
+\begin{itemize}
+    \item No Gurmukhi characters $\rightarrow$ not Punjabi.
+    \item No Devanagari characters $\rightarrow$ not Hindi.
+    \item Latin text detected. Check Hinglish keywords:
+    \begin{itemize}
+        \item Words: [``gehu'', ``ki'', ``sichai'', ``kaise'', ``kaare'']
+        \item Hinglish keywords found: ``gehu'', ``ki'', ``kaise'' = 3 out of 5 = 60\%
+        \item 60\% $\geq$ 20\% threshold $\rightarrow$ \textbf{Language = ``hinglish''}
+    \end{itemize}
+\end{itemize}
+
+\subsection{Step 2: Preprocessing}
+\begin{lstlisting}[language={}]
+Input:  "gehu ki sichai kaise kaare"
+NFC:    "gehu ki sichai kaise kaare"  (no change, already ASCII)
+Lower:  "gehu ki sichai kaise kaare"  (no change)
+Clean:  "gehu ki sichai kaise kaare"  (no punctuation to remove)
+Output: "gehu ki sichai kaise kaare"
+\end{lstlisting}
+
+\subsection{Step 3: TF-IDF Vectorization (Character N-Grams)}
+
+Since language = ``hinglish'', the \texttt{char\_wb} analyzer with (3,5) n-gram range is used:
+
+\begin{lstlisting}[language={}]
+Character 3-grams from "sichai":
+  [" si", "sic", "ich", "cha", "hai", "ai "]
+
+Character 3-grams from "sinchai" (stored pattern):
+  [" si", "sin", "inc", "nch", "cha", "hai", "ai "]
+
+Shared 3-grams: " si", "cha", "hai", "ai " -> High overlap!
+\end{lstlisting}
+
+\subsection{Step 4: Cosine Similarity}
+
+The query vector is compared against all Hinglish pattern vectors. The pattern \textit{``gehu ki sichai kaise kare''} has the highest overlap $\rightarrow$ cosine similarity $\approx$ \textbf{0.75}.
+
+\subsection{Step 5: Threshold Check}
+\begin{itemize}
+    \item 0.75 $\geq$ 0.30 $\rightarrow$ Match accepted. Intent = \texttt{wheat\_irrigation}.
+    \item 0.75 $>$ 0.55 $\rightarrow$ Send to Gemini for refinement.
+\end{itemize}
+
+\subsection{Step 6: Gemini Refinement}
+
+Gemini receives the raw response and makes it more conversational for the farmer, keeping the same facts.
+
+\subsection{Step 7: Final Response}
+\begin{lstlisting}[language=Python]
+{
+    "reply": "Gehu ko mitti ke type aur mausam ke hisaab se
+              4-6 baar paani dena chahiye...",
+    "detected_language": "hinglish",
+    "matched_intent": "wheat_irrigation",
+    "confidence": 0.75
+}
+\end{lstlisting}
+
+
+% ============================================================
+% SECTION 13: HOT RELOAD
+% ============================================================
+\section{Hot-Reload Support}
+
+AgroWare supports updating the knowledge base without restarting the server:
+
+\begin{enumerate}
+    \item Edit \texttt{dataset/agri\_faq.json} (add/modify intents).
+    \item Send \texttt{POST /reload} to the running server.
+    \item The \texttt{IntentMatcher.reload()} method:
+    \begin{enumerate}
+        \item Clears all existing vectorizers and matrices.
+        \item Reloads the JSON file from disk.
+        \item Rebuilds all four per-language TF-IDF indices.
+    \end{enumerate}
+    \item New intents are immediately available for matching.
+\end{enumerate}
+
+
+% ============================================================
+% SECTION 14: DEPLOYMENT
+% ============================================================
+\section{Deployment}
+
+\subsection{Local Development}
+\begin{lstlisting}[language=bash]
+pip install -r requirements.txt
+uvicorn app:app --host 0.0.0.0 --port 8000
+\end{lstlisting}
+
+\subsection{Docker / Railway}
+
+The multi-stage \texttt{Dockerfile} uses \texttt{python:3.10-slim}, respects Railway's \texttt{PORT} environment variable, and keeps the image under 200MB:
+
+\begin{lstlisting}[language=bash]
+docker build -t agroware .
+docker run -p 8000:8000 --env-file .env agroware
+\end{lstlisting}
+
+
+% ============================================================
+% SECTION 15: SUMMARY
+% ============================================================
+\section{Summary}
+
+\begin{center}
+\begin{tabular}{ll}
+    \toprule
+    \textbf{Component} & \textbf{Technique} \\
+    \midrule
+    Language Detection & Unicode script ranges + Hinglish keyword ratio \\
+    Text Preprocessing & NFC normalization + Unicode-safe regex \\
+    Feature Extraction & TF-IDF (word n-grams + character n-grams) \\
+    Intent Matching & Cosine similarity with per-language vectorizers \\
+    Confidence Routing & Three-tier gate (0.30 / 0.55 thresholds) \\
+    Gemini Mode A & Response refinement (clarity, Tier 3) \\
+    Gemini Mode B & Safe fallback (cautious generation, Tier 1) \\
+    API Framework & FastAPI with async, Pydantic, Swagger \\
+    Deployment & Docker on Railway (auto \texttt{PORT} binding) \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+AgroWare is a \textbf{Confidence-Gated Hybrid Retrieval + Controlled Generative Agricultural Assistant}. Known topics receive deterministic, verified FAQ answers (optionally refined by Gemini for clarity). Unknown topics receive cautious, safety-constrained Gemini responses that avoid hallucination, specific dosages, and unverifiable claims. This makes AgroWare both \textbf{helpful} (no dead-end fallbacks) and \textbf{safe} (no dangerous misinformation).
+
+\end{document}

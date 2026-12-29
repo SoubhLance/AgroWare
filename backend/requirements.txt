@@ -1,0 +1,11 @@
+# API runtime. PyTorch comes from its CPU index to avoid the multi-GB CUDA build.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1
+torchvision==0.20.1
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+python-multipart==0.0.20
+pillow==11.1.0
+numpy>=1.26,<3
+requests>=2.32,<3

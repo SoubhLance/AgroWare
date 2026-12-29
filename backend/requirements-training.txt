@@ -1,0 +1,17 @@
+# Notebooks, evaluation scripts and paper figures.
+# Install PyTorch first:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+seaborn
+Pillow
+requests
+tqdm
+tabulate
+opencv-python
+ultralytics==8.4.213
+markdown
+fpdf2

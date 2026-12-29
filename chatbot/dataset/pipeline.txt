@@ -1,0 +1,29 @@
+User
+  ↓
+Language Detection
+  ↓
+Intent Match (English dataset only)
+  ↓
+Retrieve Clean Context (English)
+  ↓
+Prompt LLM:
+   - User question
+   - Clean context
+   - Detected language
+  ↓
+LLM generates final answer
+  ↓
+UI
+
+
+
+//JSON Structure
+{
+  "intent": "bamboo_fire_damage",
+  "patterns": [
+    "bamboo fire damage",
+    "burnt bamboo problem",
+    "effects of fire on bamboo"
+  ],
+  "context": "Fire-damaged bamboo becomes dry and highly flammable, increasing forest fire risk and ecological damage."
+}

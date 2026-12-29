@@ -1,0 +1,10 @@
+# Only what the API needs; datasets and training files stay out.
+*
+!requirements.txt
+!predict.py
+!predict_with_remedies.py
+!disease_remedies_in.json
+!data_output
+!weights
+!app
+**/__pycache__
