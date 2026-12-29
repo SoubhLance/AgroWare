@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { readAdminName } from "@/lib/demoAdmin";
 import LoadingScreen from "./components/LoadingScreen";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AppLayout from "./components/AppLayout";
@@ -44,11 +45,11 @@ function hasSyncSession(): boolean {
 
 // ── Root inner component (needs to be inside BrowserRouter) ──────────
 const AppRoutes = () => {
-  const { loading } = useAuth();
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
 
   // Synchronous session check — true before any async call.
-  const isLoggedIn = useRef(hasSyncSession());
+  const isLoggedIn = useRef(readAdminName() !== null || hasSyncSession());
 
   // Show loader only on first-ever visit AND only if NOT logged in.
   const hasVisited = useRef(sessionStorage.getItem("hasVisited") === "true");
@@ -82,7 +83,7 @@ const AppRoutes = () => {
           path="/"
           element={
             // If logged in, landing page should never be seen — send to dashboard.
-            isLoggedIn.current ? <Navigate to="/dashboard" replace /> : <Landing />
+            user ? <Navigate to="/dashboard" replace /> : <Landing />
           }
         />
         <Route path="/login" element={<Login />} />

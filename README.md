@@ -28,12 +28,12 @@ flowchart LR
 | Folder | Contents |
 |---|---|
 | [`frontend/`](frontend/README.md) | React, TypeScript, Vite, Tailwind |
-| [`backend/`](backend/README.md) | API, trained model, training notebooks, research paper |
+| [`backend/`](backend/README.md) | API, trained model, training notebooks |
 | [`chatbot/`](chatbot/README.md) | FAQ matching and Gemini |
 
 ## Setup
 
-Copy the settings file and fill it in. All three services read this one file.
+Copy the settings file and fill in what you need. All three services read this one file.
 
 ```bash
 git clone https://github.com/SoubhLance/AgroWare.git
@@ -43,11 +43,23 @@ cp .env.example .env
 
 | Variable | Needed for |
 |---|---|
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | **Required.** Sign-up and login |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Google and email login |
 | `VITE_GOOGLE_MAPS_API_KEY` | Field map |
 | `GEMINI_API_KEY` | Better chat answers. Without it, the bot uses the FAQ only |
 
-For Supabase, create a project and run [`frontend/supabase/profile.sql`](frontend/supabase/profile.sql) in its SQL editor.
+### Demo login
+
+Works without Supabase:
+
+| Username | Password |
+|---|---|
+| `Admin` | `admin123` |
+
+It is checked in the browser and is for demonstration only. It does not protect the API or any private data.
+
+### Google and email login
+
+Create a Supabase project and run [`frontend/supabase/profile.sql`](frontend/supabase/profile.sql) in its SQL editor. Google login also needs the Google provider turned on in Supabase.
 
 ### Run with Docker
 
@@ -107,7 +119,11 @@ cd frontend; npm test
 
 ## Model accuracy
 
-EfficientNet-B0 scores **81.67%** on 2,155 test images with duplicates removed. Accuracy is much lower on paddy than on the other crops, because the paddy photos are mostly wide field views. Full results are in the [backend README](backend/README.md).
+EfficientNet-B0 scores about **82%** on held-out test images. Accuracy is much lower on paddy than on the other crops, because the paddy photos are mostly wide field views. More detail is in the [backend README](backend/README.md).
+
+## Datasets and other weights
+
+The app runs with the files in this repository. The image datasets and the other trained weights are only needed for training, and are kept in a private archive. See [Private archive](backend/README.md#private-archive).
 
 ## Known limitations
 

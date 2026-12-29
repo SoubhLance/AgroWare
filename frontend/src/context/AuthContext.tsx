@@ -8,6 +8,14 @@ import {
 } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
+import {
+  ADMIN_USER,
+  clearAdmin,
+  isAdminPassword,
+  isAdminUsername,
+  readAdminName,
+  saveAdminName,
+} from "@/lib/demoAdmin";
 
 // ── Types ────────────────────────────────────────────────────────────
 export interface Profile {
@@ -37,6 +45,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [adminName, setAdminName] = useState(readAdminName);
 
   // ── Profile helpers ──────────────────────────────────────────────
   const fetchOrCreateProfile = useCallback(async (currentUser: User) => {
@@ -136,6 +145,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   // ── Auth actions ─────────────────────────────────────────────────
   const signInWithPassword = useCallback(
     async (email: string, password: string) => {
+      if (isAdminUsername(email)) {
+        if (!isAdminPassword(password)) return { error: "Incorrect username or password." };
+        setAdminName(saveAdminName(""));
+        return { error: null };
+      }
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) return { error: error.message };
       return { error: null };
@@ -166,12 +180,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const handleSignOut = useCallback(async () => {
+    if (adminName !== null) {
+      clearAdmin();
+      setAdminName(null);
+      return;
+    }
     await supabase.auth.signOut();
     setProfile(null);
-  }, []);
+  }, [adminName]);
 
   const updateProfile = useCallback(
     async (updates: Partial<Pick<Profile, "full_name">>) => {
+      if (adminName !== null) {
+        setAdminName(saveAdminName(updates.full_name ?? adminName));
+        return { error: null };
+      }
       if (!user) return { error: "Not authenticated" };
 
       const { data, error } = await supabase
@@ -185,16 +208,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setProfile(data);
       return { error: null };
     },
-    [user]
+    [user, adminName]
   );
 
   return (
     <AuthContext.Provider
       value={{
         session,
-        user,
-        profile,
-        loading,
+        user: adminName !== null ? ADMIN_USER : user,
+        profile:
+          adminName !== null
+            ? { id: ADMIN_USER.id, full_name: adminName, avatar_url: "", updated_at: "" }
+            : profile,
+        loading: adminName === null && loading,
         signInWithPassword,
         signUpWithEmail,
         signInWithGoogle,

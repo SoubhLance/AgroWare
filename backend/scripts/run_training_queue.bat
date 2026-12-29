@@ -6,8 +6,7 @@ REM    a. EfficientNet-B0     (v3 leak-free split -> model_output_v3_leakfree\)
 REM    b. DenseNet121
 REM    c. ResNet50
 REM    d. MobileNetV2
-REM    e. comparison\compare_results.py  (-> comparison\leakfree_vs_original.txt)
-REM    f. YOLO leaf detector with YOLOv8s (AGRO_YOLO_MODEL=yolov8s.pt)
+REM    e. YOLO leaf detector with YOLOv8s (AGRO_YOLO_MODEL=yolov8s.pt)
 REM
 REM  Each step's start/end time and exit code go to logs\training_queue_<ts>.log.
 REM  A failed step is logged and the queue continues (the steps are independent).
@@ -74,28 +73,11 @@ call :run_nb "b. DenseNet121"     "%NBDIR%\densenet121_training_pytorch.ipynb" "
 call :run_nb "c. ResNet50"        "%NBDIR%\resnet_training_pytorch (3).ipynb" ""
 call :run_nb "d. MobileNetV2"     "%NBDIR%\mobilenetv2_training_pytorch.ipynb" ""
 
-REM --- e: old vs new comparison ------------------------------------------------
-call :log "START e. compare_results.py"
-if defined QUEUE_DRY_RUN (
-    call :log "END   e. compare_results.py exit=0 (dry run)"
-    goto :step_f
-)
-"%PY%" -X utf8 "%ROOT%\comparison\compare_results.py" > "%ROOT%\comparison\leakfree_vs_original.txt" 2>&1
-set "RC=!errorlevel!"
-type "%ROOT%\comparison\leakfree_vs_original.txt"
-type "%ROOT%\comparison\leakfree_vs_original.txt" >> "%LOG%"
-call :log "END   e. compare_results.py exit=!RC!"
-if not "!RC!"=="0" (
-    set /a FAILS+=1
-    set "FAILED=!FAILED! [e. compare_results]"
-)
-
-:step_f
-REM --- f: YOLOv8s leaf detector --------------------------------------------------
+REM --- e: YOLOv8s leaf detector --------------------------------------------------
 REM Written to a separate executed copy so the YOLO26s run's outputs in the original
 REM notebook are kept. Weights/metrics land in models\yolo\ keyed by model name.
 set "AGRO_YOLO_MODEL=yolov8s.pt"
-call :run_nb "f. YOLOv8s leaf detector" "%NBDIR%\yolo_detection_training.ipynb" "yolo_detection_training_yolov8s.ipynb"
+call :run_nb "e. YOLOv8s leaf detector" "%NBDIR%\yolo_detection_training.ipynb" "yolo_detection_training_yolov8s.ipynb"
 set "AGRO_YOLO_MODEL="
 
 :end

@@ -74,7 +74,7 @@ Record the exact export version you downloaded below.
 
 ---
 
-### Attribution text for the paper (draft)
+### Attribution text
 
 > Leaf localization was trained on the PlantDoc object-detection dataset [Singh et al., 2020]. Lesion
 > detection was trained on RLDDv2 [nrn space; raw data: Hasan et al., 2023] and Wheat-Dataset_dr

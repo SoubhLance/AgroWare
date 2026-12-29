@@ -65,6 +65,7 @@ const Navbar = () => {
             </Link>
             <button
               onClick={signOut}
+              aria-label="Sign out"
               className="p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-muted transition-colors"
             >
               <LogOut className="w-5 h-5" />

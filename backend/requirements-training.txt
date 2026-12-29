@@ -1,4 +1,4 @@
-# Notebooks, evaluation scripts and paper figures.
+# Notebooks and evaluation scripts.
 # Install PyTorch first:
 #   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
 numpy

@@ -5,14 +5,14 @@ import { useAuth } from "@/context/AuthContext";
 import logoFull from "@/assets/logo-full.png";
 
 const Login = () => {
-  const { session, signInWithPassword, signInWithGoogle } = useAuth();
+  const { user, signInWithPassword, signInWithGoogle } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (session) return <Navigate to="/dashboard" replace />;
+  if (user) return <Navigate to="/dashboard" replace />;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,9 +78,11 @@ const Login = () => {
           {/* Email form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Email</label>
+              <label htmlFor="email" className="text-xs font-medium text-muted-foreground mb-1.5 block">Email or username</label>
               <input
-                type="email"
+                id="email"
+                type="text"
+                autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="farmer@agroware.com"
@@ -89,9 +91,10 @@ const Login = () => {
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Password</label>
+              <label htmlFor="password" className="text-xs font-medium text-muted-foreground mb-1.5 block">Password</label>
               <div className="relative">
                 <input
+                  id="password"
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

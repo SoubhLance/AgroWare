@@ -1,5 +1,0 @@
-Model,Phase_1_Time_Min,Phase_2_Time_Min,Total_Time_Min,Phase_1_Epochs_Run,Phase_2_Epochs_Run,Total_Epochs_Run,Phase_1_Batch_Size,Phase_2_Batch_Size
-ResNet50,Not Available,Not Available,Not Available,15,10,25,8,4
-MobileNetV2,Not Available,Not Available,Not Available,15,8,23,8,4
-EfficientNet-B0,Not Available,Not Available,Not Available,15,18,33,8,4
-DenseNet121,18.3,14.3,32.6,15,8,23,8,4

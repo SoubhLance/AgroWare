@@ -1,6 +1,6 @@
 # AgroWare backend — Crop Disease Classification (PyTorch)
 
-This folder holds the API that serves the web app and all of the model research behind it. To run the whole app, see the [main README](../README.md).
+This folder holds the API that serves the web app and the model training code. To run the whole app, see the [main README](../README.md).
 
 | To do this | Use |
 |---|---|
@@ -10,9 +10,9 @@ This folder holds the API that serves the web app and all of the model research 
 
 ---
 
-A multi-backbone deep learning pipeline for multi-class crop disease classification using PyTorch and Transfer Learning. This repository trains and compares four state-of-the-art architectures (ResNet50, MobileNetV2, EfficientNet-B0, and DenseNet121) across a balanced dataset of 25 classes covering corn, paddy, potato, tomato and wheat. It also includes YOLO26s leaf and lesion detectors and a two-stage (detector + classifier) experiment.
+A multi-backbone deep learning pipeline for multi-class crop disease classification using PyTorch and Transfer Learning. This repository trains and compares four state-of-the-art architectures (ResNet50, MobileNetV2, EfficientNet-B0, and DenseNet121) across a balanced dataset of 25 classes covering corn, paddy, potato, tomato and wheat. It also includes YOLO26s leaf and lesion detectors.
 
-> **Not in this repository:** the image datasets and most trained weights (`.pt`) are too large for Git and are kept separately. Only the EfficientNet-B0 checkpoint used by the API is included, in `weights/`. See [Datasets](#datasets) and [Trained weights](#trained-weights).
+> **Not in this repository:** the image datasets and most trained weights (`.pt`) are too large for Git and are kept in a [private archive](#private-archive). Only the EfficientNet-B0 checkpoint used by the API is included, in `weights/`. See [Datasets](#datasets) and [Trained weights](#trained-weights).
 
 ---
 
@@ -41,9 +41,7 @@ backend/
 ├── data/                            # (not in Git) YOLO-format data built by the notebooks
 ├── model_output/                    # (not in Git) Classifier weights and training plots
 ├── models/yolo/                     # Detector result summaries (weights not in Git)
-├── comparison/                      # Reports, metrics, statistical tests, ablation
 ├── Test/                            # PlantDoc test images and evaluation scripts
-├── paper/                           # Research paper source, PDF and figures
 └── scripts/run_training_queue.bat   # Runs the training notebooks in sequence
 ```
 
@@ -117,7 +115,7 @@ Full citations and class mappings are in [Dataset/external/README_sources.md](Da
 
 ## 🧠 Trained weights
 
-`weights/efficientnetb0_best_final.pt` is included for the API. The others are not published here. To run the training and evaluation code, copy them to these paths or retrain with the notebooks:
+`weights/efficientnetb0_best_final.pt` is included for the API. The others are in the [private archive](#private-archive). To run the training and evaluation code, copy them to these paths or retrain with the notebooks:
 
 | Model | Path |
 |---|---|
@@ -126,6 +124,17 @@ Full citations and class mappings are in [Dataset/external/README_sources.md](Da
 | Lesion detector (v2) | `models/yolo/lesion/yolo26s_lesion_v2_best.pt` |
 
 `<backbone>` is `resnet50`, `mobilenetv2`, `efficientnetb0` or `densenet121`.
+
+<a id="private-archive"></a>
+
+## 📦 Private archive
+
+The datasets, all trained weights and the training outputs are in `model_agrowareV2.zip` on Google Drive. **Access is restricted.** Ask the repository owner for permission.
+
+[Open the archive on Google Drive](https://drive.google.com/file/d/1Bg6q0LYTyAVks4WEB-luyeyipU8B-Lfv/view) (4.74 GB)
+
+1. Extract the archive, then copy the folders you need (`Dataset`, `data`, `model_output`, `models`, `runs`) into `backend/`.
+2. Optional: the YOLO `.npy` image caches were left out because they are exact decoded copies of the photos beside them. Ultralytics recreates them when needed. To rebuild them yourself, install `numpy` and `pillow`, then run `python restore_npy.py` in the extracted folder.
 
 ---
 
@@ -141,9 +150,6 @@ Full citations and class mappings are in [Dataset/external/README_sources.md](Da
    
    All models save checkpoints, training curves, confusion matrices, and test evaluation results inside `model_output/<backbone>_pt/`.
 
-3. **Model Benchmarking**:
-   Run the analysis script to generate comparative summaries. Benchmarking reports and ranking CSVs are located under `comparison/`.
-
 ---
 
 ## 📊 Summary of Model Performance
@@ -156,11 +162,10 @@ All models were evaluated under identical conditions using a held-out test set (
 | **Model Weight Size** | 92.15 MB | **10.13 MB** | 16.99 MB | 28.27 MB |
 | **Best Val Accuracy** | 77.96% | 73.60% | 82.76% | **83.16%** |
 | **Test Accuracy** | 78.04% | 74.00% | **82.36%** | 81.47% |
-| **Test Accuracy, duplicates removed** | 77.49% | 73.13% | **81.67%** | 80.93% |
 | **Test Loss** | 0.6526 | 0.7781 | **0.5607** | 0.5704 |
 | **Validation/Test Gap** | **0.09%** | 0.40% | 0.40% | 1.69% |
 
-The "duplicates removed" row is the same models on 2,155 test images, after removing 95 that duplicated training images or other test images ([details](comparison/clean_test_eval.txt)).
+The test set includes some near-copies of training images, so expect slightly lower accuracy on new photos.
 
 ### Core Takeaways:
 - **EfficientNet-B0** achieved the highest test accuracy (**82.36%**) with excellent computational efficiency (4.37M parameters).
@@ -176,13 +181,3 @@ The "duplicates removed" row is the same models on 2,155 test images, after remo
 | Lesion v2 (paddy + wheat) | 0.565 | 0.232 | 0.550 | 0.218 |
 
 For the leaf detector, validation is the more realistic figure because the PlantDoc test images are mostly easier close-ups.
-
-**Two-stage result:** adding the lesion detector did not improve paddy classification (accuracy 61.9% without it, 61.8% with cropping). It rarely finds lesions in AgroWare's wide canopy photos.
-
-### Detailed reports
-
-- [Model comparison](comparison/Model_Comparison_Report.md)
-- [Statistical tests](comparison/stats_tests.md)
-- [Leaf detector](comparison/yolo_results.md) and [lesion detector](comparison/lesion_v1_vs_v2.md)
-- [Two-stage ablation](comparison/two_stage_ablation.md)
-- [Research paper (PDF)](paper/agroware_research_paper_v2_1.pdf)
